@@ -7,6 +7,13 @@ import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 const root = path.resolve(import.meta.dirname, '..');
 const sha = x => crypto.createHash('sha256').update(x).digest('hex');
+function detect(roots) {
+  const quote = s => "'" + s.replaceAll("'", "''") + "'";
+  const script = `[Console]::OutputEncoding=[Text.Encoding]::UTF8; $ErrorActionPreference='Stop'; Import-Module ${quote(path.join(root, 'installer/PatchCore.psm1'))} -Force; $found=@(Find-Bitburner -SteamRoots @(${roots.map(quote).join(',')})); [pscustomobject]@{ count=$found.Count; paths=$found } | ConvertTo-Json -Compress`;
+  const result = spawnSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', Buffer.from(script, 'utf16le').toString('base64')], { encoding: 'utf8', timeout: 30000, windowsHide: true });
+  assert.ifError(result.error); assert.equal(result.status, 0, result.stderr);
+  return JSON.parse(result.stdout.replace(/^\uFEFF/u, '').trim());
+}
 function fixture() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bbja-test-'));
   const game = path.join(dir, 'steamapps/common/Bitburner');
@@ -147,4 +154,34 @@ test('inactive legacy backup is reused only when original HTML and absent payloa
     assert.equal(fs.readFileSync(path.join(f.game, '.bitburner-ja-backup/original.html'), 'utf8'), f.html);
     assert.equal(fs.readFileSync(f.file('index.html'), 'utf8'), f.html);
   } finally { f.cleanup(); }
+});
+test('Steam discovery deduplicates drive case, separators, trailing slash and VDF aliases', () => {
+  const f = fixture(); try {
+    fs.appendFileSync(path.join(f.dir, 'steamapps/appmanifest_1812820.acf'), ' "installdir" "Bitburner"');
+    const alias = f.dir.toLowerCase().replaceAll('\\', '/') + '/';
+    fs.writeFileSync(path.join(f.dir, 'steamapps/libraryfolders.vdf'), '"libraryfolders" { "0" { "path" "' + alias + '" } }');
+    const result = detect([f.dir, alias]);
+    assert.equal(result.count, 1); assert.equal(result.paths[0].toLowerCase(), f.game.toLowerCase());
+  } finally { f.cleanup(); }
+});
+test('Steam discovery retains genuinely separate libraries and follows installdir', () => {
+  const f = fixture(); try {
+    fs.appendFileSync(path.join(f.dir, 'steamapps/appmanifest_1812820.acf'), ' "installdir" "Bitburner"');
+    const library = path.join(f.dir, 'second-library'), game = path.join(library, 'steamapps/common/Custom Bitburner');
+    fs.mkdirSync(game, { recursive: true });
+    fs.writeFileSync(path.join(library, 'steamapps/appmanifest_1812820.acf'), '"appid" "1812820" "installdir" "Custom Bitburner"');
+    fs.writeFileSync(path.join(f.dir, 'steamapps/libraryfolders.vdf'), '"libraryfolders" { "1" { "path" "' + library.replaceAll('\\', '\\\\') + '" } }');
+    const result = detect([f.dir]); assert.equal(result.count, 2);
+    assert.deepEqual(result.paths.map(p => p.toLowerCase()).sort(), [f.game, game].map(p => p.toLowerCase()).sort());
+  } finally { f.cleanup(); }
+});
+test('Steam discovery does not trust an appmanifest with the wrong app ID', () => {
+  const f = fixture(); try {
+    fs.writeFileSync(path.join(f.dir, 'steamapps/appmanifest_1812820.acf'), '"appid" "999" "installdir" "Bitburner"');
+    assert.equal(detect([f.dir]).count, 0);
+  } finally { f.cleanup(); }
+});
+test('Steam discovery returns no results when the configured root is absent', () => {
+  const f = fixture(); try { assert.equal(detect([path.join(f.dir, 'absent')]).count, 0); }
+  finally { f.cleanup(); }
 });

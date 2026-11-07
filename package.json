@@ -1,6 +1,6 @@
 {
   "name": "bitburner-ja",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "Steam Windows Bitburner 3.0.1 Japanese localization preview",
   "scripts": {

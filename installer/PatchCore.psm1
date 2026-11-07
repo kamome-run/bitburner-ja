@@ -59,7 +59,7 @@ function Assert-Stopped {
 }
 function Assert-Compatible([string]$Root, $Profile, [switch]$IgnoreIndex) {
     $manifest = Assert-SafePath (Join-Path (Split-Path (Split-Path $Root -Parent) -Parent) 'appmanifest_1812820.acf')
-    $acf = Get-Content -LiteralPath $manifest -Raw
+    $acf = Get-Content -LiteralPath $manifest -Raw -Encoding UTF8
     if ($acf -notmatch ('"buildid"\s+"' + [regex]::Escape($Profile.buildId) + '"') -or $acf -notmatch '"appid"\s+"1812820"') { throw 'Unsupported Steam build ID.' }
     foreach ($entry in $Profile.hashes.PSObject.Properties) {
         if ($IgnoreIndex -and $entry.Name -eq $script:Target) { continue }
@@ -166,27 +166,48 @@ function Invoke-BitburnerPatch {
 }
 
 function Find-Bitburner {
-    $libraries = New-Object 'System.Collections.Generic.List[string]'
-    $registry = Get-ItemProperty 'HKCU:\Software\Valve\Steam' -ErrorAction SilentlyContinue
-    if ($registry -and $registry.PSObject.Properties.Name -contains 'SteamPath') { $libraries.Add($registry.SteamPath) }
-    $libraries.Add((Join-Path ${env:ProgramFiles(x86)} 'Steam'))
-    foreach ($steam in @($libraries.ToArray())) {
+    param([string[]]$SteamRoots)
+    $roots = @($SteamRoots)
+    if (-not $PSBoundParameters.ContainsKey('SteamRoots')) {
+        $roots = @()
+        foreach ($key in @('HKCU:\Software\Valve\Steam','HKLM:\SOFTWARE\Valve\Steam','HKLM:\SOFTWARE\WOW6432Node\Valve\Steam')) {
+            $registry = Get-ItemProperty $key -ErrorAction SilentlyContinue
+            if (-not $registry) { continue }
+            foreach ($property in @('SteamPath','InstallPath')) {
+                if ($registry.PSObject.Properties.Name -contains $property) { $roots += [string]$registry.$property }
+            }
+        }
+        foreach ($programFiles in @(${env:ProgramFiles(x86)}, $env:ProgramFiles)) {
+            if ($programFiles) { $roots += Join-Path $programFiles 'Steam' }
+        }
+    }
+    $libraries = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    foreach ($steam in $roots) {
+        if (-not $steam -or -not (Test-Path -LiteralPath $steam -PathType Container)) { continue }
+        $null = $libraries.Add((Assert-SafePath $steam).TrimEnd('\'))
+    }
+    # Snapshot roots before adding entries discovered in libraryfolders.vdf.
+    foreach ($steam in @($libraries | ForEach-Object { $_ })) {
         $vdf = Join-Path $steam 'steamapps/libraryfolders.vdf'
         if (Test-Path -LiteralPath $vdf) {
-            foreach ($match in [regex]::Matches((Get-Content -LiteralPath $vdf -Raw), '"path"\s+"([^"]+)"')) { $libraries.Add($match.Groups[1].Value.Replace('\\', '\')) }
+            foreach ($match in [regex]::Matches((Get-Content -LiteralPath $vdf -Raw -Encoding UTF8), '"path"\s+"([^"]+)"')) {
+                $library = $match.Groups[1].Value.Replace('\\', '\')
+                if (Test-Path -LiteralPath $library -PathType Container) { $null = $libraries.Add((Assert-SafePath $library).TrimEnd('\')) }
+            }
         }
     }
-    $found = @()
-    foreach ($library in ($libraries | Select-Object -Unique)) {
+    $found = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    foreach ($library in $libraries) {
         $manifest = Join-Path $library 'steamapps/appmanifest_1812820.acf'
         if (-not (Test-Path -LiteralPath $manifest)) { continue }
-        $acf = Get-Content -LiteralPath $manifest -Raw
+        $acf = Get-Content -LiteralPath $manifest -Raw -Encoding UTF8
+        if ($acf -notmatch '"appid"\s+"1812820"') { continue }
         $match = [regex]::Match($acf, '"installdir"\s+"([^"/\\]+)"')
-        if ($match.Success -and $match.Groups[1].Value -ne '..') {
+        if ($match.Success -and $match.Groups[1].Value -notin @('.', '..')) {
             $candidate = Join-Path $library ('steamapps/common/' + $match.Groups[1].Value)
-            if (Test-Path -LiteralPath $candidate -PathType Container) { $found += Assert-SafePath $candidate }
+            if (Test-Path -LiteralPath $candidate -PathType Container) { $null = $found.Add((Assert-SafePath $candidate).TrimEnd('\')) }
         }
     }
-    return @($found | Select-Object -Unique)
+    foreach ($candidate in $found) { Write-Output $candidate }
 }
 Export-ModuleMember -Function Invoke-BitburnerPatch, Find-Bitburner

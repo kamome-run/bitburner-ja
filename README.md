@@ -27,7 +27,7 @@ Windows用Steam版Bitburnerの表示を日本語にする、非公式の開発�
 
 ## 入手方法
 
-この作業で生成した `release/bitburner-ja-0.2.0-preview.zip` が配布候補です。GitHub Releasesには未公開で、ダウンロードURLはまだありません。ZIPと同じフォルダーの `.sha256` で破損を確認できます。署名付きインストーラーではありません。
+この作業で生成した `release/bitburner-ja-0.2.1-preview.zip` が配布候補です。GitHub Releasesには未公開で、ダウンロードURLはまだありません。ZIPと同じフォルダーの `.sha256` で破損を確認できます。署名付きインストーラーではありません。
 
 ゲームへ適用せずにヘルプを確認する場合は、ZIP展開後の `dist/help-preview.html` をダブルクリックしてください。これは単体の検討用画面で、ゲーム本体やセーブは使用しません。この環境では実ブラウザー表示を検証できていません。
 

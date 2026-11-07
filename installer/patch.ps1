@@ -8,7 +8,8 @@ $log = Join-Path $logDirectory ('patch-' + (Get-Date -Format 'yyyyMMdd') + '.log
 try {
     if (-not $GamePath) {
         $games = @(Find-Bitburner)
-        if ($games.Count -ne 1) { throw 'Game folder not uniquely detected. Supply -GamePath with your Steam Bitburner folder.' }
+        if ($games.Count -eq 0) { throw 'Bitburner was not detected. Run Start.cmd again and enter the game folder at the Bitburner folder prompt.' }
+        if ($games.Count -gt 1) { throw ('Multiple Bitburner folders detected. Run Start.cmd again and enter one folder explicitly: ' + ($games -join ' | ')) }
         $GamePath = $games[0]
     }
     $base = Split-Path $PSScriptRoot -Parent
