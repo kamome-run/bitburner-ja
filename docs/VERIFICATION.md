@@ -1,5 +1,13 @@
 # 検証記録
 
+## 0.2.2の読み込み先修正
+
+利用者の `Already applied` 報告後、読み取り専用のstatusで本番の旧配置適用を確認した。起動前に原作main.jsを調査し、fileプロトコルの許可対象がdist配下のファイルと特定のHTMLに限定されることを確認。従来のapp直下の翻訳JSは403になる実装不具合を発見した。ハッシュで固定した原作ハンドラーの抜粋をVM上の無通信スタブで実行し、旧URLの403とdist URLの許可を再現した。これは実ゲーム起動の検証ではない。
+
+新配置への移行、旧配置解除途中からの復旧、改変・衝突・配布物破損の拒否、移行後失敗時の元HTML復元を追加テスト。配置先はresources/app/dist/bitburner-ja.runtime.jsに変更し、main.js・preload.js・Steamworksは変更しない。
+
+既存セーブを使わずSteam SDKもロードしない分離Electronプロファイルで、実Steam版rendererの起動を試行した。しかし、この環境ではrendererがlaunch-failed / exitCode 49となった。結果は `test-output/renderer-result.json`。スクリーンショット・言語切替の実画面成功は主張しない。本番の移行は、この実行環境では既存バックアップのlockへのアクセス拒否で停止し、事後statusでも旧配置のまま。セーブは未操作。
+
 ## 0.2.1のSteam検出修正
 
 旧処理のSelect-Object -Uniqueがパスの大文字・小文字違いを2件として数えることを再現。OrdinalIgnoreCaseのHashSetでライブラリと検出結果を重複排除した。日本語パスを含むVDFのテストは初回失敗し、Windows PowerShell 5.1の既定文字コードでの読み込みが原因と分かったため、VDF・ACFのUTF-8読み込みを明示した。修正後、重複表記・複数ライブラリ・誤App ID・存在しないルートの4件が成功。実インストール先を指定したstatusと、修正後の自動検出statusも成功。利用者側の元のエラーが0件と複数件のどちらだったかは、旧メッセージが区別しないため断定しない。

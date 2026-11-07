@@ -5,7 +5,7 @@
   "gameVersion": "3.0.1",
   "electronVersion": "41.4.0",
   "target": "resources/app/index.html",
-  "payload": "resources/app/bitburner-ja.runtime.js",
+  "payload": "resources/app/dist/bitburner-ja.runtime.js",
   "hashes": {
     "bitburner.exe": "7468718c57524bbf66ba766ba3257bb87d8f653367378fe6443882cca56ce7df",
     "resources/app/achievements.js": "dc433f1060a6aeec29c1d4102a4757ae024bb344a28ebf398a8f4d50f074d491",

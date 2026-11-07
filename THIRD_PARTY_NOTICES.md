@@ -14,6 +14,8 @@ Copyright 2022 Daniel Y Xie. Additional contributions by the Bitburner contribut
 
 0.2.0の `translations/api-reference.json` は実Steam版の基本API 12件の原文ドキュメントのスナップショットを含みます。`api-ja.tsv` はその説明文の日本語訳です。コード例とシグネチャは原文を保持し、生成文書には日本語訳を追加した旨の表示を付けています。`errors.json` の照合断片も原作エラー文言から採っています。これらの原文と派生訳にも原作ライセンスを保持します。
 
+`tests/fixtures/electron-file-policy.json` は原作3.0.1のmain.jsからfileプロトコルの登録部分を抜粋し、原文ハッシュとともに回帰テスト用データへ整理したものです。抽出・JSON化を行い、判定ロジックは保持しています。原作の著作権と同ライセンスが適用されます。
+
 配布物にはゲーム本体、ゲームのバンドル、source map、Electron、Chromium、Steamworks、React、フォント、画像、npm依存パッケージを含めません。これらは調査または検証に使用する既存環境の構成物です。ローカルの `upstream/` と `test-output/` は配布対象外です。
 
 独立したインストーラー・表示アダプター・開発ツールはMIT（ルートの `LICENSE`）。生成した表示アダプターは翻訳データも内包するため、原作ライセンスの表示と本ファイルを一緒に配布してください。

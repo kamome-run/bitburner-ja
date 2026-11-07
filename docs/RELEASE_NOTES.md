@@ -1,4 +1,4 @@
-# 0.2.1-preview 配布候補
+# 0.2.2-preview 配布候補
 
 GitHub Releases用の説明草稿です。未公開。公開には依頼者の承認と残るQAが必要です。
 
@@ -12,6 +12,6 @@ GitHub Releases用の説明草稿です。未公開。公開には依頼者の�
 
 未完成：全翻訳、全P0 API・エラー、実ゲームQA、Steam連携確認、表示レイアウト確認。Chromiumフィクスチャ検証はGPU制限・タイムアウトで失敗。実ゲームの起動成功や完全日本語化を保証する配布ではありません。
 
-成果物：`bitburner-ja-0.2.1-preview.zip` と同名の `.zip.sha256`。ZIP内の `MANIFEST.sha256` は各ファイルの破損確認用で、電子署名ではありません。公開ダウンロードURLはまだありません。
+成果物：`bitburner-ja-0.2.2-preview.zip` と同名の `.zip.sha256`。ZIP内の `MANIFEST.sha256` は各ファイルの破損確認用で、電子署名ではありません。公開ダウンロードURLはまだありません。
 
 ゲーム本体・セーブ・個人情報は含めません。翻訳データの原作ライセンス（Apache 2.0 with Commons Clause）を保持しています。詳しくは同梱READMEを確認してください。

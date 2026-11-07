@@ -7,7 +7,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Catalog validation failed.' }
     & node scripts/build.mjs
     if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
-    & node --test tests/translation.test.mjs tests/adapter.test.mjs tests/installer.test.mjs tests/help.test.mjs
+    $testFiles = @(Get-ChildItem -LiteralPath tests -Filter '*.test.mjs' -File | ForEach-Object { $_.FullName })
+    & node --test @testFiles
     if ($LASTEXITCODE -ne 0) { throw 'Core tests failed; package not created.' }
     $release = Join-Path $base 'release'
     $null = New-Item -ItemType Directory -Path $release -Force

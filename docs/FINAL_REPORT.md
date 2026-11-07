@@ -59,7 +59,7 @@ Chromiumの任意フィクスチャテストはGPU制限・タイムアウトで
 
 ## 配布物と次の操作
 
-配布候補：`release/bitburner-ja-0.2.1-preview.zip` と `.zip.sha256`。ゲーム本体、Electron、Steamバイナリ、source map、セーブ、個人情報を除外。ドキュメント原文の12ページと派生訳には原作ライセンスを保持する。実ソースと実ファイルの調査コピーはローカルの無視対象だけに保存する。
+配布候補：`release/bitburner-ja-0.2.2-preview.zip` と `.zip.sha256`。ゲーム本体、Electron、Steamバイナリ、source map、セーブ、個人情報を除外。ドキュメント原文の12ページと派生訳には原作ライセンスを保持する。実ソースと実ファイルの調査コピーはローカルの無視対象だけに保存する。
 
 最終プロジェクトの保管先は `%USERPROFILE%\Documents\bitburner-ja`。最初は権限制限のためTEMPで開発し、Documents内へソースと配布ZIP、検証記録を移した。調査用の原作ソースやゲームファイルのコピーは無視対象に保存し、Gitと配布ZIPには含めない。
 

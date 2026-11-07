@@ -17,14 +17,14 @@ function detect(roots) {
 function fixture() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bbja-test-'));
   const game = path.join(dir, 'steamapps/common/Bitburner');
-  fs.mkdirSync(path.join(game, 'resources/app'), { recursive: true });
+  fs.mkdirSync(path.join(game, 'resources/app/dist'), { recursive: true });
   const html = '<html><head></head><body>Stats</body></html>\r\n';
   const payload = 'console.log("fixture only");';
   const hashes = { 'resources/app/index.html': sha(html), 'resources/app/package.json': sha('{"version":"3.0.1"}') };
   fs.writeFileSync(path.join(game, 'resources/app/index.html'), html);
   fs.writeFileSync(path.join(game, 'resources/app/package.json'), '{"version":"3.0.1"}');
   fs.writeFileSync(path.join(dir, 'steamapps/appmanifest_1812820.acf'), '"appid" "1812820" "buildid" "23272653"');
-  const profile = { schema: 1, appId: '1812820', buildId: '23272653', target: 'resources/app/index.html', payload: 'resources/app/bitburner-ja.runtime.js', hashes, payloadSha256: sha(payload) };
+  const profile = { schema: 1, appId: '1812820', buildId: '23272653', target: 'resources/app/index.html', payload: 'resources/app/dist/bitburner-ja.runtime.js', hashes, payloadSha256: sha(payload) };
   fs.writeFileSync(path.join(dir, 'profile.json'), JSON.stringify(profile));
   fs.writeFileSync(path.join(dir, 'payload.js'), payload);
   function run(action, extra = '') {
@@ -43,7 +43,7 @@ test('apply, repeat, remove, repeated removal, reapply and byte-perfect backup',
     }
     assert.equal(fs.readFileSync(f.file('index.html'), 'utf8'), f.html);
     assert.equal(fs.readFileSync(path.join(f.game, '.bitburner-ja-backup/original.html'), 'utf8'), f.html);
-    assert.equal(fs.existsSync(f.file('bitburner-ja.runtime.js')), false);
+    assert.equal(fs.existsSync(f.file('dist/bitburner-ja.runtime.js')), false);
   } finally { f.cleanup(); }
 });
 for (const kind of ['version', 'hash', 'missing', 'payload', 'collision', 'traversal']) test(`reject ${kind} without changing target`, () => {
@@ -52,20 +52,20 @@ for (const kind of ['version', 'hash', 'missing', 'payload', 'collision', 'trave
     if (kind === 'hash') fs.appendFileSync(f.file('package.json'), ' ');
     if (kind === 'missing') fs.unlinkSync(f.file('package.json'));
     if (kind === 'payload') fs.writeFileSync(path.join(f.dir, 'payload.js'), 'tampered');
-    if (kind === 'collision') fs.writeFileSync(f.file('bitburner-ja.runtime.js'), 'user-owned');
+    if (kind === 'collision') fs.writeFileSync(f.file('dist/bitburner-ja.runtime.js'), 'user-owned');
     if (kind === 'traversal') { const p = JSON.parse(fs.readFileSync(path.join(f.dir, 'profile.json'))); p.hashes['../outside'] = '0'.repeat(64); fs.writeFileSync(path.join(f.dir, 'profile.json'), JSON.stringify(p)); }
     const r = f.run('apply'); assert.equal(r.code, 1, r.text);
     const reasons = {version: /build ID/, hash: /SHA-256 mismatch/, missing: /Missing file/, payload: /resource corrupted/, collision: /Unmanaged/, traversal: /Unsafe relative/};
     assert.match(r.text, reasons[kind]);
     assert.equal(fs.readFileSync(f.file('index.html'), 'utf8'), f.html);
-    if (kind === 'collision') assert.equal(fs.readFileSync(f.file('bitburner-ja.runtime.js'), 'utf8'), 'user-owned');
+    if (kind === 'collision') assert.equal(fs.readFileSync(f.file('dist/bitburner-ja.runtime.js'), 'utf8'), 'user-owned');
   } finally { f.cleanup(); }
 });
 test('failure after payload rolls back, recovery and retry work', () => {
   const f = fixture(); try {
     const r = f.run('apply', '-TestFailAfterPayload'); assert.equal(r.code, 1); assert.match(r.text, /Rolled back/);
     assert.equal(fs.readFileSync(f.file('index.html'), 'utf8'), f.html);
-    assert.equal(fs.existsSync(f.file('bitburner-ja.runtime.js')), false);
+    assert.equal(fs.existsSync(f.file('dist/bitburner-ja.runtime.js')), false);
     assert.equal(f.run('recover').code, 0);
     assert.equal(f.run('apply').code, 0);
   } finally { f.cleanup(); }
@@ -105,7 +105,7 @@ test('interrupted payload-only journal can be recovered', () => {
     const status = f.run('status'); assert.equal(status.code, 0); assert.match(status.text, /Interrupted/);
     const retry = f.run('apply'); assert.equal(retry.code, 1); assert.match(retry.text, /recover first/);
     assert.equal(f.run('recover').code, 0);
-    assert.equal(fs.existsSync(f.file('bitburner-ja.runtime.js')), false);
+    assert.equal(fs.existsSync(f.file('dist/bitburner-ja.runtime.js')), false);
     assert.equal(fs.readFileSync(f.file('index.html'), 'utf8'), f.html);
   } finally { f.cleanup(); }
 });
@@ -113,7 +113,7 @@ test('modified payload prevents any partial removal', () => {
   const f = fixture(); try {
     assert.equal(f.run('apply').code, 0);
     const patched = fs.readFileSync(f.file('index.html'));
-    fs.writeFileSync(f.file('bitburner-ja.runtime.js'), 'other mod');
+    fs.writeFileSync(f.file('dist/bitburner-ja.runtime.js'), 'other mod');
     const r = f.run('remove'); assert.equal(r.code, 1); assert.match(r.text, /resource changed/);
     assert.deepEqual(fs.readFileSync(f.file('index.html')), patched);
   } finally { f.cleanup(); }
@@ -122,7 +122,7 @@ test('failure after committing HTML also rolls back both resources', () => {
   const f = fixture(); try {
     const r = f.run('apply', '-TestFailAfterHtml'); assert.equal(r.code, 1); assert.match(r.text, /Rolled back/);
     assert.equal(fs.readFileSync(f.file('index.html'), 'utf8'), f.html);
-    assert.equal(fs.existsSync(f.file('bitburner-ja.runtime.js')), false);
+    assert.equal(fs.existsSync(f.file('dist/bitburner-ja.runtime.js')), false);
   } finally { f.cleanup(); }
 });
 test('tampered journal cannot authorize overwriting updated HTML', () => {
@@ -184,4 +184,58 @@ test('Steam discovery does not trust an appmanifest with the wrong app ID', () =
 test('Steam discovery returns no results when the configured root is absent', () => {
   const f = fixture(); try { assert.equal(detect([path.join(f.dir, 'absent')]).count, 0); }
   finally { f.cleanup(); }
+});
+function seedLegacy(f) {
+  const marker = '<script defer src="bitburner-ja.runtime.js" data-bitburner-ja="0.2.0"></script>';
+  const html = f.html.replace('</head>', marker + '</head>');
+  const payload = 'console.log("fixture only");';
+  fs.mkdirSync(path.join(f.game, '.bitburner-ja-backup'));
+  fs.writeFileSync(path.join(f.game, '.bitburner-ja-backup/original.html'), f.html);
+  fs.writeFileSync(path.join(f.game, '.bitburner-ja-backup/state.json'), JSON.stringify({schema:1,originalSha:sha(f.html),patchedSha:sha(html),payloadSha:sha(payload)}));
+  fs.writeFileSync(f.file('index.html'), html);
+  fs.writeFileSync(f.file('bitburner-ja.runtime.js'), payload);
+}
+test('verified legacy root loader migrates to dist and can be removed byte-perfectly', () => {
+  const f = fixture(); try {
+    seedLegacy(f);
+    const status = f.run('status'); assert.equal(status.code, 0); assert.match(status.text, /Legacy loader/);
+    const result = f.run('apply'); assert.equal(result.code, 0, result.text);
+    assert.equal(fs.existsSync(f.file('bitburner-ja.runtime.js')), false);
+    assert.equal(fs.existsSync(f.file('dist/bitburner-ja.runtime.js')), true);
+    assert.match(fs.readFileSync(f.file('index.html'), 'utf8'), /src="dist\/bitburner-ja.runtime.js"/);
+    assert.equal(f.run('remove').code, 0);
+    assert.equal(fs.readFileSync(f.file('index.html'), 'utf8'), f.html);
+    assert.equal(fs.readFileSync(path.join(f.game, '.bitburner-ja-backup/original.html'), 'utf8'), f.html);
+  } finally { f.cleanup(); }
+});
+test('interrupted legacy removal remains recoverable', () => {
+  const f = fixture(); try {
+    seedLegacy(f); fs.writeFileSync(f.file('index.html'), f.html);
+    assert.equal(f.run('recover').code, 0);
+    assert.equal(fs.existsSync(f.file('bitburner-ja.runtime.js')), false);
+    assert.equal(f.run('apply').code, 0);
+  } finally { f.cleanup(); }
+});
+for (const change of ['tampered', 'collision', 'bad-distribution']) test(`legacy migration rejects ${change} without modifying legacy files`, () => {
+  const f = fixture(); try {
+    seedLegacy(f);
+    if (change === 'tampered') fs.appendFileSync(f.file('bitburner-ja.runtime.js'), 'changed');
+    if (change === 'collision') fs.writeFileSync(f.file('dist/bitburner-ja.runtime.js'), 'other mod');
+    if (change === 'bad-distribution') fs.appendFileSync(path.join(f.dir, 'payload.js'), 'bad package');
+    const html = fs.readFileSync(f.file('index.html')); const payload = fs.readFileSync(f.file('bitburner-ja.runtime.js'));
+    const result = f.run('apply'); assert.equal(result.code, 1);
+    assert.match(result.text, change === 'bad-distribution' ? /resource corrupted/ : /Migration refused/);
+    assert.deepEqual(fs.readFileSync(f.file('index.html')), html);
+    assert.deepEqual(fs.readFileSync(f.file('bitburner-ja.runtime.js')), payload);
+  } finally { f.cleanup(); }
+});
+test('failure after migration restores original English HTML and preserves backup', () => {
+  const f = fixture(); try {
+    seedLegacy(f); const result = f.run('apply', '-TestFailAfterHtml');
+    assert.equal(result.code, 1); assert.match(result.text, /Rolled back/);
+    assert.equal(fs.readFileSync(f.file('index.html'), 'utf8'), f.html);
+    assert.equal(fs.existsSync(f.file('bitburner-ja.runtime.js')), false);
+    assert.equal(fs.existsSync(f.file('dist/bitburner-ja.runtime.js')), false);
+    assert.equal(f.run('recover').code, 0);
+  } finally { f.cleanup(); }
 });

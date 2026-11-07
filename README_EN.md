@@ -1,6 +1,6 @@
 # Bitburner JA — Windows Steam localization preview
 
-An unofficial, **partial and not game-validated** Japanese display patch. Version 0.2.1 is a development preview, not a complete translation.
+An unofficial, **partial and not game-validated** Japanese display patch. Version 0.2.2 is a development preview, not a complete translation.
 
 Target: Windows Steam Bitburner **3.0.1**, app **1812820**, build **23272653**, Electron **41.4.0**. All 24 pinned file hashes must match. No other builds, platforms or modified installations are supported. Windows PowerShell 5.1 is used; no additional runtime is needed by users. Windows 10/11 have not separately been tested.
 
@@ -16,7 +16,7 @@ The upstream scan example redeclares `let neighbor` in one code block. Its synta
 
 ## Installation and removal
 
-No GitHub Release is published. The locally generated artifact is `release/bitburner-ja-0.2.1-preview.zip`, accompanied by a SHA-256 file. Production installation requires the requester's approval; development did not modify production files.
+No GitHub Release is published. The locally generated artifact is `release/bitburner-ja-0.2.2-preview.zip`, accompanied by a SHA-256 file. Production installation requires the requester's approval; development did not modify production files.
 
 To review the helper without installing, open `dist/help-preview.html` after extracting the ZIP. This is a standalone preview, not a game screenshot or game validation.
 
@@ -28,7 +28,7 @@ To review the helper without installing, open `dist/help-preview.html` after ext
 
 Backups are retained in `.bitburner-ja-backup` inside the game directory. Do not edit or delete `original.html` or `state.json`. This tool does not back up saves. Logs are in `%LOCALAPPDATA%\BitburnerJa\logs`; review paths before sharing. No telemetry or automatic uploads are implemented.
 
-**Upgrading from 0.1.0:** remove the old patch using its matching installer first. An active different release is refused. Once original HTML and absence of a payload are verified, the new release can reuse the retained original backup. Do not delete backup files to force an upgrade.
+**Loader fix in 0.2.2:** Steam rejects JavaScript directly under resources/app; the payload now goes under resources/app/dist. A matching 0.2.0/0.2.1 legacy loader can be migrated by choosing Apply. Original backup, HTML and payload hashes are verified first. Other old/different payloads require removal with their matching installer first. Do not delete backup files. Earlier “Already applied” results verified file placement, not successful loading by the game.
 
 Unknown versions, hash mismatches, junctions and unmanaged payload files are refused. No elevation is requested. `Start.cmd` sets execution policy for its child process only. Do not change machine policy to bypass organizational restrictions.
 
@@ -50,6 +50,6 @@ Builds generate the display adapter and profile, not the game. The separate opti
 
 Read-only discovery: `npm.cmd run extract -- <game-folder>`. API extraction: `node scripts/read-docs.mjs <game-folder>`. Safe copy integration: `node scripts/verify-copy.mjs <game-folder>` (never launches the game). `inspect.mjs` is a maintainer-only profiling helper, not authorization to support arbitrary builds.
 
-`node scripts/verify-reference.mjs <game-folder>` verifies the 12 original page snapshots and 15 error fragments against the pinned live bundle, read-only. `npm.cmd test` rebuilds first so stale generated output cannot mask failures. There are 33 passing core tests; browser/game validation remains outstanding.
+`node scripts/verify-reference.mjs <game-folder>` verifies the 12 original page snapshots and 15 error fragments against the pinned live bundle, read-only. `npm.cmd test` rebuilds first so stale generated output cannot mask failures. There are 40 passing core tests; browser/game validation remains outstanding.
 
 See `CONTRIBUTING.md`, `docs/GLOSSARY.md`, `docs/ARCHITECTURE.md` and `docs/TRANSLATION_ISSUES.md`. Own tools/runtime: MIT. Upstream text and derivatives: Apache 2.0 with Commons Clause, with the complete upstream license in `licenses/Bitburner.txt`. See `THIRD_PARTY_NOTICES.md`. No game binaries, dependencies, saves or personal data are included in the ZIP. Unofficial and provided without warranty. Publication requires approval.

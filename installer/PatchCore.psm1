@@ -2,18 +2,20 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $script:Utf8 = New-Object System.Text.UTF8Encoding($false)
 $script:Target = 'resources/app/index.html'
-$script:Payload = 'resources/app/bitburner-ja.runtime.js'
-$script:Marker = '<script defer src="bitburner-ja.runtime.js" data-bitburner-ja="0.2.0"></script>'
+$script:Payload = 'resources/app/dist/bitburner-ja.runtime.js'
+$script:Marker = '<script defer src="dist/bitburner-ja.runtime.js" data-bitburner-ja="0.2.2"></script>'
+$script:LegacyPayload = 'resources/app/bitburner-ja.runtime.js'
+$script:LegacyMarker = '<script defer src="bitburner-ja.runtime.js" data-bitburner-ja="0.2.0"></script>'
 
 function Get-Sha([string]$Path) { (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant() }
 function Get-BytesSha([byte[]]$Bytes) {
     $sha = [Security.Cryptography.SHA256]::Create()
     try { return ([BitConverter]::ToString($sha.ComputeHash($Bytes))).Replace('-', '').ToLowerInvariant() } finally { $sha.Dispose() }
 }
-function Get-PatchedHtml([string]$Path) {
+function Get-PatchedHtml([string]$Path, [string]$Marker = $script:Marker) {
     $html = [IO.File]::ReadAllText($Path, $script:Utf8)
     if ([regex]::Matches($html, '</head>').Count -ne 1 -or $html.Contains('bitburner-ja.runtime.js')) { throw 'Unexpected HTML structure.' }
-    return ,$script:Utf8.GetBytes($html.Replace('</head>', $script:Marker + '</head>'))
+    return ,$script:Utf8.GetBytes($html.Replace('</head>', $Marker + '</head>'))
 }
 function Assert-SafePath([string]$Path) {
     $full = [IO.Path]::GetFullPath($Path)
@@ -78,10 +80,19 @@ function Get-State([string]$Root, $Profile) {
     if ((Get-Sha $backup) -ne $s.originalSha) { throw 'Backup SHA-256 mismatch. Refusing restore.' }
     $target = Get-ChildPath $Root $script:Target
     $payload = Get-ChildPath $Root $script:Payload
+    $legacyPayload = Get-ChildPath $Root $script:LegacyPayload
+    $legacyHash = Get-BytesSha (Get-PatchedHtml $backup $script:LegacyMarker)
+    $currentHash = Get-Sha $target
+    Add-Member -InputObject $s -NotePropertyName legacy -NotePropertyValue $false -Force
+    if (Test-Path -LiteralPath $legacyPayload) {
+        if ((Test-Path -LiteralPath $payload) -or $s.patchedSha -ne $legacyHash -or $s.payloadSha -ne $Profile.payloadSha256 -or (Get-Sha $legacyPayload) -ne $s.payloadSha -or ($currentHash -ne $s.originalSha -and $currentHash -ne $legacyHash)) { throw 'Legacy patch files changed or conflict. Migration refused.' }
+        $s.legacy = $true
+        return $s
+    }
     # An inactive, verified backup can be reused after an older release removed
     # its patch. Never migrate an active old payload or an unknown HTML file.
     if ((Get-Sha $target) -eq $s.originalSha -and -not (Test-Path -LiteralPath $payload)) {
-        return [pscustomobject]@{ schema = 1; originalSha = $s.originalSha; patchedSha = (Get-BytesSha (Get-PatchedHtml $backup)); payloadSha = $Profile.payloadSha256 }
+        return [pscustomobject]@{ schema = 1; originalSha = $s.originalSha; patchedSha = (Get-BytesSha (Get-PatchedHtml $backup)); payloadSha = $Profile.payloadSha256; legacy = $false }
     }
     if ($s.payloadSha -ne $Profile.payloadSha256) { throw 'Different patch release is active. Remove it with its original installer first.' }
     if ((Get-BytesSha (Get-PatchedHtml $backup)) -ne $s.patchedSha) { throw 'Backup state patched hash is invalid.' }
@@ -90,6 +101,7 @@ function Get-State([string]$Root, $Profile) {
 function Restore-Checked([string]$Root, $Profile, $State) {
     $target = Get-ChildPath $Root $script:Target
     $payload = Get-ChildPath $Root $script:Payload
+    if ($State.legacy) { $payload = Get-ChildPath $Root $script:LegacyPayload }
     # Preflight every affected file before making any change. Steam updates are never overwritten.
     $current = Get-Sha $target
     if ($current -ne $State.originalSha -and $current -ne $State.patchedSha) { throw 'Game HTML changed after patching. Restore refused; use Steam verification.' }
@@ -114,6 +126,7 @@ function Invoke-BitburnerPatch {
     if ($Action -eq 'status') {
         Assert-Compatible $root $profile -IgnoreIndex
         $s = Get-State $root $profile
+        if ($null -ne $s -and $s.legacy) { return 'Legacy loader detected: run apply to migrate to dist (game not yet verified)' }
         if ($null -ne $s -and (Get-Sha $target) -eq $s.patchedSha -and (Test-Path -LiteralPath $payload) -and (Get-Sha $payload) -eq $s.payloadSha) { return 'Applied' }
         if ($null -ne $s -and ((Get-Sha $target) -ne $s.originalSha -or (Test-Path -LiteralPath $payload))) { return 'Interrupted: run recover' }
         if ((Get-Sha $target) -ne $profile.hashes.($script:Target)) { throw 'HTML hash mismatch.' }
@@ -133,6 +146,15 @@ function Invoke-BitburnerPatch {
             return 'Restored (backup retained)'
         }
         Assert-Compatible $root $profile -IgnoreIndex
+        if ($null -ne $state -and $state.legacy) {
+            # Preflight the new package before removing the legacy loader.
+            $null = Assert-SafePath $PayloadPath
+            if ((Get-Sha $PayloadPath) -ne $profile.payloadSha256) { throw 'Distribution resource corrupted.' }
+            Restore-Checked $root $profile $state
+            $state = $null
+        }
+        $legacyPayload = Get-ChildPath $root $script:LegacyPayload
+        if (Test-Path -LiteralPath $legacyPayload) { throw 'Unmanaged legacy translation resource exists.' }
         if ($null -ne $state) {
             if ((Get-Sha $target) -eq $state.patchedSha -and (Test-Path -LiteralPath $payload) -and (Get-Sha $payload) -eq $state.payloadSha) { return 'Already applied' }
             if ((Get-Sha $target) -ne $state.originalSha -or (Test-Path -LiteralPath $payload)) { throw 'Interrupted state: run recover first.' }
@@ -146,7 +168,7 @@ function Invoke-BitburnerPatch {
         $backup = Get-ChildPath $root '.bitburner-ja-backup/original.html'
         if (-not (Test-Path -LiteralPath $backup)) { Write-Atomic $backup ([IO.File]::ReadAllBytes($target)) }
         if ((Get-Sha $backup) -ne $profile.hashes.($script:Target)) { throw 'Existing backup is not the original. Refusing overwrite.' }
-        $state = @{ schema = 1; originalSha = $profile.hashes.($script:Target); patchedSha = $patchedSha; payloadSha = $profile.payloadSha256 }
+        $state = @{ schema = 1; originalSha = $profile.hashes.($script:Target); patchedSha = $patchedSha; payloadSha = $profile.payloadSha256; legacy = $false }
         $statePath = Get-ChildPath $root '.bitburner-ja-backup/state.json'
         Write-Atomic $statePath ($script:Utf8.GetBytes(($state | ConvertTo-Json)))
         try {
