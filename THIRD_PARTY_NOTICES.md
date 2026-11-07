@@ -12,6 +12,8 @@ Copyright 2022 Daniel Y Xie. Additional contributions by the Bitburner contribut
 
 `translations/ja.tsv` の原文、対応する日本語訳、生成した翻訳リソース内の当該データ、抽出候補一覧はBitburnerの文章を元にしています。変更内容：原文を翻訳キーへ整理し、日本語訳を追加。原作のコード、API、コマンドの動作を変更するものではありません。翻訳データの利用・再配布には原作の条件も適用されます。
 
+0.2.0の `translations/api-reference.json` は実Steam版の基本API 12件の原文ドキュメントのスナップショットを含みます。`api-ja.tsv` はその説明文の日本語訳です。コード例とシグネチャは原文を保持し、生成文書には日本語訳を追加した旨の表示を付けています。`errors.json` の照合断片も原作エラー文言から採っています。これらの原文と派生訳にも原作ライセンスを保持します。
+
 配布物にはゲーム本体、ゲームのバンドル、source map、Electron、Chromium、Steamworks、React、フォント、画像、npm依存パッケージを含めません。これらは調査または検証に使用する既存環境の構成物です。ローカルの `upstream/` と `test-output/` は配布対象外です。
 
 独立したインストーラー・表示アダプター・開発ツールはMIT（ルートの `LICENSE`）。生成した表示アダプターは翻訳データも内包するため、原作ライセンスの表示と本ファイルを一緒に配布してください。

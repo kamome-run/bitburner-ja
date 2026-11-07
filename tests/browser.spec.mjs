@@ -34,6 +34,15 @@ const added=document.createElement('p');added.textContent='Parameters';document.
 control.click();await pause();check(label.textContent==='Terminal','updated original restore');check(added.textContent==='Parameters','added original restore');
 control.click();await pause();check(code.textContent===baseline,'code preserved');check(document.querySelector('#unknown').textContent==='Untranslated text remains in English.','fallback');
 check(document.documentElement.lang==='ja','lang attribute');check(document.documentElement.scrollWidth<=1280,'viewport width');
+document.querySelector('[data-bitburner-ja="help-open"]').click();await pause();
+let dialog=document.querySelector('#bitburner-ja-help');check(dialog&&dialog.open,'help dialog opens');
+let select=dialog.querySelector('select');check(select.options.length===12,'12 API pages');select.value='NS.scan';select.dispatchEvent(new Event('change'));await pause();
+check(dialog.textContent.includes('構文エラー'),'upstream scan warning');
+Array.from(dialog.querySelectorAll('button')).find(b=>b.textContent==='エラーを調べる').click();await pause();
+let errorInput=dialog.querySelector('textarea');errorInput.value='scan: Invalid host: unknown';errorInput.dispatchEvent(new Event('input'));
+Array.from(dialog.querySelectorAll('button')).find(b=>b.textContent==='説明を表示').click();await pause();
+check(dialog.textContent.includes('対象のホストを見つけられません'),'Japanese error explanation');
+dialog.close();await pause();check(!document.querySelector('#bitburner-ja-help'),'help dialog closes');
 const result=document.createElement('pre');result.id='test-result';result.textContent=errors.length?'FAIL '+JSON.stringify(errors):'PASS all browser checks';document.body.appendChild(result);
 });</script></html>`);
   try {

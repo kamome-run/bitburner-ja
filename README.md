@@ -23,9 +23,13 @@ Windows用Steam版Bitburnerの表示を日本語にする、非公式の開発�
 
 未翻訳：ストーリー、イベント、アイテム説明の大半、設定の詳細、多くのAPI仕様・エラー、ターミナルの出力、スクリプトログ。コード・入力欄・エディター・ドラッグ可能なログ画面は意図的に保護し、翻訳しません。未収録の文章は英語のまま表示します。
 
+0.2.0では、既存UIの翻訳とは別に、**基本API 12件の補助リファレンス**（説明文95行、コード例・シグネチャは原文保持）と、**エラー15種類の解説**を追加しました。これらは上記のJSX一致率には加算していません。元のゲーム内ドキュメントやエラー表示を置き換える機能ではありません。
+
 ## 入手方法
 
-この作業で生成した `release/bitburner-ja-0.1.0-preview.zip` が配布候補です。GitHub Releasesには未公開で、ダウンロードURLはまだありません。ZIPと同じフォルダーの `.sha256` で破損を確認できます。署名付きインストーラーではありません。
+この作業で生成した `release/bitburner-ja-0.2.0-preview.zip` が配布候補です。GitHub Releasesには未公開で、ダウンロードURLはまだありません。ZIPと同じフォルダーの `.sha256` で破損を確認できます。署名付きインストーラーではありません。
+
+ゲームへ適用せずにヘルプを確認する場合は、ZIP展開後の `dist/help-preview.html` をダブルクリックしてください。これは単体の検討用画面で、ゲーム本体やセーブは使用しません。この環境では実ブラウザー表示を検証できていません。
 
 ## インストール方法
 
@@ -46,9 +50,23 @@ Windows用Steam版Bitburnerの表示を日本語にする、非公式の開発�
 
 画面右上に追加される `English` / `日本語` ボタンで切り替えます。選択は翻訳専用のlocalStorageキー `bitburner-ja.locale.v1` に保存します。ゲームのセーブ形式には追加しません。保存できない環境では次回起動時に日本語になります。
 
+## APIの説明・エラー解説を読む
+
+右上の「日本語ヘルプ」を押すと、補助ヘルプを開けます。ヘルプ内のEnglish／日本語ボタンでも言語を切り替えられます。
+
+- 「APIリファレンス」でAPIを選ぶと、シグネチャ・引数・戻り値・補足・コード例を読めます。対象はhack、grow、weaken、sleep、scan、getHostname、getServerMoneyAvailable、getServerSecurityLevel、hasRootAccess、nuke、scp、execです。
+- 「エラーを調べる」に原文を貼り付け、「説明を表示」を押すと、対応する原因と確認手順の候補を表示します。原文を変更せず、入力を実行・保存・送信しません。閉じるか「入力を消去」で消去します。
+- 収録されていないAPIへの参照は名前と参照先のみで表示し、ヘルプ内の移動や外部ページの自動表示は行いません。
+
+原作のscanの例には、同じブロック内でlet neighborを二重宣言する問題があります。元のコードは保持し、ヘルプ内に注意書きを表示します。例全体をそのまま実行せず、個別に参照してください。
+
 ## アンインストール方法
 
 Bitburnerを終了し、`Start.cmd` の `3` を選びます。`Restored (backup retained)` と表示されれば、元のHTMLを復元し、追加した翻訳リソースを取り除いています。バックアップは安全のため残します。セーブデータには触れません。
+
+## パッチ自体を更新する場合
+
+0.1.0などの旧版を適用済みの場合は、**先に旧版のStart.cmdで解除**し、その後に0.2.0を適用します。新旧を重ねて適用することは拒否します。解除済みで元のHTMLとバックアップのハッシュが一致し、翻訳リソースが残っていない場合は、旧版のバックアップを安全に再利用できます。バックアップフォルダーを削除して対処しないでください。
 
 ## バックアップ・復元
 
@@ -102,10 +120,13 @@ npm.cmd run release
 ```powershell
 npm.cmd run extract -- 'C:\Program Files (x86)\Steam\steamapps\common\Bitburner'
 node scripts/read-docs.mjs 'C:\Program Files (x86)\Steam\steamapps\common\Bitburner'
+node scripts/verify-reference.mjs 'C:\Program Files (x86)\Steam\steamapps\common\Bitburner'
 node scripts/verify-copy.mjs 'C:\Program Files (x86)\Steam\steamapps\common\Bitburner'
 ```
 
 抽出は読み取り専用です。コピー検証は `test-output/` 内に24ファイルのコピーを作って操作し、ゲームは起動しません。`scripts/inspect.mjs` は保守者用の互換性プロファイル作成ツールで、対応版の追加検証の代わりにはなりません。
+
+`verify-reference.mjs` は、同梱した12件の文書原文と15件のエラー断片が、ハッシュを固定したSteam版バンドルに一致するかを読み取り専用で確認します。`npm.cmd test` は先に最新の翻訳リソースをビルドするため、古い生成物を使って成功扱いにはしません。
 
 ## 翻訳への貢献
 

@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 $script:Utf8 = New-Object System.Text.UTF8Encoding($false)
 $script:Target = 'resources/app/index.html'
 $script:Payload = 'resources/app/bitburner-ja.runtime.js'
-$script:Marker = '<script defer src="bitburner-ja.runtime.js" data-bitburner-ja="0.1.0"></script>'
+$script:Marker = '<script defer src="bitburner-ja.runtime.js" data-bitburner-ja="0.2.0"></script>'
 
 function Get-Sha([string]$Path) { (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant() }
 function Get-BytesSha([byte[]]$Bytes) {
@@ -73,9 +73,17 @@ function Get-State([string]$Root, $Profile) {
     $stateFile = Get-ChildPath $Root '.bitburner-ja-backup/state.json'
     if (-not (Test-Path -LiteralPath $stateFile)) { return $null }
     $s = Get-Content -LiteralPath $stateFile -Raw -Encoding UTF8 | ConvertFrom-Json
-    if ($s.schema -ne 1 -or $s.originalSha -ne $Profile.hashes.($script:Target) -or $s.payloadSha -ne $Profile.payloadSha256 -or $s.patchedSha -notmatch '^[a-f0-9]{64}$') { throw 'Invalid backup state. Preserve files and consult README.' }
+    if ($s.schema -ne 1 -or $s.originalSha -ne $Profile.hashes.($script:Target) -or $s.patchedSha -notmatch '^[a-f0-9]{64}$') { throw 'Invalid backup state. Preserve files and consult README.' }
     $backup = Get-ChildPath $Root '.bitburner-ja-backup/original.html'
     if ((Get-Sha $backup) -ne $s.originalSha) { throw 'Backup SHA-256 mismatch. Refusing restore.' }
+    $target = Get-ChildPath $Root $script:Target
+    $payload = Get-ChildPath $Root $script:Payload
+    # An inactive, verified backup can be reused after an older release removed
+    # its patch. Never migrate an active old payload or an unknown HTML file.
+    if ((Get-Sha $target) -eq $s.originalSha -and -not (Test-Path -LiteralPath $payload)) {
+        return [pscustomobject]@{ schema = 1; originalSha = $s.originalSha; patchedSha = (Get-BytesSha (Get-PatchedHtml $backup)); payloadSha = $Profile.payloadSha256 }
+    }
+    if ($s.payloadSha -ne $Profile.payloadSha256) { throw 'Different patch release is active. Remove it with its original installer first.' }
     if ((Get-BytesSha (Get-PatchedHtml $backup)) -ne $s.patchedSha) { throw 'Backup state patched hash is invalid.' }
     return $s
 }

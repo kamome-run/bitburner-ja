@@ -6,6 +6,8 @@
 
 - `translations/ja.tsv`：ID、優先度、英語、日本語の4列。UTF-8、1項目1行、タブ区切り。
 - `runtime/`：ゲームロジックとは独立した表示アダプター。
+- `translations/api-reference.json` / `api-ja.tsv`：12件の原文スナップショットと、日本語訳の対応。原文SHA-256・コード保持を検査。
+- `translations/errors.json` / `help-ui.json`：原文を変更しないエラー解説と、ヘルプの英日ラベル。
 - `translations/keys.d.ts`：ビルド時に生成するTranslationKeyのunion型。
 - `installer/`：Windows PowerShell 5.1のCLIとトランザクション処理。
 - `patches/`：24ファイルのSHA-256とSteamバージョン情報。
@@ -26,6 +28,12 @@ npm.cmd test
 ```
 
 チェックは重複ID・重複英語・列数・日本語の有無・プレースホルダー・バッククォート内コードを検査します。文脈、固有名詞、コードブロック全体の意味、折り返しの適切さを保証しません。翻訳者のレビューと実画面でのQAが必要です。
+
+補助APIについては `scripts/api-catalog.mjs` が対象文書の説明行の欠落、原文ハッシュ、全コードブロック・シグネチャ・インラインコード・リンク先を検査します。`node scripts/verify-reference.mjs <ゲームフォルダー>` で実バンドルとの原文一致を読み取り専用で確認できます。NS.scanの原作例の構文エラーは維持し、両言語の注記と検査を残してください。対象外ページの翻訳率へ加算しません。
+
+ヘルプ描画は限定したMarkdownをDOM APIで構築し、innerHTML・eval・任意URLへの自動移動を使用しません。コードブロックは文字列のまま表示します。エラー入力はメモリー内だけで扱い、閉じたときに消去します。ログへの入力保存やテレメトリーを追加しないでください。
+
+`npm.cmd test` はpretestで先にビルドします。ビルドに失敗した状態の古いdistを検証結果として扱わないでください。ソースの改行は.gitattributesとビルド処理で正規化します。
 
 ## 新規対象の抽出
 

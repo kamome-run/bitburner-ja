@@ -7,17 +7,17 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Catalog validation failed.' }
     & node scripts/build.mjs
     if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
-    & node --test tests/translation.test.mjs tests/adapter.test.mjs tests/installer.test.mjs
+    & node --test tests/translation.test.mjs tests/adapter.test.mjs tests/installer.test.mjs tests/help.test.mjs
     if ($LASTEXITCODE -ne 0) { throw 'Core tests failed; package not created.' }
     $release = Join-Path $base 'release'
     $null = New-Item -ItemType Directory -Path $release -Force
     $stageRoot = Join-Path $release ('stage-' + [Guid]::NewGuid().ToString('N'))
     $stage = Join-Path $stageRoot 'bitburner-ja'
     $null = New-Item -ItemType Directory -Path $stage -Force
-    $allowed = @('README.md','README_EN.md','CONTRIBUTING.md','CHANGELOG.md','LICENSE','THIRD_PARTY_NOTICES.md','Start.cmd','package.json','package-lock.json','.gitignore','translations','runtime','patches','installer','scripts','tests','docs','licenses','.github')
+    $allowed = @('README.md','README_EN.md','CONTRIBUTING.md','CHANGELOG.md','LICENSE','THIRD_PARTY_NOTICES.md','Start.cmd','package.json','package-lock.json','.gitignore','.gitattributes','translations','runtime','patches','installer','scripts','tests','docs','licenses','.github')
     foreach ($name in $allowed) { Copy-Item -LiteralPath (Join-Path $base $name) -Destination $stage -Recurse }
     $null = New-Item -ItemType Directory -Path (Join-Path $stage 'dist')
-    foreach ($file in @('bitburner-ja.runtime.js','profile.json')) { Copy-Item -LiteralPath (Join-Path $base ('dist/' + $file)) -Destination (Join-Path $stage 'dist') }
+    foreach ($file in @('bitburner-ja.runtime.js','profile.json','help-preview.html')) { Copy-Item -LiteralPath (Join-Path $base ('dist/' + $file)) -Destination (Join-Path $stage 'dist') }
     # Reproducible Node source is included, but no game copies, maps, logs, saves or dependency trees.
     $items = @(Get-ChildItem -LiteralPath $stage -Recurse -File -Force)
     $manifest = foreach ($item in ($items | Sort-Object FullName)) {
@@ -27,7 +27,9 @@ try {
     }
     [IO.File]::WriteAllLines((Join-Path $stage 'MANIFEST.sha256'), [string[]]$manifest, (New-Object Text.UTF8Encoding($false)))
     Add-Type -AssemblyName System.IO.Compression.FileSystem
-    $zip = Join-Path $release 'bitburner-ja-0.1.0-preview.zip'
+    $version = (Get-Content -LiteralPath (Join-Path $base 'package.json') -Raw | ConvertFrom-Json).version
+    if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid package version.' }
+    $zip = Join-Path $release ('bitburner-ja-' + $version + '-preview.zip')
     if (Test-Path -LiteralPath $zip) { throw "ZIP already exists; rename it before generating a new candidate: $zip" }
     [IO.Compression.ZipFile]::CreateFromDirectory($stageRoot, $zip, [IO.Compression.CompressionLevel]::Optimal, $false)
     $hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()

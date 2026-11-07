@@ -1,0 +1,96 @@
+en	ja
+**Signature:**	**シグネチャ：**
+## Parameters	## 引数
+Parameter	引数
+Type	型
+Description	説明
+**Returns:**	**戻り値：**
+## Remarks	## 補足
+## Example	## 使用例
+## Example 1	## 使用例1
+## Example 2	## 使用例2
+RAM cost: 0 GB	RAM使用量：0 GB
+RAM cost: 0.05 GB	RAM使用量：0.05 GB
+RAM cost: 0.1 GB	RAM使用量：0.1 GB
+RAM cost: 0.15 GB	RAM使用量：0.15 GB
+RAM cost: 0.2 GB	RAM使用量：0.2 GB
+RAM cost: 0.6 GB	RAM使用量：0.6 GB
+RAM cost: 1.3 GB	RAM使用量：1.3 GB
+Steal a server's money.	サーバーのお金を盗みます。
+_(Optional)_ Hostname/IP of the target server to hack. Optional. Defaults to current server if not provided.	（省略可能）hack対象のサーバーのホスト名またはIPアドレス。省略すると、スクリプトを実行しているサーバーが対象になります。
+_(Optional)_ Optional parameters for configuring function behavior.	（省略可能）関数の動作を設定するオプションです。
+A promise that resolves to the amount of money stolen (which is zero if the hack is unsuccessful).	盗んだ金額を結果として返すPromise。ハッキングに失敗した場合、金額は0になります。
+Function that is used to try and hack servers to steal money and gain hacking experience. The runtime for this command depends on your hacking level and the target server’s security level when this function is called. In order to hack a server you must first gain root access to that server and also have the required hacking level.	サーバーをハッキングして、お金とハッキング経験値を得ようとする関数です。所要時間は、呼び出し時点の自分のハッキングレベルと対象のセキュリティレベルで決まります。実行するには、対象のroot権限と、必要なハッキングレベルが必要です。
+A script can hack a server from anywhere. It does not need to be running on the same server to hack that server. For example, you can create a script that hacks the `foodnstuff` server and run that script on any server in the game.	スクリプトは、どのサーバーで実行していても対象をハッキングできます。対象サーバー上で実行する必要はありません。たとえば、`foodnstuff`をハッキングするスクリプトを作り、ゲーム内の別のサーバーで動かせます。
+A successful `hack()` on a server will raise that server’s security level by 0.002 per thread. You can use [hackAnalyzeSecurity](./bitburner.ns.hackanalyzesecurity.md) to calculate the security increase for a number of threads.	`hack()`が成功すると、対象のセキュリティレベルがスレッド1本につき0.002上がります。複数スレッドによる上昇量は[hackAnalyzeSecurity](./bitburner.ns.hackanalyzesecurity.md)で計算できます。
+Spoof money in a server's bank account, increasing the amount available.	サーバーの銀行口座を操作し、利用できるお金を増やします。
+_(Optional)_ Hostname/IP of the target server to grow. Optional. Defaults to current server if not provided.	（省略可能）grow対象のサーバーのホスト名またはIPアドレス。省略すると、スクリプトを実行しているサーバーが対象になります。
+The total effective multiplier that was applied to the server's money (after both additive and multiplicative growth).	加算と乗算の両方による増加を含めた、サーバーのお金に対する実際の増加倍率。
+Use your hacking skills to increase the amount of money available on a server.	ハッキングスキルを使い、サーバー内の利用できるお金を増やします。
+Once the grow is complete, $1 is added to the server's available money for every script thread. This additive growth allows for rescuing a server even after it is emptied.	growが完了すると、スレッド1本につき1ドルがサーバーのお金に加算されます。この加算があるため、残高が0になったサーバーでもお金を回復させられます。
+After this addition, the thread count is also used to determine a multiplier, which the server's money is then multiplied by.	加算の後、スレッド数から決まる倍率がサーバーのお金に掛けられます。
+The multiplier scales exponentially with thread count, and its base depends on the server's security level and in inherent "growth" statistic that varies between different servers.	倍率はスレッド数に応じて指数的に大きくなります。その底は、セキュリティレベルと、サーバーごとに異なる固有のgrowth値で決まります。
+[getServerGrowth](./bitburner.ns.getservergrowth.md) can be used to check the inherent growth statistic of a server.	サーバー固有のgrowth値は、[getServerGrowth](./bitburner.ns.getservergrowth.md)で確認できます。
+[growthAnalyze](./bitburner.ns.growthanalyze.md) can be used to determine the number of threads needed for a specified multiplicative portion of server growth.	お金を指定の倍率に増やすために必要なスレッド数は、[growthAnalyze](./bitburner.ns.growthanalyze.md)で計算できます。この計算が対象にするのは、乗算による増加分です。
+To determine the effect of a single grow, obtain access to the Formulas API and use [formulas.hacking.growPercent](./bitburner.hackingformulas.growamount.md)<!-- -->, or invert [growthAnalyze](./bitburner.ns.growthanalyze.md)<!-- -->.	1回のgrowの効果を求めるには、Formulas APIを利用できる状態にして[formulas.hacking.growPercent](./bitburner.hackingformulas.growamount.md)を使うか、[growthAnalyze](./bitburner.ns.growthanalyze.md)の逆算を行います。
+To determine how many threads are needed to return a server to max money, obtain access to the Formulas API and use [formulas.hacking.growThreads](./bitburner.hackingformulas.growthreads.md)<!-- -->, or [NS.growthAnalyze()](./bitburner.ns.growthanalyze.md) \*if\* the server will be at the same security in the future.	サーバーのお金を最大まで戻すのに必要なスレッド数を求めるには、Formulas APIの[formulas.hacking.growThreads](./bitburner.hackingformulas.growthreads.md)を使います。または、その後もセキュリティレベルが同じという条件で、[NS.growthAnalyze()](./bitburner.ns.growthanalyze.md)を使えます。
+Like [hack](./bitburner.ns.hack.md)<!-- -->, `grow` can be called on any hackable server, regardless of where the script is running. Hackable servers are any servers not owned by the player.	[hack](./bitburner.ns.hack.md)と同様に、`grow`はスクリプトの実行場所に関係なく、ハッキング可能なサーバーに対して呼び出せます。プレイヤーが所有していないサーバーが対象です。
+The grow() command requires root access to the target server, but there is no required hacking level to run the command. It also raises the security level of the target server based on the number of threads. The security increase can be determined using [growthAnalyzeSecurity](./bitburner.ns.growthanalyzesecurity.md)<!-- -->.	grow()の実行には対象のroot権限が必要ですが、ハッキングレベルの条件はありません。実行すると、スレッド数に応じて対象のセキュリティレベルが上がります。上昇量は[growthAnalyzeSecurity](./bitburner.ns.growthanalyzesecurity.md)で計算できます。
+Reduce a server's security level.	サーバーのセキュリティレベルを下げます。
+_(Optional)_ Hostname/IP of the target server to weaken. Optional. Defaults to current server if not provided.	（省略可能）weaken対象のサーバーのホスト名またはIPアドレス。省略すると、スクリプトを実行しているサーバーが対象になります。
+A promise that resolves to the value by which security was reduced.	セキュリティレベルが下がった量を結果として返すPromise。
+Use your hacking skills to attack a server’s security, lowering the server’s security level. The runtime for this function depends on your hacking level and the target server’s security level when this function is called.	ハッキングスキルを使い、対象のセキュリティレベルを下げます。所要時間は、呼び出し時点の自分のハッキングレベルと対象のセキュリティレベルで決まります。
+This function usually lowers the security level of the target server by 0.05 per thread, and only in unusual situations does it do less. Use [weakenAnalyze](./bitburner.ns.weakenanalyze.md) to determine the exact value.	通常はスレッド1本につき対象のセキュリティレベルを0.05下げます。特殊な状況では、これより小さくなることがあります。正確な値は[weakenAnalyze](./bitburner.ns.weakenanalyze.md)で求められます。
+Like [hack](./bitburner.ns.hack.md) and [grow](./bitburner.ns.grow.md)<!-- -->, `weaken` can be called on any server, regardless of where the script is running. This function requires root access to the target server, but there is no required hacking level to run the function.	[hack](./bitburner.ns.hack.md)や[grow](./bitburner.ns.grow.md)と同様に、`weaken`はスクリプトの実行場所に関係なく対象に呼び出せます。対象のroot権限が必要ですが、ハッキングレベルの条件はありません。
+Suspends the script for n milliseconds.	スクリプトをnミリ秒間待機させます。
+_(Optional)_ Number of milliseconds to sleep. Default to 0.	（省略可能）待機する時間（ミリ秒）。既定値は0です。
+A promise that resolves to true when the sleep is completed.	待機が終わるとtrueを結果として返すPromise。
+Note that the actual delay may be longer than intended. For more information, please check [https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout\#delay](https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout#delay)<!-- -->.	実際の待機時間は、指定した時間より長くなることがあります。詳しくは[setTimeoutの遅延について](https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout#delay)を参照してください。
+Get the list of hostnames or IP addresses connected to a server. This function does not return darknet servers (e.g., darkweb). Use [probe](./bitburner.darknet.probe.md) if you want to list darknet servers.	サーバーに直接接続しているホスト名またはIPアドレスを一覧取得します。darkwebなどのdarknetサーバーは返しません。darknetの一覧には[probe](./bitburner.darknet.probe.md)を使ってください。
+_(Optional)_ Optional. Hostname/IP of the server to scan, default to current server.	（省略可能）調べるサーバーのホスト名またはIPアドレス。既定では、スクリプトを実行しているサーバーを調べます。
+_(Optional)_ Optional. Controls whether the function returns IPs.	（省略可能）ホスト名ではなくIPアドレスを返すかどうかを指定します。
+Returns an array of hostnames.	ホスト名の配列を返します。
+Returns an array containing the hostnames or IP addresses of all servers that are one node way from the specified target server. The hostnames/IPs in the returned array are strings. Returns hostnames by default.	対象から1ノード先にあるすべてのサーバーのホスト名またはIPアドレスを、文字列の配列で返します。既定ではホスト名を返します。
+The server network is a tree graph with the home server at the root. The parent node is always the first item of the returned array.	サーバーネットワークはhomeを根とする木構造です。返される配列では、親ノードが常に先頭になります。
+For example, let's say the network looks like this:	たとえば、次のようなネットワークを考えます。
+ns.scan("home"): \["n00dles", "joesguns"\]: "home" is the root, so it does not have a parent node.	ns.scan("home"): \["n00dles", "joesguns"\]。"home"は根なので、親ノードはありません。
+ns.scan("n00dles"): \["home"\]: "home" is the parent node of "n00dles".	ns.scan("n00dles"): \["home"\]。"n00dles"の親ノードは"home"です。
+ns.scan("joesguns"): \["home", "CSEC"\]: "home" is the parent node of "joesguns".	ns.scan("joesguns"): \["home", "CSEC"\]。"joesguns"の親ノードは"home"です。
+ns.scan("CSEC"): \["joesguns", "omega-net"\]: "joesguns" is the parent node of "CSEC".	ns.scan("CSEC"): \["joesguns", "omega-net"\]。"CSEC"の親ノードは"joesguns"です。
+ns.scan("omega-net"): \["CSEC"\]: "CSEC" is the parent node of "omega-net".	ns.scan("omega-net"): \["CSEC"\]。"omega-net"の親ノードは"CSEC"です。
+If you run the "scan-analyze" command at home, it won't show all servers due to its limited maximum depth. You can use this function with BFS (Breadth-first search) or DFS (Depth-first search) to traverse the network and discover all servers.	homeでscan-analyzeを実行しても、探索できる深さに上限があるため、すべてのサーバーは表示されません。この関数と幅優先探索（BFS）または深さ優先探索（DFS）を組み合わせると、ネットワーク全体を探索できます。
+Returns a string with the hostname of the server that the script is running on.	スクリプトを実行しているサーバーのホスト名を文字列で返します。
+Hostname of the server that the script runs on.	スクリプトを実行しているサーバーのホスト名。
+Get money available on a server.	サーバー内の利用できるお金を取得します。
+_(Optional)_ Hostname/IP of the target server. Optional. Defaults to current server if not provided.	（省略可能）対象サーバーのホスト名またはIPアドレス。省略すると、スクリプトを実行しているサーバーが対象になります。
+Amount of money available on the server.	サーバー内の利用できるお金の量。
+Returns the amount of money available on a server. Running this function on the home computer will return the player’s money.	サーバー内の利用できるお金の量を返します。homeを対象にすると、プレイヤーの所持金を返します。
+Get server security level.	サーバーのセキュリティレベルを取得します。
+Security level of the target server.	対象サーバーのセキュリティレベル。
+Returns the security level of the target server. A server’s security level is denoted by a number, typically between 1 and 100 (but it can go above 100).	対象のセキュリティレベルを返します。通常は1から100までの数値ですが、100を超える場合もあります。
+Check if you have root access on a server.	サーバーのroot権限を取得しているか確認します。
+True if player has root access to the specified target server, and false otherwise.	指定したサーバーのroot権限を取得していればtrue、それ以外はfalse。
+Returns a boolean indicating whether or not the player has root access to the specified target server.	指定したサーバーのroot権限を取得しているかどうかを、真偽値で返します。
+Runs NUKE.exe on a server.	サーバーに対してNUKE.exeを実行します。
+True if the player runs the program successfully, and false otherwise.	プログラムの実行に成功した場合はtrue、それ以外はfalse。
+Running NUKE.exe on a target server gives you root access which means you can execute scripts on said server. NUKE.exe must exist on your home computer.	対象にNUKE.exeを実行するとroot権限を取得し、そのサーバー上でスクリプトを実行できるようになります。homeにNUKE.exeが必要です。
+Each server has a different number of required open ports. If that number is greater than 0, you have to open its ports before nuking it. You can check the requirement with [getServerNumPortsRequired](./bitburner.ns.getservernumportsrequired.md) or [getServer().numOpenPortsRequired](./bitburner.server.numopenportsrequired.md)<!-- -->.	必要な開放ポート数はサーバーごとに異なります。0より大きい場合は、NUKE.exeを使う前にポートを開く必要があります。必要数は[getServerNumPortsRequired](./bitburner.ns.getservernumportsrequired.md)または[getServer().numOpenPortsRequired](./bitburner.server.numopenportsrequired.md)で確認できます。
+Note that the server's required hacking level is not a requirement of nuking. You can nuke a server as long as you open enough ports, regardless of your hacking level.	サーバーの必要ハッキングレベルは、NUKE.exeの実行条件ではありません。必要な数のポートが開いていれば、自分のハッキングレベルに関係なく実行できます。
+Copy file between servers.	サーバー間でファイルをコピーします。
+Filename or an array of filenames of text/script/literature files to copy. Note that if a file is located in a subdirectory, the filename must include the leading `/`<!-- -->.	コピーするテキスト・スクリプト・文学ファイルのファイル名、またはファイル名の配列。サブディレクトリー内のファイルでは、先頭の`/`を含めて指定します。
+Hostname/IP of the destination server, which is the server to which the file will be copied.	コピー先サーバーのホスト名またはIPアドレス。
+_(Optional)_ Hostname/IP of the source server, which is the server from which the file will be copied. This argument is optional and if it’s omitted the source will be the current server.	（省略可能）コピー元サーバーのホスト名またはIPアドレス。省略すると、スクリプトを実行しているサーバーがコピー元になります。
+True if the file is successfully copied over and false otherwise. If the files argument is an array then this function will return false if any of the operations failed.	コピーに成功すればtrue、それ以外はfalse。filesが配列の場合、1件でも失敗するとfalseを返します。
+Copies text, script or literature (.lit) file(s) to another server. The files argument can be either a string specifying a single file to copy, or an array of strings specifying multiple files to copy.	テキスト、スクリプト、文学（.lit）ファイルを別のサーバーへコピーします。filesには、1件のファイル名を文字列で指定するか、複数のファイル名を文字列の配列で指定できます。
+For darknet servers: The destination requires a session, but unlike [exec](./bitburner.ns.exec.md)<!-- -->, does not require a direct connection — scp works at any distance. The source server has no darknet requirements (no session or connection needed). Use [dnet.authenticate](./bitburner.darknet.authenticate.md) (requires direct connection) or [dnet.connectToSession](./bitburner.darknet.connecttosession.md) (at any distance) to establish a session.	darknetの場合：コピー先とのセッションが必要ですが、[exec](./bitburner.ns.exec.md)とは異なり、直接の接続は不要です。scpは距離に関係なく使えます。コピー元にはセッションや接続の条件はありません。セッションを確立するには、直接接続が必要な[dnet.authenticate](./bitburner.darknet.authenticate.md)、または距離を問わない[dnet.connectToSession](./bitburner.darknet.connecttosession.md)を使います。
+Start another script on any server.	指定したサーバーで別のスクリプトを起動します。
+Filename of script to execute. This file must already exist on the target server.	実行するスクリプトのファイル名。対象サーバーに、あらかじめファイルが存在する必要があります。
+Hostname/IP of the target server on which to execute the script.	スクリプトを実行する対象サーバーのホスト名またはIPアドレス。
+_(Optional)_ Either an integer number of threads for new script, or a [RunOptions](./bitburner.runoptions.md) object. Threads defaults to 1.	（省略可能）新しいスクリプトのスレッド数を整数で指定するか、[RunOptions](./bitburner.runoptions.md)オブジェクトを指定します。スレッド数の既定値は1です。
+Additional arguments to pass into the new script that is being run. Note that if any arguments are being passed into the new script, then the third argument threadOrOptions must be filled in with a value.	新しいスクリプトへ渡す追加の引数です。追加引数を渡す場合は、第3引数threadOrOptionsも省略せずに指定してください。
+Returns the PID of a successfully started script, and 0 otherwise.	起動に成功したスクリプトのPIDを返します。失敗した場合は0です。
+Run a script as a separate process on a specified server. This is similar to the function [run](./bitburner.ns.run.md)<!-- -->, except that it can be used to run a script that already exists on any server, instead of just the current server.	指定したサーバーで、スクリプトを別のプロセスとして実行します。[run](./bitburner.ns.run.md)と似ていますが、現在のサーバーだけでなく、指定したサーバーに存在するスクリプトを起動できます。
+If the script was successfully started, then this function returns the PID of that script. Otherwise, it returns 0.	起動できた場合は、そのスクリプトのPIDを返します。起動できなかった場合は0を返します。
+PID stands for Process ID. The PID is a unique identifier for each script across all hosts. The PID will always be a positive integer.	PIDはProcess IDの略です。すべてのホストを通じて各スクリプトを一意に識別する、正の整数です。
+Running this function with 0 or fewer threads will cause a runtime error.	スレッド数に0以下を指定すると、実行時エラーになります。
+For darknet servers: A session must be established with the target server, and the script must be running on a server that is directly connected to the target, or the target must have a backdoor or stasis link installed.	darknetの場合：対象とのセッションが必要です。さらに、実行元サーバーが対象へ直接接続しているか、対象にbackdoorまたはstasis linkが設置されている必要があります。

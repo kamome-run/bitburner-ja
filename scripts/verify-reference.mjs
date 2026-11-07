@@ -1,0 +1,18 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { root } from './catalog.mjs';
+import { loadHelpCatalog } from './help-catalog.mjs';
+import { rawApiPages } from './api-source.mjs';
+const game = process.argv[2];
+if (!game) throw Error('Usage: node scripts/verify-reference.mjs <Steam Bitburner directory>');
+const bytes = fs.readFileSync(path.join(game, 'resources/app/dist/main.bundle.js'));
+const profile = JSON.parse(fs.readFileSync(new URL('patches/steam-3.0.1.json', root)));
+if (crypto.createHash('sha256').update(bytes).digest('hex') !== profile.hashes['resources/app/dist/main.bundle.js']) throw Error('Unsupported source bundle');
+const bundle = bytes.toString('utf8'); const originals = rawApiPages(bundle); const catalog = loadHelpCatalog();
+for (const page of catalog.pages) if (originals.get(page.id) !== page.en) throw Error('Source API mismatch: ' + page.id);
+for (const error of catalog.errors) if (!bundle.includes(error.match)) throw Error('Source error wording not found: ' + error.id);
+const report = { gameVersion: '3.0.1', buildId: profile.buildId, apiPagesMatched: catalog.pages.length, errorFragmentsMatched: catalog.errors.length, readOnly: true };
+fs.mkdirSync(new URL('test-output/', root), { recursive: true });
+fs.writeFileSync(new URL('test-output/reference-verification.json', root), JSON.stringify(report, null, 2) + '\n');
+console.log(`PASS: ${catalog.pages.length} API source snapshots and ${catalog.errors.length} error fragments match the pinned live bundle (read-only).`);

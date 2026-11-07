@@ -10,6 +10,7 @@
   const protectedSelector = 'script,style,pre,code,kbd,samp,input,textarea,select,[contenteditable],.monaco-editor,.monaco-hover,#terminal,.react-draggable,[data-bitburner-ja], [data-ja-preserve]';
   let observer;
   let control;
+  let help;
   function renderText(node) {
     if (!node.parentElement || node.parentElement.closest(protectedSelector)) return;
     const previous = original.get(node);
@@ -38,11 +39,12 @@
     visit(document.body);
     control.textContent = locale === 'ja' ? 'English' : '日本語';
     control.setAttribute('aria-label', locale === 'ja' ? 'Switch to English' : '日本語に切り替え');
+    help?.refresh();
     observe();
   }
   function start() {
     const style = document.createElement('style');
-    style.textContent = 'html[lang="ja"] body{font-family:"Yu Gothic UI",Meiryo,monospace} html[lang="ja"] .MuiTypography-root,html[lang="ja"] .MuiButton-root{font-family:inherit;line-break:strict;overflow-wrap:anywhere} [data-bitburner-ja]{position:fixed;right:12px;top:8px;z-index:20000;padding:6px 12px;background:#111;color:#0f0;border:1px solid #0f0;cursor:pointer;font:14px "Yu Gothic UI",sans-serif}';
+    style.textContent = 'html[lang="ja"] body{font-family:"Yu Gothic UI",Meiryo,monospace} html[lang="ja"] .MuiTypography-root,html[lang="ja"] .MuiButton-root{font-family:inherit;line-break:strict;overflow-wrap:anywhere} [data-bitburner-ja="locale"]{position:fixed;right:12px;top:8px;z-index:20000;padding:6px 12px;background:#111;color:#0f0;border:1px solid #0f0;cursor:pointer;font:14px "Yu Gothic UI",sans-serif}';
     document.head.appendChild(style);
     control = document.createElement('button');
     control.type = 'button';
@@ -57,6 +59,7 @@
       }
       observe();
     });
+    help = BitburnerJaHelpUI.mount({ document, catalog: BITBURNER_JA_HELP, getLocale: () => locale, toggleLocale: () => setLocale(locale === 'ja' ? 'en' : 'ja') });
     setLocale(locale);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });

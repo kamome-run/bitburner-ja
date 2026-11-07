@@ -1,0 +1,93 @@
+{
+  "method": "Selected supplemental API reference pages, separate from game JSX coverage. Source prose translated; executable code and type names preserved. Not real-game display verification.",
+  "apiPages": 12,
+  "uniqueTranslatedLines": 95,
+  "errorExplanations": 15,
+  "bilingualUiLabels": 19,
+  "pages": [
+    {
+      "id": "NS.hack",
+      "sourceSha256": "70944d0cbd18dfe83f10a266e341b927eeafb1d26c60db82c5cd6fb463cce4c5",
+      "translatedLines": 16,
+      "codeBlocks": 2,
+      "knownUpstreamIssue": false
+    },
+    {
+      "id": "NS.grow",
+      "sourceSha256": "b38c077891e152e01e2e0decb48a010b3d3c2d7af50e9c04af22fdd0c08957eb",
+      "translatedLines": 23,
+      "codeBlocks": 2,
+      "knownUpstreamIssue": false
+    },
+    {
+      "id": "NS.weaken",
+      "sourceSha256": "42a1b439b0e7f81815ccfc58d2e72fa688cd36a8816a46ac6a8ae03bbb385acc",
+      "translatedLines": 16,
+      "codeBlocks": 2,
+      "knownUpstreamIssue": false
+    },
+    {
+      "id": "NS.sleep",
+      "sourceSha256": "264415cc3ed589ee06c1e0b16bfcfc9a92286cc3002e7857408fa0fd7cdeab50",
+      "translatedLines": 13,
+      "codeBlocks": 2,
+      "knownUpstreamIssue": false
+    },
+    {
+      "id": "NS.scan",
+      "sourceSha256": "c7e11dbabe4a6b9ad61ee2e14c21614654a30e81b3531751dfb04ab4580d403f",
+      "translatedLines": 22,
+      "codeBlocks": 3,
+      "knownUpstreamIssue": true
+    },
+    {
+      "id": "NS.getHostname",
+      "sourceSha256": "9741457824e5faca5c4628af8de16955c83cde60251caaa7e52251fe441e870d",
+      "translatedLines": 6,
+      "codeBlocks": 1,
+      "knownUpstreamIssue": false
+    },
+    {
+      "id": "NS.getServerMoneyAvailable",
+      "sourceSha256": "43c7c1f8a6b269721e4817fdc2aa6b05cab54afcaf79e5a66589fee87a0eea95",
+      "translatedLines": 13,
+      "codeBlocks": 2,
+      "knownUpstreamIssue": false
+    },
+    {
+      "id": "NS.getServerSecurityLevel",
+      "sourceSha256": "b304f60e85060e9978549298524a8f3f1549cc9edd4af084824b8ce4e4244534",
+      "translatedLines": 12,
+      "codeBlocks": 1,
+      "knownUpstreamIssue": false
+    },
+    {
+      "id": "NS.hasRootAccess",
+      "sourceSha256": "4aa50b6906b4e4d6a9a09d366da844b3b06f440ad7402bb57d8a17f5a7b8411e",
+      "translatedLines": 13,
+      "codeBlocks": 2,
+      "knownUpstreamIssue": false
+    },
+    {
+      "id": "NS.nuke",
+      "sourceSha256": "5fc5772d06d13ffa824f93912184f3bee4146e9e8c605ca7e9638376c041f4a9",
+      "translatedLines": 15,
+      "codeBlocks": 2,
+      "knownUpstreamIssue": false
+    },
+    {
+      "id": "NS.scp",
+      "sourceSha256": "79902cad0b6cb1182835e25b7fae94d664000f71098e8ff0f76c521165cf9d6d",
+      "translatedLines": 17,
+      "codeBlocks": 3,
+      "knownUpstreamIssue": false
+    },
+    {
+      "id": "NS.exec",
+      "sourceSha256": "817d5289ed0404f0ac82d747e90c53d8b22ecf9bf0ce6e7cf445b80a27b099aa",
+      "translatedLines": 20,
+      "codeBlocks": 2,
+      "knownUpstreamIssue": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "open":{"ja":"日本語ヘルプ","en":"Help (JA/EN)"},
+  "title":{"ja":"Bitburner 日本語ヘルプ","en":"Bitburner bilingual help"},
+  "close":{"ja":"閉じる","en":"Close"},
+  "language":{"ja":"English","en":"日本語"},
+  "api":{"ja":"APIリファレンス","en":"API reference"},
+  "errors":{"ja":"エラーを調べる","en":"Explain an error"},
+  "scope":{"ja":"基本API {count}件の補助リファレンスです。ゲーム本体のドキュメントを置き換えるものではありません。","en":"A supplemental reference for {count} basic APIs. It does not replace the game's documentation."},
+  "choose":{"ja":"調べるAPI","en":"Choose an API"},
+  "note":{"ja":"原文についての注意","en":"Upstream documentation note"},
+  "errorIntro":{"ja":"エラー原文を貼り付けて、日本語の説明候補を調べられます。入力は実行・保存・送信しません。原文のエラー表示やスクリプトを変更する機能ではありません。","en":"Paste an error to look up an explanation. Input is never executed, saved or sent. Original game errors and scripts are not modified."},
+  "errorInput":{"ja":"エラーメッセージ（最大20,000文字）","en":"Error message (up to 20,000 characters)"},
+  "explain":{"ja":"説明を表示","en":"Show explanations"},
+  "clear":{"ja":"入力を消去","en":"Clear input"},
+  "noMatch":{"ja":"対応するエラー候補が見つかりません。原因を断定せず、原文の関数名・行番号と公式のドキュメントを確認してください。","en":"No supported error matched. Check the original function, line number and official documentation rather than assuming a cause."},
+  "empty":{"ja":"エラーの原文を入力してください。","en":"Enter the original error message."},
+  "candidates":{"ja":"一致した説明候補（原因の確定ではありません）","en":"Matching explanations (not a confirmed diagnosis)"},
+  "meaning":{"ja":"意味","en":"Meaning"},
+  "action":{"ja":"確認すること","en":"What to check"},
+  "tooLong":{"ja":"20,000文字以内にしてください。","en":"Limit the input to 20,000 characters."}
+}

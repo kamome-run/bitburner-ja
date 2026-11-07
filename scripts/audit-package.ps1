@@ -2,7 +2,10 @@ param([string]$ZipPath)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $base = Split-Path $PSScriptRoot -Parent
-if (-not $ZipPath) { $ZipPath = Join-Path $base 'release/bitburner-ja-0.1.0-preview.zip' }
+if (-not $ZipPath) {
+    $version = (Get-Content -LiteralPath (Join-Path $base 'package.json') -Raw | ConvertFrom-Json).version
+    $ZipPath = Join-Path $base ('release/bitburner-ja-' + $version + '-preview.zip')
+}
 $zipFull = [IO.Path]::GetFullPath($ZipPath)
 $expected = ((Get-Content -LiteralPath ($zipFull + '.sha256') -Raw) -split '\s+')[0]
 if ((Get-FileHash -LiteralPath $zipFull -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expected) { throw 'ZIP hash mismatch.' }

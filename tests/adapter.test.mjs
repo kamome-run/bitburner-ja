@@ -42,7 +42,7 @@ test('display adapter preserves node identity and restores text after simulated 
     NodeFilter: { SHOW_TEXT: 4 }, MutationObserver: class { constructor(callback) { notify = callback; } observe() {} disconnect() {} }
   };
   vm.runInNewContext(runtime(), context, { timeout: 1000 });
-  const control = body.children.at(-1);
+  const control = body.children.find(child => child.dataset?.bitburnerJa === 'locale');
   assert.equal(label.textContent, 'ステータス'); assert.equal(label.children[0], identity);
   assert.match(line.textContent, /基本/); assert.equal(ordinary.textContent, 'The'); assert.equal(code.textContent, 'Stats');
   control.listeners.click(); assert.equal(label.textContent, 'Stats'); assert.match(line.textContent, /^This tutorial/);

@@ -4,6 +4,8 @@
 
 Windows Steam 3.0.1 / Build 23272653専用の部分翻訳プレビューを実装した。互換性プロファイルは実ファイル24個のSHA-256に固定。表示アダプター、英日切替、言語保存、190項目の翻訳辞書、適用・解除CLI、自動バックアップ・復旧・ロールバック・ログ、翻訳検査・抽出、テスト、日英README、開発ガイド、ライセンス文書、配布候補ZIPを作成した。
 
+0.2.0では、基本API 12件の補助リファレンス（説明文95行）とエラー15種類の解説を追加した。シグネチャとコード例を原文どおり保持し、原文が実Steam版バンドルに一致することを検証。ゲームへ適用せず確認できる `dist/help-preview.html` も生成する。ゲーム本体のドキュメントやエラーは置き換えない。
+
 **依頼全体は未達成。完全日本語化と実ゲームQAは完了していない。** GitHubへの公開も行っていない。
 
 ## 翻訳カバレッジ
@@ -13,6 +15,8 @@ Windows Steam 3.0.1 / Build 23272653専用の部分翻訳プレビューを実�
 | 辞書総数 | 190（開発用補間サンプル1件を含む） |
 | 静的JSX候補一致 | 116 / 1,951、約5.95% |
 | 初期チュートリアルの静的候補一致 | 97 / 97 |
+| 補助APIリファレンス | 選定した12ページの説明文95行を翻訳。全APIの分母ではない |
+| エラー解説 | 実バンドルに一致する固定文言15種類。原文表示は変更しない |
 | 全ゲーム・全APIの翻訳率 | 分母を網羅できていないため算出不可 |
 | 実ゲームで表示検証した翻訳数 | 0 |
 
@@ -20,7 +24,7 @@ Windows Steam 3.0.1 / Build 23272653専用の部分翻訳プレビューを実�
 
 ## テスト
 
-基礎自動テスト22件成功、失敗0、スキップ0。辞書・英語フォールバック・補間・DOMモデル、適用・解除・再適用、互換性拒否、SHA不一致、ファイル不足、バックアップ破損、復旧情報改変、junction・パストラバーサル、途中失敗とロールバック、Steam更新を模した変更の保護を検証した。
+基礎自動テスト29件成功、失敗0、スキップ0。辞書・英語フォールバック・補間・DOMモデル、適用・解除・再適用、互換性拒否、SHA不一致、ファイル不足、バックアップ破損、復旧情報改変、junction・パストラバーサル、途中失敗とロールバック、Steam更新を模した変更の保護を検証した。0.2.0ではAPIの原文・コード保持、ヘルプのページ切替・入力破棄・HTML安全性、エラー解説、旧版バックアップの移行も検証した。
 
 実Steamファイル24個のコピーへCLIで適用・再適用・解除し、全ハッシュの復元を確認。元のSteamファイルも不変。実ゲームは起動していない。
 
@@ -34,23 +38,27 @@ Chromiumの任意フィクスチャテストはGPU制限・タイムアウトで
 | 開発・変更履歴 | `CONTRIBUTING.md`、`CHANGELOG.md` |
 | ライセンス | `LICENSE`、`THIRD_PARTY_NOTICES.md`、`licenses/Bitburner.txt` |
 | 翻訳 | `translations/ja.tsv`、`translations/keys.d.ts` |
+| 補助文書・解説 | `translations/api-reference.json`、`api-ja.tsv`、`errors.json`、`help-ui.json` |
 | 表示 | `runtime/core.js`、`runtime/browser.js`、`runtime/core.d.ts` |
+| ヘルプ | `runtime/help-core.js`、`help-browser.js`、生成する`dist/help-preview.html` |
 | 対応情報 | `patches/steam-3.0.1.json`、生成する`dist/profile.json` |
 | 配布リソース | 生成する`dist/bitburner-ja.runtime.js` |
 | インストーラー | `Start.cmd`、`installer/menu.ps1`、`patch.ps1`、`PatchCore.psm1` |
 | ビルド・翻訳検査 | `scripts/build.mjs`、`catalog.mjs`、`check.mjs` |
 | 抽出・コピー検証 | `scripts/extract.mjs`、`read-docs.mjs`、`inspect.mjs`、`verify-copy.mjs` |
+| 補助文書検証 | `scripts/api-catalog.mjs`、`api-source.mjs`、`help-catalog.mjs`、`verify-reference.mjs` |
 | ZIP作成・監査 | `scripts/package.ps1`、`audit-package.ps1` |
-| 自動テスト | `tests/translation.test.mjs`、`adapter.test.mjs`、`installer.test.mjs` |
+| 自動テスト | `tests/translation.test.mjs`、`adapter.test.mjs`、`installer.test.mjs`、`help.test.mjs` |
 | 任意ブラウザーテスト | `tests/browser.spec.mjs` |
 | 設計・品質 | `docs/ARCHITECTURE.md`、`GLOSSARY.md`、`TRANSLATION_ISSUES.md`、`VERIFICATION.md` |
 | 翻訳漏れ候補 | `docs/coverage.json`、`docs/new-strings.tsv` |
+| ヘルプ収録範囲 | `docs/help-coverage.json` |
 | 公開準備 | `docs/RELEASE_NOTES.md`、`.github/workflows/ci.yml` |
 
 ## 配布物と次の操作
 
-配布候補：`release/bitburner-ja-0.1.0-preview.zip` と `.zip.sha256`。ゲーム本体、Electron、Steamバイナリ、source map、セーブ、個人情報を除外。実ソースと実ファイルの調査コピーはローカルの無視対象だけに保存する。
+配布候補：`release/bitburner-ja-0.2.0-preview.zip` と `.zip.sha256`。ゲーム本体、Electron、Steamバイナリ、source map、セーブ、個人情報を除外。ドキュメント原文の12ページと派生訳には原作ライセンスを保持する。実ソースと実ファイルの調査コピーはローカルの無視対象だけに保存する。
 
-最終プロジェクトの保管先は `%USERPROFILE%\Documents\bitburner-ja`。最初は権限制限のためTEMPで開発し、書き込み可能なDocuments内へソースと配布ZIP、成功した検証の記録をコピーした。調査用の原作ソースやゲームファイルのコピーは最終プロジェクトには含めない。
+最終プロジェクトの保管先は `%USERPROFILE%\Documents\bitburner-ja`。最初は権限制限のためTEMPで開発し、Documents内へソースと配布ZIP、検証記録を移した。調査用の原作ソースやゲームファイルのコピーは無視対象に保存し、Gitと配布ZIPには含めない。
 
 次に必要なのは、翻訳残件の実装と別環境でのブラウザー検証、承認を得た上での本番ゲーム内QA、必要な修正、公開承認である。承認前の本番適用・セーブ操作・GitHub公開は実施しない。

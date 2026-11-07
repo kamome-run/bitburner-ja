@@ -128,3 +128,23 @@ test('tampered journal cannot authorize overwriting updated HTML', () => {
     assert.equal(fs.readFileSync(f.file('index.html'), 'utf8'), 'updated HTML');
   } finally { f.cleanup(); }
 });
+test('active payload from another patch release must be removed with its matching installer', () => {
+  const f = fixture(); try {
+    assert.equal(f.run('apply').code, 0);
+    const statePath = path.join(f.game, '.bitburner-ja-backup/state.json');
+    const state = JSON.parse(fs.readFileSync(statePath)); state.payloadSha = sha('legacy payload'); fs.writeFileSync(statePath, JSON.stringify(state));
+    const original = fs.readFileSync(f.file('index.html'));
+    const r = f.run('apply'); assert.equal(r.code, 1); assert.match(r.text, /Different patch release/);
+    assert.deepEqual(fs.readFileSync(f.file('index.html')), original);
+  } finally { f.cleanup(); }
+});
+test('inactive legacy backup is reused only when original HTML and absent payload are verified', () => {
+  const f = fixture(); try {
+    assert.equal(f.run('apply').code, 0); assert.equal(f.run('remove').code, 0);
+    const statePath = path.join(f.game, '.bitburner-ja-backup/state.json');
+    const state = JSON.parse(fs.readFileSync(statePath)); state.payloadSha = sha('legacy payload'); state.patchedSha = sha('legacy patched HTML'); fs.writeFileSync(statePath, JSON.stringify(state));
+    assert.equal(f.run('apply').code, 0); assert.equal(f.run('remove').code, 0);
+    assert.equal(fs.readFileSync(path.join(f.game, '.bitburner-ja-backup/original.html'), 'utf8'), f.html);
+    assert.equal(fs.readFileSync(f.file('index.html'), 'utf8'), f.html);
+  } finally { f.cleanup(); }
+});

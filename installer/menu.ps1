@@ -1,5 +1,5 @@
 $ErrorActionPreference = 'Stop'
-Write-Host 'Bitburner JA 0.1.0 preview / Windows Steam 3.0.1'
+Write-Host 'Bitburner JA 0.2.0 preview / Windows Steam 3.0.1'
 Write-Host '1: Check / 2: Apply / 3: Remove / 4: Recover'
 $choice = Read-Host 'Select (1-4)'
 $actions = @{ '1'='status'; '2'='apply'; '3'='remove'; '4'='recover' }
