@@ -1,11 +1,85 @@
 {
-  "method": "Heuristic JSX text-node candidates. Excludes expressions, docs, runtime strings. Not whole-game coverage.",
-  "entries": 190,
+  "method": "Heuristic JSX text-node candidates. Excludes expressions, docs, runtime strings. Not whole-game coverage. uiAreas additionally include common UI attributes and multiplier labels.",
+  "entries": 850,
   "candidates": 1951,
-  "matched": 116,
+  "matched": 309,
   "tutorial": {
     "candidates": 97,
     "matched": 97
+  },
+  "uiAreas": {
+    "settings": {
+      "candidates": 139,
+      "matched": 134,
+      "missing": [
+        "Bitburner",
+        "danielyxie",
+        "Discord",
+        "Reddit",
+        "Router.toPage(Page.Options,"
+      ]
+    },
+    "editor": {
+      "candidates": 65,
+      "matched": 54,
+      "missing": [
+        "nano FILENAME",
+        "monokai",
+        "solarized-dark",
+        "solarized-light",
+        "dark",
+        "light",
+        "dracula",
+        "one-dark",
+        "code files: Map",
+        "vs-dark",
+        "Promise"
+      ]
+    },
+    "activeScripts": {
+      "candidates": 17,
+      "matched": 16,
+      "missing": [
+        "lastPage || n"
+      ]
+    },
+    "programs": {
+      "candidates": 18,
+      "matched": 18,
+      "missing": []
+    },
+    "stats": {
+      "candidates": 59,
+      "matched": 57,
+      "missing": [
+        "BitNode",
+        "0 && canAccessBitNodeFeature(5) && ("
+      ]
+    },
+    "hacknet": {
+      "candidates": 25,
+      "matched": 24,
+      "missing": [
+        "0 && effect &&"
+      ]
+    },
+    "milestones": {
+      "candidates": 4,
+      "matched": 3,
+      "missing": [
+        "`Install all the Augmentations from $"
+      ]
+    },
+    "documentation": {
+      "candidates": 2,
+      "matched": 2,
+      "missing": []
+    },
+    "achievements": {
+      "candidates": 8,
+      "matched": 8,
+      "missing": []
+    }
   },
   "missing": [
     {
@@ -14,28 +88,8 @@
       "translated": false
     },
     {
-      "source": "webpack:///./src/Achievements/AchievementEntry.tsx",
-      "en": "Acquired on",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Achievements/AchievementEntry.tsx",
-      "en": "No equivalent Steam achievement",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Achievements/AchievementsRoot.tsx",
-      "en": "Achievements are persistent rewards for various actions and challenges. A limited number of Bitburner achievements have corresponding achievements in Steam.",
-      "translated": false
-    },
-    {
       "source": "webpack:///./src/Arcade/ui/ArcadeRoot.tsx",
       "en": "Megabyte burner 2000",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/PersonObjects/Grafting/ui/GraftingRoot.tsx",
-      "en": "Back",
       "translated": false
     },
     {
@@ -269,11 +323,6 @@
       "translated": false
     },
     {
-      "source": "webpack:///./src/ui/React/CharacterOverview.tsx",
-      "en": "Grafting",
-      "translated": false
-    },
-    {
       "source": "webpack:///./src/Augmentation/ui/PurchasableAugmentations.tsx",
       "en": "0 && !props.parent.sleeveAugs &&",
       "translated": false
@@ -306,11 +355,6 @@
     {
       "source": "webpack:///./src/Augmentation/ui/SourceFiles.tsx",
       "en": "Source Files",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Hacknet/ui/HacknetServerElem.tsx",
-      "en": "Level:",
       "translated": false
     },
     {
@@ -1174,11 +1218,6 @@
       "translated": false
     },
     {
-      "source": "webpack:///./src/Hacknet/ui/HacknetServerElem.tsx",
-      "en": "MAX LEVEL",
-      "translated": false
-    },
-    {
       "source": "webpack:///./src/Bladeburner/ui/SkillElem.tsx",
       "en": "Skill Points required:",
       "translated": false
@@ -1696,11 +1735,6 @@
     {
       "source": "webpack:///./src/Corporation/ui/DivisionOverview.tsx",
       "en": "Multiplier for this industry's sales due to its awareness and popularity.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/DevMenu/ui/SleevesDev.tsx",
-      "en": "Total:",
       "translated": false
     },
     {
@@ -3224,11 +3258,6 @@
       "translated": false
     },
     {
-      "source": "webpack:///./src/GameOptions/ui/KeyBindingPage.tsx",
-      "en": "Clear",
-      "translated": false
-    },
-    {
       "source": "webpack:///./src/DevMenu/ui/AchievementsDev.tsx",
       "en": "Disable Engine Check",
       "translated": false
@@ -3296,11 +3325,6 @@
     {
       "source": "webpack:///./src/DevMenu/ui/StatsDev.tsx",
       "en": "void",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/DevMenu/ui/CompaniesDev.tsx",
-      "en": "Companies",
       "translated": false
     },
     {
@@ -3510,11 +3534,6 @@
     },
     {
       "source": "webpack:///./src/DevMenu/ui/GeneralDev.tsx",
-      "en": "Corporation:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/DevMenu/ui/GeneralDev.tsx",
       "en": "Destroy Corporation",
       "translated": false
     },
@@ -3525,22 +3544,12 @@
     },
     {
       "source": "webpack:///./src/DevMenu/ui/GeneralDev.tsx",
-      "en": "Gang:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/DevMenu/ui/GeneralDev.tsx",
       "en": "Leave Gang",
       "translated": false
     },
     {
       "source": "webpack:///./src/Faction/ui/CreateGangModal.tsx",
       "en": "Create Gang",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ui/React/CharacterOverview.tsx",
-      "en": "Bladeburner:",
       "translated": false
     },
     {
@@ -3590,11 +3599,6 @@
     },
     {
       "source": "webpack:///./src/DevMenu/ui/ProgramsDev.tsx",
-      "en": "Programs",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/DevMenu/ui/ProgramsDev.tsx",
       "en": "Program:",
       "translated": false
     },
@@ -3611,11 +3615,6 @@
     {
       "source": "webpack:///./src/DevMenu/ui/ProgramsDev.tsx",
       "en": "All",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/DevMenu/ui/ServersDev.tsx",
-      "en": "Servers",
       "translated": false
     },
     {
@@ -3711,11 +3710,6 @@
     {
       "source": "webpack:///./src/DevMenu/ui/SourceFilesDev.tsx",
       "en": "Extra sleeves:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/DevMenu/ui/SourceFilesDev.tsx",
-      "en": "Source-Files",
       "translated": false
     },
     {
@@ -3844,11 +3838,6 @@
       "translated": false
     },
     {
-      "source": "webpack:///./src/Documentation/ui/DocumentationRoot.tsx",
-      "en": "Home",
-      "translated": false
-    },
-    {
       "source": "webpack:///./src/ScriptEditor/ui/useVimEditor.tsx",
       "en": "Promise",
       "translated": false
@@ -3874,21 +3863,6 @@
       "translated": false
     },
     {
-      "source": "webpack:///./src/ui/ActiveScripts/ActiveScriptsRoot.tsx",
-      "en": "If this is set, no error modals will be shown for the next five minutes, and only log errors to the Recent Errors page.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ErrorHandling/ErrorModal.tsx",
-      "en": "View Script Logs",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ErrorHandling/ErrorModal.tsx",
-      "en": "Errors Page",
-      "translated": false
-    },
-    {
       "source": "webpack:///./src/ErrorHandling/RecentErrorsPage.tsx",
       "en": "Count",
       "translated": false
@@ -3896,11 +3870,6 @@
     {
       "source": "webpack:///./src/ErrorHandling/RecentErrorsPage.tsx",
       "en": "Message",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ErrorHandling/RecentErrorsPage.tsx",
-      "en": "Script",
       "translated": false
     },
     {
@@ -4514,43 +4483,13 @@
       "translated": false
     },
     {
-      "source": "webpack:///./src/GameOptions/ui/AutoexecInput.tsx",
-      "en": "No script will be auto-launched",
-      "translated": false
-    },
-    {
       "source": "webpack:///./src/GameOptions/ui/CreditsModal.tsx",
       "en": "Bitburner",
       "translated": false
     },
     {
       "source": "webpack:///./src/GameOptions/ui/CreditsModal.tsx",
-      "en": "Original Code and Concept",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/CreditsModal.tsx",
       "en": "danielyxie",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/CreditsModal.tsx",
-      "en": "Lead Developers",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/CreditsModal.tsx",
-      "en": "Current Maintainers",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/CreditsModal.tsx",
-      "en": "Recent patch contributors:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/CreditsModal.tsx",
-      "en": "Thanks for Playing!",
       "translated": false
     },
     {
@@ -4590,116 +4529,6 @@
     },
     {
       "source": "webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx",
-      "en": "Export your game to a text file.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx",
-      "en": "Import your game from a text file.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx",
-      "en": "This will",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx",
-      "en": "overwrite",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx",
-      "en": "your current game. Back it up first!",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx",
-      "en": "Compare Save",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx",
-      "en": "Importing a new game will",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ui/React/ImportSaveComparison.tsx",
-      "en": "completely wipe",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx",
-      "en": "the current data!",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx",
-      "en": "Make sure to have a backup of your current save file before importing.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx",
-      "en": "The file you are attempting to import seems valid.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx",
-      "en": "The export date of the save file is",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx",
-      "en": "Total play time of imported game:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ui/React/ImportSaveComparison.tsx",
-      "en": "This setting is only used in the Steam app. If this setting is enabled, the game will automatically sync your unlocked Steam achievements to Steam Cloud.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx",
-      "en": "Forcefully kill all active running scripts, in case there is a bug or some unexpected issue with the game. After using this, save the game and then reload the page. This is different than normal kill in that normal kill will tell the script to shut down while force kill just removes the references to it (and it should crash on its own). This will not remove the files on your computer, just forcefully kill all running instances of all scripts.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx",
-      "en": "Force kill all active scripts",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx",
-      "en": "If your save file is extremely big you can use this button to view a map of all the files on every server. Be careful: there might be spoilers.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx",
-      "en": "Diagnose files",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Themes/ui/ThemeBrowser.tsx",
-      "en": "Theme Browser",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx",
-      "en": "Start a GitHub issue to help the devs find bugs!",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx",
-      "en": "Report Bug",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx",
-      "en": "Credits",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx",
       "en": "Discord",
       "translated": false
     },
@@ -4709,278 +4538,8 @@
       "translated": false
     },
     {
-      "source": "webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx",
-      "en": "Save ID:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/GameplayPage.tsx",
-      "en": "If this is set, then any messages you receive will not appear as popups on the screen. They will still get sent to your home computer as '.msg' files and can be viewed with the 'cat' Terminal command.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/GameplayPage.tsx",
-      "en": "If this is set, then any faction invites you receive will not appear as popups on the screen. Your outstanding faction invites can be viewed in the 'Factions' page.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/GameplayPage.tsx",
-      "en": "If this is set, the confirmation message before traveling will not show up. You will automatically be deducted the travel cost as soon as you click.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/GameplayPage.tsx",
-      "en": "If this is set, the confirmation message before buying augmentation will not show up.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/GameplayPage.tsx",
-      "en": "If this is set, the stock market will never create any popup.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/GameplayPage.tsx",
-      "en": "If this is set, script errors will never create any popups. The errors can still be seen on the \"Recent Errors\" tab in the Active Scripts page.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/GameplayPage.tsx",
-      "en": "If this is set, then having your Bladeburner actions interrupted by being busy with something else will not display a popup message.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/InterfacePage.tsx",
-      "en": "If this is set, ASCII art for UI elements will be disabled. This setting does not affect ASCII art in the description of factions.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/InterfacePage.tsx",
-      "en": "If this is set, text effects will not be displayed. This can help if text is difficult to read in certain areas.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/InterfacePage.tsx",
-      "en": "If this is set, progress bars in the character overview will be hidden.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/InterfacePage.tsx",
-      "en": "Example: 1 hour 13 seconds becomes 1 hour 0 minutes 13 seconds.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/InterfacePage.tsx",
-      "en": "Terminal commands and log entries will be timestamped. See https://date-fns.org/docs/Getting-Started/",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/InterfacePage.tsx",
-      "en": "Example timestamp:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/KeyBindingPage.tsx",
-      "en": "Press the key you would like to use",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/KeyBindingPage.tsx",
-      "en": "Default",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/KeyBindingPage.tsx",
-      "en": "You can assign up to 2 key combinations per \"action\". If a key combination is assigned to many actions, pressing that key combination will perform all those actions.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/KeyBindingPage.tsx",
-      "en": "Some key combinations cannot be used. Your OS and browsers usually have some built-in key bindings that cannot be overridden. For example, on Windows, Windows+R always opens the \"Run\" dialog.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/KeyBindingPage.tsx",
-      "en": "When you set up key bindings, the list of conflicts may contain \"Endgame content\". It means that the key combination is currently used for features that you have not unlocked.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/KeyBindingPage.tsx",
-      "en": "On non-Apple keyboards, the \"Windows\" key (other names: win, start, super, meta, etc.) is shown as ⊞. On Apple keyboards, the command key is shown as ⌘.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/KeyBindingPage.tsx",
-      "en": "How to use",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/MiscPage.tsx",
-      "en": "If this is set, then most hotkeys (keyboard shortcuts) in the game are disabled. This includes Terminal commands, hotkeys to navigate between different parts of the game, and the \"Save and Close (Ctrl + b)\" hotkey in the Text Editor.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/MiscPage.tsx",
-      "en": "Improved Bash emulation mode. Setting this to 1 enables several new Terminal shortcuts and features that more closely resemble a real Bash-style shell. Note that when this mode is enabled, the default browser shortcuts are overridden by the new Bash shortcuts.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/MiscPage.tsx",
-      "en": "If there is user-entered text in the terminal, using the up arrow will search through the terminal history for previous commands that start with the current text, instead of navigating to the most recent history item. Search results can be executed immediately via 'enter', or autofilled into the terminal with 'tab'.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/MiscPage.tsx",
-      "en": "This setting is only used when opening a file through ways that do not determine the editor mode. Using 'nano' or 'vim' will set the editor mode for the specified files, while 'ls' will open the file using the the value from this setting.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/NumericDisplayOptions.tsx",
-      "en": "If this is set, numbers displayed in exponential form will use engineering notation instead of scientific notation.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/NumericDisplayOptions.tsx",
-      "en": "If this is set, suffixed form will not be used, and numbers that would have been suffixed will be displayed with exponential form instead.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/NumericDisplayOptions.tsx",
-      "en": "If this is set, thousands separators will not be displayed.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/NumericDisplayOptions.tsx",
-      "en": "The default number of decimal places to display on small numbers. Default value: 3",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/NumericDisplayOptions.tsx",
-      "en": "If this is set, zeroes at the end of a fractional part of a decimal will not be displayed.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/NumericDisplayOptions.tsx",
-      "en": "If this is set all references to memory will use GiB instead of GB, in accordance with IEC 60027-2.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/NumericDisplayOptions.tsx",
-      "en": "If enabled, the currency symbol appears after the number (e.g., 100€ instead of €100)",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/RemoteAPIPage.tsx",
-      "en": "These settings control the Remote API for Bitburner. This is typically used to write scripts using an external text editor and then upload files to the home server.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/RemoteAPIPage.tsx",
-      "en": "This hostname is used to connect to a Remote API, please ensure that it matches with your Remote API hostname.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/RemoteAPIPage.tsx",
-      "en": "If you use IPv6, you need to wrap it in square brackets. For example: [::1]",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/RemoteAPIPage.tsx",
-      "en": "Default: localhost.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/RemoteAPIPage.tsx",
-      "en": "This port number is used to connect to the Remote API. Please ensure that it matches with your Remote API server port.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/RemoteAPIPage.tsx",
-      "en": "The value must be in the range of [0, 65535]. Set it to 0 to disable the feature.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/RemoteAPIPage.tsx",
-      "en": "When the connection is closed, Bitburner will automatically reconnect after this delay.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/RemoteAPIPage.tsx",
-      "en": "The value must be in seconds. Set it to 0 to disable the feature.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/RemoteAPIPage.tsx",
-      "en": "Use wss instead of ws when connecting to RFA clients.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/RemoteAPIPage.tsx",
-      "en": "Connect",
-      "translated": false
-    },
-    {
       "source": "webpack:///./src/GameOptions/ui/RemoteFileApiConnectionStatus.tsx",
       "en": "Router.toPage(Page.Options,",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/RemoteFileApiConnectionStatus.tsx",
-      "en": "Status:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/SystemPage.tsx",
-      "en": "Path to a script (with optional args) to run on game load. The script will be run on home, launched before any saved running scripts. It will have the \"temporary\" setting, so if it stays running it won't be saved.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/SystemPage.tsx",
-      "en": "The maximum number of recently killed scripts the game will keep.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/SystemPage.tsx",
-      "en": "The maximum number of lines a script's logs can hold. Setting this too high can cause the game to use a lot of memory if you have many scripts running.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/SystemPage.tsx",
-      "en": "The maximum number of entries that can be written to a port using Netscript's write() function. Setting this too high can cause the game to use a lot of memory.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/SystemPage.tsx",
-      "en": "The maximum number of entries that can be written to the terminal. Setting this too high can cause the game to use a lot of memory.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/SystemPage.tsx",
-      "en": "The time (in seconds) between each autosave. Set to 0 to disable autosave.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/SystemPage.tsx",
-      "en": "The minimum number of milliseconds between tail rerenders. Setting this too low can result in poor performance if you have many tail windows open.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/SystemPage.tsx",
-      "en": "If this is set, there will be no \"Game Saved!\" toast appearing after an auto-save.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/SystemPage.tsx",
-      "en": "If this is set, there will be no warning triggered when auto-save is disabled (at 0).",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/SystemPage.tsx",
-      "en": "Save your game any time a file is saved in the script editor.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/GameOptions/ui/SystemPage.tsx",
-      "en": "If this is set, the save file will exclude all running scripts. This is only useful if your save is lagging a lot. You'll have to restart your script every time you launch the game, possibly by using the \"autoexec\" option.",
       "translated": false
     },
     {
@@ -5824,118 +5383,8 @@
       "translated": false
     },
     {
-      "source": "webpack:///./src/Hacknet/ui/GeneralInfo.tsx",
-      "en": "The Hacknet is a global, decentralized network of machines. It is used by hackers all around the world to anonymously share computing power and perform distributed cyberattacks without the fear of being traced.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Hacknet/ui/HacknetServerElem.tsx",
-      "en": "MAX RAM",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Hacknet/ui/HacknetServerElem.tsx",
-      "en": "MAX CORES",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Hacknet/ui/HacknetServerElem.tsx",
-      "en": "Production:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Hacknet/ui/HacknetServerElem.tsx",
-      "en": "RAM:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Hacknet/ui/HacknetServerElem.tsx",
-      "en": "Cores:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Hacknet/ui/HacknetRoot.tsx",
-      "en": "Spend Hashes on Upgrades",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Hacknet/ui/HacknetServerElem.tsx",
-      "en": "(effective increase, taking current RAM usage into account)",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Hacknet/ui/HacknetServerElem.tsx",
-      "en": "MAX CACHE",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/engine.tsx",
-      "en": "hashes",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Hacknet/ui/HacknetServerElem.tsx",
-      "en": "hashes produced by this server since last augment installation.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Hacknet/ui/HacknetServerElem.tsx",
-      "en": "current production rate.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Hacknet/ui/HacknetServerElem.tsx",
-      "en": "Hash Capacity:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Hacknet/ui/HacknetServerElem.tsx",
-      "en": "Cache Level:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Hacknet/ui/HacknetUpgradeElem.tsx",
-      "en": "Cost:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Hacknet/ui/HacknetUpgradeElem.tsx",
-      "en": ", Bought:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ui/React/ServerDropdown.tsx",
-      "en": "Buy",
-      "translated": false
-    },
-    {
       "source": "webpack:///./src/Hacknet/ui/HacknetUpgradeElem.tsx",
       "en": "0 && effect &&",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Hacknet/ui/HashUpgradeModal.tsx",
-      "en": "Spend your hashes on a variety of different upgrades",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Hacknet/ui/HashUpgradeModal.tsx",
-      "en": "Hashes:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Hacknet/ui/PlayerInfo.tsx",
-      "en": "if sold for money",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Hacknet/ui/PlayerInfo.tsx",
-      "en": "Hacknet Summary",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Hacknet/ui/PurchaseButton.tsx",
-      "en": "Hacknet Server limit reached",
       "translated": false
     },
     {
@@ -7039,11 +6488,6 @@
       "translated": false
     },
     {
-      "source": "webpack:///./src/Locations/ui/SpecialLocation.tsx",
-      "en": "IPvGO Subnet Takeover",
-      "translated": false
-    },
-    {
       "source": "webpack:///./src/Locations/ui/TechVendorLocation.tsx",
       "en": "getCloudServerMaxRam())",
       "translated": false
@@ -7051,21 +6495,6 @@
     {
       "source": "webpack:///./src/Locations/ui/TechVendorLocation.tsx",
       "en": "\"You can order bigger cloud servers via scripts. We don't take custom orders in person.\"",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Locations/ui/TravelAgencyRoot.tsx",
-      "en": "Travel Agency",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Locations/ui/TravelAgencyRoot.tsx",
-      "en": "From",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Locations/ui/TravelAgencyRoot.tsx",
-      "en": "Travel to",
       "translated": false
     },
     {
@@ -7111,16 +6540,6 @@
     {
       "source": "webpack:///./src/Message/MessageHelpers.tsx",
       "en": "This message was saved as",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Milestones/ui/MilestonesRoot.tsx",
-      "en": "Milestones don't reward you for completing them. They are here to guide you if you're lost. They will reset when you install Augmentations.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Milestones/ui/MilestonesRoot.tsx",
-      "en": "Completing fl1ght.exe",
       "translated": false
     },
     {
@@ -7645,42 +7064,12 @@
     },
     {
       "source": "webpack:///./src/Programs/ui/ProgramsRoot.tsx",
-      "en": "Create program",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Programs/ui/ProgramsRoot.tsx",
-      "en": "This page displays any programs that you are able to create. Writing the code for a program takes time, which can vary based on how complex the program is. If you are working on creating a program you can cancel at any time. Your progress will be saved and you can continue later.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Programs/ui/ProgramsRoot.tsx",
       "en": ") || (create.req() &&",
       "translated": false
     },
     {
       "source": "webpack:///./src/Programs/ui/ProgramsRoot.tsx",
-      "en": "Resume focus",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Programs/ui/ProgramsRoot.tsx",
       "en": ") : ( //Button if the program is not currently worked on",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Programs/ui/ProgramsRoot.tsx",
-      "en": "Unlocks after you gain",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Programs/ui/ProgramsRoot.tsx",
-      "en": "Unlocks at hacking level:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Programs/ui/ProgramsRoot.tsx",
-      "en": "Current completion:",
       "translated": false
     },
     {
@@ -7690,27 +7079,7 @@
     },
     {
       "source": "webpack:///./src/ScriptEditor/ui/NoOpenScripts.tsx",
-      "en": "No open files",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/Themes/ui/ThemeEntry.tsx",
-      "en": "Use",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ScriptEditor/ui/NoOpenScripts.tsx",
       "en": "nano FILENAME",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ScriptEditor/ui/NoOpenScripts.tsx",
-      "en": "the terminal to open files",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ScriptEditor/ui/OptionsModal.tsx",
-      "en": "Theme:",
       "translated": false
     },
     {
@@ -7750,102 +7119,12 @@
     },
     {
       "source": "webpack:///./src/ScriptEditor/ui/OptionsModal.tsx",
-      "en": "Custom theme",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ScriptEditor/ui/OptionsModal.tsx",
-      "en": "Edit custom theme",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ScriptEditor/ui/OptionsModal.tsx",
-      "en": "Indent using spaces:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ScriptEditor/ui/OptionsModal.tsx",
-      "en": "Tab size:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ScriptEditor/ui/OptionsModal.tsx",
-      "en": "Auto-detect indentation:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ScriptEditor/ui/OptionsModal.tsx",
-      "en": "Word wrap:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ScriptEditor/ui/OptionsModal.tsx",
-      "en": "Off",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ScriptEditor/ui/OptionsModal.tsx",
-      "en": "Bounded",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ScriptEditor/ui/OptionsModal.tsx",
-      "en": "Word Wrap Column",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ScriptEditor/ui/OptionsModal.tsx",
-      "en": "Font family:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ScriptEditor/ui/OptionsModal.tsx",
-      "en": "Font size:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ScriptEditor/ui/OptionsModal.tsx",
-      "en": "Enable font ligatures:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ScriptEditor/ui/OptionsModal.tsx",
-      "en": "Cursor style:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ScriptEditor/ui/OptionsModal.tsx",
-      "en": "Cursor blinking:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ScriptEditor/ui/OptionsModal.tsx",
-      "en": "Run Beautify on Save:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ScriptEditor/ui/OptionsModal.tsx",
-      "en": "Enable Sticky Scroll:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ScriptEditor/ui/OptionsModal.tsx",
       "en": "props.onOptionChange(\"stickyScroll\",",
       "translated": false
     },
     {
       "source": "webpack:///./src/ScriptEditor/ui/OptionsModal.tsx",
-      "en": "Enable Minimap:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ScriptEditor/ui/OptionsModal.tsx",
       "en": "props.onOptionChange(\"minimap\",",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ScriptEditor/ui/OptionsModal.tsx",
-      "en": "Autosave on focus change:",
       "translated": false
     },
     {
@@ -7864,68 +7143,13 @@
       "translated": false
     },
     {
-      "source": "webpack:///./src/ScriptEditor/ui/Tab.tsx",
-      "en": "This file is on a non-home server. You will lose all files on non-home servers when they are deleted or recreated (install augmentations, soft reset, deleted by NS APIs, etc.).",
-      "translated": false
-    },
-    {
       "source": "webpack:///./src/ScriptEditor/ui/Tabs.tsx",
       "en": ", spellCheck: false, endAdornment: (",
       "translated": false
     },
     {
       "source": "webpack:///./src/ScriptEditor/ui/ThemeEditorModal.tsx",
-      "en": "Customize Editor theme",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ScriptEditor/ui/ThemeEditorModal.tsx",
-      "en": "Hover over input boxes for more information",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ScriptEditor/ui/ThemeEditorModal.tsx",
-      "en": "If enabled, the",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ScriptEditor/ui/ThemeEditorModal.tsx",
-      "en": "light theme will be used as the theme base, otherwise,",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ScriptEditor/ui/ThemeEditorModal.tsx",
       "en": "vs-dark",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ScriptEditor/ui/ThemeEditorModal.tsx",
-      "en": "will be used.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ScriptEditor/ui/ThemeEditorModal.tsx",
-      "en": "Syntax",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ScriptEditor/ui/ThemeEditorModal.tsx",
-      "en": "Reset to default",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ScriptEditor/ui/Toolbar.tsx",
-      "en": "Beautify",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ScriptEditor/ui/Toolbar.tsx",
-      "en": "Save",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ScriptEditor/ui/Toolbar.tsx",
-      "en": "Run",
       "translated": false
     },
     {
@@ -8499,123 +7723,8 @@
       "translated": false
     },
     {
-      "source": "webpack:///./src/ui/ActiveScripts/ActiveScriptsPage.tsx",
-      "en": "This page displays a list of all of your scripts that are currently running across every machine. It also provides information about each script's production. The scripts are categorized by the hostname of the servers on which they are running.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ui/ActiveScripts/ActiveScriptsPage.tsx",
-      "en": "Servers/page:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ui/ActiveScripts/ActiveScriptsPage.tsx",
-      "en": "Scripts/page:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ui/ActiveScripts/WorkerScriptAccordion.tsx",
-      "en": "└ Threads:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ui/ActiveScripts/WorkerScriptAccordion.tsx",
-      "en": "└ Args:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ui/ActiveScripts/WorkerScriptAccordion.tsx",
-      "en": "└ Online Time:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ui/ActiveScripts/WorkerScriptAccordion.tsx",
-      "en": "└ Offline Time:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ui/ActiveScripts/WorkerScriptAccordion.tsx",
-      "en": "└ Total online production:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ui/ActiveScripts/WorkerScriptAccordion.tsx",
-      "en": "└ Online production rate:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ui/ActiveScripts/WorkerScriptAccordion.tsx",
-      "en": "└ Total offline production:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ui/ActiveScripts/WorkerScriptAccordion.tsx",
-      "en": "LOG",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ui/ActiveScripts/RecentScriptsPage.tsx",
-      "en": "List of all recently killed scripts.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ui/ActiveScripts/ScriptProduction.tsx",
-      "en": "Total production since last Augment Installation:",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ui/CharacterStats.tsx",
-      "en": "All Employers",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ui/CharacterStats.tsx",
-      "en": "Money earned since you last installed Augmentations",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ui/CharacterStats.tsx",
-      "en": "Money earned in this BitNode",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ui/React/ImportSaveComparison.tsx",
-      "en": "Skills",
-      "translated": false
-    },
-    {
       "source": "webpack:///./src/ui/CharacterStats.tsx",
       "en": "0 && canAccessBitNodeFeature(5) && (",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ui/CharacterStats.tsx",
-      "en": "Multipliers",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ui/CharacterStats.tsx",
-      "en": "Displays your current multipliers.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ui/CharacterStats.tsx",
-      "en": "When there is a dim number next to a multiplier, that means that the multiplier in question is being affected by BitNode multipliers.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ui/CharacterStats.tsx",
-      "en": "The dim number is the raw multiplier, and the undimmed number is the effective multiplier, as dictated by the BitNode.",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ui/CharacterStats.tsx",
-      "en": "Time Played",
-      "translated": false
-    },
-    {
-      "source": "webpack:///./src/ui/CharacterStats.tsx",
-      "en": "BitNode Multipliers",
       "translated": false
     },
     {

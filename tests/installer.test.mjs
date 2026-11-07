@@ -27,9 +27,10 @@ function fixture() {
   const profile = { schema: 1, appId: '1812820', buildId: '23272653', target: 'resources/app/index.html', payload: 'resources/app/dist/bitburner-ja.runtime.js', hashes, payloadSha256: sha(payload) };
   fs.writeFileSync(path.join(dir, 'profile.json'), JSON.stringify(profile));
   fs.writeFileSync(path.join(dir, 'payload.js'), payload);
-  function run(action, extra = '') {
+  function run(action, extra = '', simulateRunning = false) {
     const quote = s => "'" + s.replaceAll("'", "''") + "'";
-    const script = `[Console]::OutputEncoding=[Text.Encoding]::UTF8; $ErrorActionPreference='Stop'; Import-Module ${quote(path.join(root, 'installer/PatchCore.psm1'))} -Force; try { Invoke-BitburnerPatch -Action ${action} -GamePath ${quote(game)} -ProfilePath ${quote(path.join(dir, 'profile.json'))} -PayloadPath ${quote(path.join(dir, 'payload.js'))} ${extra} } catch { [Console]::Error.WriteLine($_.ToString()); exit 1 }`;
+    const stopCheck = simulateRunning ? '& (Get-Module PatchCore) { function script:Get-Process { [pscustomobject]@{Id=1;ProcessName="bitburner"} } };' : '& (Get-Module PatchCore) { function script:Assert-Stopped {} };';
+    const script = `[Console]::OutputEncoding=[Text.Encoding]::UTF8; $ErrorActionPreference='Stop'; Import-Module ${quote(path.join(root, 'installer/PatchCore.psm1'))} -Force; ${stopCheck} try { Invoke-BitburnerPatch -Action ${action} -GamePath ${quote(game)} -ProfilePath ${quote(path.join(dir, 'profile.json'))} -PayloadPath ${quote(path.join(dir, 'payload.js'))} ${extra} } catch { [Console]::Error.WriteLine($_.ToString()); exit 1 }`;
     const result = spawnSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', Buffer.from(script, 'utf16le').toString('base64')], { encoding: 'utf8', timeout: 30000, windowsHide: true });
     assert.ifError(result.error);
     return { code: result.status, text: result.stdout + result.stderr };
@@ -238,4 +239,37 @@ test('failure after migration restores original English HTML and preserves backu
     assert.equal(fs.existsSync(f.file('dist/bitburner-ja.runtime.js')), false);
     assert.equal(f.run('recover').code, 0);
   } finally { f.cleanup(); }
+});
+function prepareKnownUpdate(f){
+  assert.equal(f.run('apply').code,0);
+  const old='console.log("fixture only");',next='console.log("updated fixture");';
+  const file=path.join(f.dir,'profile.json'),profile=JSON.parse(fs.readFileSync(file));
+  profile.upgradePayloadSha256=[sha(old)];profile.payloadSha256=sha(next);fs.writeFileSync(file,JSON.stringify(profile));fs.writeFileSync(path.join(f.dir,'payload.js'),next);
+  return {old,next};
+}
+test('known older translation updates in place while retaining the original backup',()=>{
+  const f=fixture();try{
+    const {next}=prepareKnownUpdate(f);const status=f.run('status');assert.equal(status.code,0);assert.match(status.text,/Known older translation/);
+    const result=f.run('apply');assert.equal(result.code,0,result.text);assert.equal(fs.readFileSync(f.file('dist/bitburner-ja.runtime.js'),'utf8'),next);
+    assert.equal(fs.readFileSync(path.join(f.game,'.bitburner-ja-backup/original.html'),'utf8'),f.html);
+    assert.equal(f.run('remove').code,0);assert.equal(fs.readFileSync(f.file('index.html'),'utf8'),f.html);
+  }finally{f.cleanup();}
+});
+test('known resource update does not accept a modified installed payload',()=>{
+  const f=fixture();try{
+    prepareKnownUpdate(f);const html=fs.readFileSync(f.file('index.html'));fs.appendFileSync(f.file('dist/bitburner-ja.runtime.js'),' modified');
+    const result=f.run('apply');assert.equal(result.code,1);assert.match(result.text,/resource changed/);assert.deepEqual(fs.readFileSync(f.file('index.html')),html);
+  }finally{f.cleanup();}
+});
+test('failed known resource update restores original HTML and keeps recovery possible',()=>{
+  const f=fixture();try{
+    prepareKnownUpdate(f);const result=f.run('apply','-TestFailAfterHtml');assert.equal(result.code,1);assert.match(result.text,/Rolled back/);
+    assert.equal(fs.readFileSync(f.file('index.html'),'utf8'),f.html);assert.equal(fs.existsSync(f.file('dist/bitburner-ja.runtime.js')),false);assert.equal(f.run('recover').code,0);
+  }finally{f.cleanup();}
+});
+test('production stop guard refuses applying while a game process exists',()=>{
+  const f=fixture();try{
+    const result=f.run('apply','',true);assert.equal(result.code,1);assert.match(result.text,/Close Bitburner/);
+    assert.equal(fs.readFileSync(f.file('index.html'),'utf8'),f.html);assert.equal(fs.existsSync(path.join(f.game,'.bitburner-ja-backup')),false);
+  }finally{f.cleanup();}
 });

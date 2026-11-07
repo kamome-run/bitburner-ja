@@ -189,3 +189,655 @@ errors.outOfRam	P0	Not enough RAM to run this script.	このスクリプトを�
 errors.notFound	P0	Script not found.	スクリプトが見つかりません。
 errors.noRoot	P0	You do not have root access to this server.	このサーバーのroot権限を取得していません。
 dynamic.saved	P1	Saved {count} files.	{count}個のファイルを保存しました。
+screen.1	P1	No script will be auto-launched	自動起動するスクリプトはありません
+screen.3	P1	Original Code and Concept	原案・初期開発
+screen.5	P1	Lead Developers	主要開発者
+screen.6	P1	Current Maintainers	現在のメンテナー
+screen.7	P1	Recent patch contributors:	最近のパッチへの貢献者：
+screen.8	P1	Thanks for Playing!	プレイしていただき、ありがとうございます！
+screen.16	P1	Export your game to a text file.	セーブデータをテキストファイルへ書き出します。
+screen.17	P1	Import your game from a text file.	テキストファイルからセーブデータを読み込みます。
+screen.18	P1	This will	現在のゲームが
+screen.19	P1	overwrite	上書き
+screen.20	P1	your current game. Back it up first!	されます。先にバックアップしてください！
+screen.21	P1	Compare Save	セーブを比較
+screen.22	P1	Importing a new game will	別のセーブをインポートすると、現在のデータが
+screen.23	P1	completely wipe	すべて消去
+screen.24	P1	the current data!	されます！
+screen.25	P1	Make sure to have a backup of your current save file before importing.	インポートする前に、現在のセーブファイルを必ずバックアップしてください。
+screen.26	P1	The file you are attempting to import seems valid.	インポートするファイルは、有効な形式と判定されました。
+screen.27	P1	The export date of the save file is	このセーブファイルのエクスポート日時：
+screen.28	P1	Total play time of imported game:	読み込むゲームの総プレイ時間：
+screen.29	P1	This setting is only used in the Steam app. If this setting is enabled, the game will automatically sync your unlocked Steam achievements to Steam Cloud.	Steamアプリでのみ使用する設定です。有効にすると、解除済みのSteam実績をSteam Cloudへ自動で同期します。
+screen.30	P1	Forcefully kill all active running scripts, in case there is a bug or some unexpected issue with the game. After using this, save the game and then reload the page. This is different than normal kill in that normal kill will tell the script to shut down while force kill just removes the references to it (and it should crash on its own). This will not remove the files on your computer, just forcefully kill all running instances of all scripts.	不具合などで停止できなくなった、実行中の全スクリプトを強制停止します。この操作の後はゲームを保存し、画面を再読み込みしてください。通常の停止はスクリプトへ終了を通知しますが、強制停止は参照を切り離します。ファイルは削除せず、動作中のすべてのスクリプトを強制的に終了させます。
+screen.31	P1	Force kill all active scripts	実行中の全スクリプトを強制停止
+screen.32	P1	If your save file is extremely big you can use this button to view a map of all the files on every server. Be careful: there might be spoilers.	セーブファイルが非常に大きい場合に、全サーバーのファイル構成を確認できます。ネタバレを含む場合があるため、ご注意ください。
+screen.33	P1	Diagnose files	ファイルを診断
+screen.34	P1	Theme Browser	テーマ一覧
+screen.35	P1	Start a GitHub issue to help the devs find bugs!	GitHubに不具合を報告して、開発者の調査にご協力ください。
+screen.36	P1	Report Bug	不具合を報告
+screen.37	P1	Credits	クレジット
+screen.40	P1	Save ID:	セーブID：
+screen.41	P1	Sync Steam achievements	Steam実績を同期
+screen.42	P1	Head to the theme browser to see a collection of prebuilt themes.	用意されたテーマの一覧を開きます。
+screen.43	P1	If this is set, then any messages you receive will not appear as popups on the screen. They will still get sent to your home computer as '.msg' files and can be viewed with the 'cat' Terminal command.	受信したストーリーメッセージをポップアップ表示しません。メッセージはhomeに.msgファイルとして届き、ターミナルのcatコマンドで読めます。
+screen.44	P1	If this is set, then any faction invites you receive will not appear as popups on the screen. Your outstanding faction invites can be viewed in the 'Factions' page.	派閥からの招待をポップアップ表示しません。未回答の招待は「派閥」画面で確認できます。
+screen.45	P1	If this is set, the confirmation message before traveling will not show up. You will automatically be deducted the travel cost as soon as you click.	移動前の確認を表示しません。移動先をクリックすると、すぐに移動費用が引かれます。
+screen.46	P1	If this is set, the confirmation message before buying augmentation will not show up.	オーグメンテーション購入前の確認を表示しません。
+screen.47	P1	If this is set, the stock market will never create any popup.	株式市場からのポップアップを表示しません。
+screen.48	P1	If this is set, script errors will never create any popups. The errors can still be seen on the "Recent Errors" tab in the Active Scripts page.	スクリプトエラーをポップアップ表示しません。エラーは「実行中のスクリプト」画面の「最近のエラー」で確認できます。
+screen.49	P1	If this is set, then having your Bladeburner actions interrupted by being busy with something else will not display a popup message.	別の作業によってBladeburnerの行動が中断されたとき、ポップアップを表示しません。
+screen.50	P1	Gameplay	ゲームプレイ
+screen.51	P1	Suppress story messages	ストーリーメッセージを非表示
+screen.52	P1	Suppress faction invites	派閥の招待を非表示
+screen.53	P1	Suppress travel confirmations	移動前の確認を省略
+screen.54	P1	Suppress augmentations confirmation	オーグメンテーション購入時の確認を省略
+screen.55	P1	Suppress TIX messages	TIX関連メッセージを非表示
+screen.56	P1	Suppress error modals	エラーのポップアップを非表示
+screen.57	P1	Suppress bladeburner popup	Bladeburnerのポップアップを非表示
+screen.58	P1	If this is set, ASCII art for UI elements will be disabled. This setting does not affect ASCII art in the description of factions.	UIのアスキーアートを表示しません。派閥の説明に含まれるアスキーアートには影響しません。
+screen.59	P1	If this is set, text effects will not be displayed. This can help if text is difficult to read in certain areas.	文字の演出を表示しません。一部の画面で文字が読みづらい場合に役立ちます。
+screen.60	P1	If this is set, progress bars in the character overview will be hidden.	キャラクター概要の進行状況バーを表示しません。
+screen.61	P1	Example: 1 hour 13 seconds becomes 1 hour 0 minutes 13 seconds.	例：「1時間13秒」を「1時間0分13秒」と表示します。
+screen.62	P1	Terminal commands and log entries will be timestamped. See https://date-fns.org/docs/Getting-Started/	ターミナルのコマンドとログに時刻を付けます。書式は https://date-fns.org/docs/Getting-Started/ を参照してください。
+screen.63	P1	Example timestamp:	時刻表示の例：
+screen.64	P1	Interface	画面表示
+screen.65	P1	Disable ASCII art	アスキーアートを非表示
+screen.66	P1	Disable text effects	文字の演出を無効化
+screen.67	P1	Disable Overview Progress Bars	キャラクター概要の進行状況バーを非表示
+screen.68	P1	Show all intermediary time units, even when null.	途中の時間単位が0でも表示
+screen.70	P1	Press the key you would like to use	設定するキーを押してください
+screen.71	P1	Clear	消去
+screen.72	P1	Default	既定値
+screen.73	P1	OK	決定
+screen.74	P1	You can assign up to 2 key combinations per "action". If a key combination is assigned to many actions, pressing that key combination will perform all those actions.	1つの操作に最大2組のキーの組み合わせを割り当てられます。同じ組み合わせを複数の操作へ割り当てると、押したときにすべての操作が実行されます。
+screen.75	P1	Some key combinations cannot be used. Your OS and browsers usually have some built-in key bindings that cannot be overridden. For example, on Windows, Windows+R always opens the "Run" dialog.	OSやブラウザーが予約しているキーの組み合わせは変更できません。たとえばWindowsのWindows+Rは、常に「ファイル名を指定して実行」を開きます。
+screen.76	P1	When you set up key bindings, the list of conflicts may contain "Endgame content". It means that the key combination is currently used for features that you have not unlocked.	競合一覧の「Endgame content」は、まだ解放していない機能で、そのキーの組み合わせが使用されていることを示します。
+screen.77	P1	On non-Apple keyboards, the "Windows" key (other names: win, start, super, meta, etc.) is shown as ⊞. On Apple keyboards, the command key is shown as ⌘.	Apple製以外のキーボードではWindowsキー（win、start、super、metaなど）を⊞、Apple製ではcommandキーを⌘で表示します。
+screen.78	P1	How to use	使い方
+screen.79	P1	Key Binding	キー割り当て
+screen.80	P1	If this is set, then most hotkeys (keyboard shortcuts) in the game are disabled. This includes Terminal commands, hotkeys to navigate between different parts of the game, and the "Save and Close (Ctrl + b)" hotkey in the Text Editor.	ゲーム内の多くのキーボードショートカットを無効にします。ターミナル操作、画面移動、エディターの「保存して閉じる（Ctrl+b）」も対象です。
+screen.81	P1	Improved Bash emulation mode. Setting this to 1 enables several new Terminal shortcuts and features that more closely resemble a real Bash-style shell. Note that when this mode is enabled, the default browser shortcuts are overridden by the new Bash shortcuts.	Bashに近い操作を使うモードです。1に設定すると、Bash形式のシェルに近いターミナルの機能とショートカットが有効になります。ブラウザー標準のショートカットは、これらの操作で上書きされます。
+screen.82	P1	If there is user-entered text in the terminal, using the up arrow will search through the terminal history for previous commands that start with the current text, instead of navigating to the most recent history item. Search results can be executed immediately via 'enter', or autofilled into the terminal with 'tab'.	ターミナルに入力途中の文字があるとき、上矢印で、その文字から始まる過去のコマンドを検索します。Enterで実行、Tabで入力を補完できます。
+screen.83	P1	This setting is only used when opening a file through ways that do not determine the editor mode. Using 'nano' or 'vim' will set the editor mode for the specified files, while 'ls' will open the file using the the value from this setting.	エディターモードが指定されていない方法でファイルを開く場合の設定です。nanoやvimはファイルのモードを直接指定しますが、lsから開く場合はこの設定を使います。
+screen.84	P1	Misc	その他
+screen.85	P1	Disable hotkeys	ショートカットを無効化
+screen.86	P1	Enable bash hotkeys	Bash形式のショートカットを有効化
+screen.87	P1	Enable terminal history search with arrow keys	矢印キーでターミナル履歴を検索
+screen.88	P1	Enable Vim as default editor	既定のエディターをVimにする
+screen.89	P1	If this is set, numbers displayed in exponential form will use engineering notation instead of scientific notation.	指数形式の数値を、科学表記ではなく工学表記で表示します。
+screen.90	P1	If this is set, suffixed form will not be used, and numbers that would have been suffixed will be displayed with exponential form instead.	数値の末尾に付ける単位を使わず、指数形式で表示します。
+screen.91	P1	If this is set, thousands separators will not be displayed.	桁区切りを表示しません。
+screen.92	P1	The default number of decimal places to display on small numbers. Default value: 3	小さい数値を表示する際の小数点以下の桁数です。既定値は3です。
+screen.93	P1	If this is set, zeroes at the end of a fractional part of a decimal will not be displayed.	小数部分の末尾に並ぶ0を省略します。
+screen.94	P1	If this is set all references to memory will use GiB instead of GB, in accordance with IEC 60027-2.	メモリー容量の表記を、IEC 60027-2に沿ってGBからGiBへ変更します。
+screen.110	P1	If enabled, the currency symbol appears after the number (e.g., 100€ instead of €100)	通貨記号を数値の後ろに表示します（例：€100ではなく100€）。
+screen.111	P1	Numeric Display	数値表示
+screen.112	P1	Use engineering notation instead of scientific notation for exponential form	指数形式に工学表記を使用
+screen.113	P1	Use exponential form instead of suffixed form	単位の省略記号ではなく指数形式を使用
+screen.114	P1	Hide thousands separator	桁区切りを非表示
+screen.115	P1	Fractional Digits	小数点以下の桁数
+screen.116	P1	Hide trailing fractional zeroes for decimals	小数部分の末尾の0を省略
+screen.117	P1	Use GiB instead of GB	GBではなくGiBで表示
+screen.118	P1	Move the currency symbol to be after the value	通貨記号を数値の後ろに表示
+screen.119	P1	These settings control the Remote API for Bitburner. This is typically used to write scripts using an external text editor and then upload files to the home server.	外部エディターで書いたスクリプトをhomeへ転送する際などに使う、BitburnerのRemote API設定です。
+screen.120	P1	This hostname is used to connect to a Remote API, please ensure that it matches with your Remote API hostname.	Remote APIへの接続に使うホスト名です。接続先の設定と一致させてください。
+screen.121	P1	If you use IPv6, you need to wrap it in square brackets. For example: [::1]	IPv6アドレスは角括弧で囲んでください。例：[::1]
+screen.122	P1	Default: localhost.	既定値：localhost。
+screen.123	P1	This port number is used to connect to the Remote API. Please ensure that it matches with your Remote API server port.	Remote APIへの接続に使うポート番号です。接続先サーバーのポート番号と一致させてください。
+screen.124	P1	The value must be in the range of [0, 65535]. Set it to 0 to disable the feature.	0から65535までの値を指定します。0にすると無効になります。
+screen.125	P1	When the connection is closed, Bitburner will automatically reconnect after this delay.	接続が切れたとき、この時間だけ待ってから自動で再接続します。
+screen.126	P1	The value must be in seconds. Set it to 0 to disable the feature.	秒単位で指定します。0にすると無効になります。
+screen.127	P1	Use wss instead of ws when connecting to RFA clients.	Remote File APIクライアントへの接続に、wsではなくwssを使います。
+screen.128	P1	Connect	接続
+screen.129	P1	Remote API	外部接続API
+screen.131	P1	Use wss	wssを使用
+screen.133	P1	Status:	状態：
+screen.134	P1	Remote API status	Remote APIの状態
+screen.135	P1	Path to a script (with optional args) to run on game load. The script will be run on home, launched before any saved running scripts. It will have the "temporary" setting, so if it stays running it won't be saved.	起動時に実行するスクリプトのパスと引数です。保存済みの実行中スクリプトより先にhomeで起動します。一時実行扱いとなり、動作中でもセーブには記録しません。
+screen.136	P1	The maximum number of recently killed scripts the game will keep.	終了済みのスクリプトを履歴に残す最大件数です。
+screen.137	P1	The maximum number of lines a script's logs can hold. Setting this too high can cause the game to use a lot of memory if you have many scripts running.	各スクリプトのログに残す最大行数です。多くのスクリプトを実行している場合、大きすぎる値はメモリー使用量を増やします。
+screen.138	P1	The maximum number of entries that can be written to a port using Netscript's write() function. Setting this too high can cause the game to use a lot of memory.	Netscriptのwrite()でポートへ書き込める最大件数です。大きすぎる値はメモリー使用量を増やします。
+screen.139	P1	The maximum number of entries that can be written to the terminal. Setting this too high can cause the game to use a lot of memory.	ターミナルに保持する最大件数です。大きすぎる値はメモリー使用量を増やします。
+screen.140	P1	The time (in seconds) between each autosave. Set to 0 to disable autosave.	自動保存の間隔を秒単位で指定します。0にすると自動保存を無効にします。
+screen.141	P1	The minimum number of milliseconds between tail rerenders. Setting this too low can result in poor performance if you have many tail windows open.	ログウィンドウの再描画間隔の下限（ミリ秒）です。短すぎると、多数のログを開いたときに動作が重くなります。
+screen.142	P1	If this is set, there will be no "Game Saved!" toast appearing after an auto-save.	自動保存後の「保存しました」の通知を表示しません。
+screen.143	P1	If this is set, there will be no warning triggered when auto-save is disabled (at 0).	自動保存を無効（間隔0）にしたときの警告を表示しません。
+screen.144	P1	Save your game any time a file is saved in the script editor.	エディターでファイルを保存するたびに、ゲームも保存します。
+screen.145	P1	If this is set, the save file will exclude all running scripts. This is only useful if your save is lagging a lot. You'll have to restart your script every time you launch the game, possibly by using the "autoexec" option.	実行中のスクリプトをセーブに含めません。セーブ処理が極端に重い場合のための設定です。起動のたびにスクリプトを再実行する必要があり、autoexecの利用も検討してください。
+screen.146	P1	System	システム
+screen.147	P1	Autoexec Script + Args	起動時のスクリプトと引数
+screen.148	P1	Recently killed scripts size	終了済みスクリプトの履歴件数
+screen.149	P1	Netscript log size	Netscriptログの最大行数
+screen.150	P1	Netscript port size	Netscriptポートの最大件数
+screen.151	P1	Terminal capacity	ターミナルの保持件数
+screen.152	P1	Autosave interval (s)	自動保存の間隔（秒）
+screen.153	P1	Tail render interval (ms)	ログの再描画間隔（ミリ秒）
+screen.154	P1	Suppress Auto-Save Game Toast	自動保存後の通知を非表示
+screen.155	P1	Suppress Auto-Save Disabled Warning	自動保存無効の警告を非表示
+screen.156	P1	Save game on file save	ファイル保存時にゲームも保存
+screen.157	P1	Exclude Running Scripts from Save	実行中スクリプトをセーブから除外
+screen.158	P1	No open files	開いているファイルはありません
+screen.162	P1	the terminal to open files	ターミナルで実行してください。
+screen.163	P1	Theme:	テーマ：
+screen.171	P1	Custom theme	カスタムテーマ
+screen.172	P1	Edit custom theme	カスタムテーマを編集
+screen.173	P1	Indent using spaces:	インデントにスペースを使用：
+screen.174	P1	Tab size:	タブ幅：
+screen.175	P1	Auto-detect indentation:	インデントを自動判定：
+screen.176	P1	Word wrap:	行の折り返し：
+screen.177	P1	Off	無効
+screen.178	P1	On	有効
+screen.179	P1	Bounded	指定幅で折り返す
+screen.180	P1	Word Wrap Column	折り返す桁数
+screen.181	P1	Font family:	フォント：
+screen.182	P1	Font size:	文字サイズ：
+screen.183	P1	Enable font ligatures:	合字を有効化：
+screen.184	P1	Cursor style:	カーソルの形：
+screen.185	P1	Cursor blinking:	カーソルの点滅：
+screen.186	P1	Run Beautify on Save:	保存時にコードを整形：
+screen.187	P1	Enable Sticky Scroll:	上端に構造を固定表示：
+screen.189	P1	Enable Minimap:	ミニマップを表示：
+screen.191	P1	Autosave on focus change:	フォーカス移動時に自動保存：
+screen.195	P1	This file is on a non-home server. You will lose all files on non-home servers when they are deleted or recreated (install augmentations, soft reset, deleted by NS APIs, etc.).	home以外のサーバーにあるファイルです。オーグメンテーションの導入、ソフトリセット、NS APIによる削除などでサーバーが再作成・削除されると、そのファイルは失われます。
+screen.196	P1	Overwrite editor content with saved file content	保存済みファイルでエディターの内容を上書き
+screen.199	P1	Customize Editor theme	エディターのテーマを調整
+screen.200	P1	Hover over input boxes for more information	入力欄にマウスを合わせると、詳しい説明を表示します
+screen.201	P1	If enabled, the	有効にすると、
+screen.203	P1	light theme will be used as the theme base, otherwise,	を基本テーマに使います。無効の場合は、
+screen.205	P1	will be used.	を使います。
+screen.206	P1	UI	画面表示
+screen.207	P1	Syntax	構文の色分け
+screen.208	P1	Reset to default	既定値に戻す
+screen.209	P1	Use light theme as base	ライトテーマを基本にする
+screen.210	P1	Background color	背景色
+screen.211	P1	Current line and minimap background color	現在行とミニマップの背景色
+screen.212	P1	Base text color	基本の文字色
+screen.213	P1	Popup background color	ポップアップの背景色
+screen.214	P1	Background color for selected item in popup	ポップアップの選択項目の背景色
+screen.215	P1	Popup border color	ポップアップの枠線の色
+screen.216	P1	Background color of highlighted text	選択した文字の背景色
+screen.217	P1	Numbers, function names, and other key vars	数値・関数名などの主要な識別子
+screen.218	P1	Keywords	キーワード
+screen.219	P1	Strings	文字列
+screen.220	P1	Regexp literals as well as escapes within strings	正規表現リテラルと文字列中のエスケープ
+screen.221	P1	Constants	定数
+screen.222	P1	Entities	要素名
+screen.223	P1	Netscript functions and constructors	Netscriptの関数とコンストラクター
+screen.224	P1	Errors	エラー
+screen.225	P1	Comments	コメント
+screen.227	P1	Beautify	コードを整形
+screen.228	P1	Save	保存
+screen.229	P1	Run	実行
+screen.230	P1	The Hacknet is a global, decentralized network of machines. It is used by hackers all around the world to anonymously share computing power and perform distributed cyberattacks without the fear of being traced.	Hacknetは、世界中のマシンからなる分散ネットワークです。ハッカーたちは追跡を避けながら計算資源を匿名で共有し、分散型のサイバー攻撃に利用しています。
+screen.231	P1	MAX LEVEL	レベル上限
+screen.232	P1	MAX RAM	RAM上限
+screen.233	P1	MAX CORES	コア数上限
+screen.234	P1	Production:	生産量：
+screen.235	P1	Level:	レベル：
+screen.236	P1	RAM:	RAM容量：
+screen.237	P1	Cores:	コア数：
+screen.238	P1	Spend Hashes on Upgrades	ハッシュを使って強化
+screen.239	P1	(effective increase, taking current RAM usage into account)	（現在のRAM使用量を考慮した、実際の増加量）
+screen.240	P1	MAX CACHE	キャッシュ上限
+screen.241	P1	hashes	ハッシュ
+screen.242	P1	hashes produced by this server since last augment installation.	前回のオーグメンテーション導入以降、このサーバーが生産したハッシュ数。
+screen.243	P1	current production rate.	現在の生産速度。
+screen.244	P1	Hash Capacity:	ハッシュ容量：
+screen.245	P1	Cache Level:	キャッシュレベル：
+screen.246	P1	Cost:	費用：
+screen.247	P1	, Bought:	、購入済み：
+screen.248	P1	Buy	購入
+screen.250	P1	Spend your hashes on a variety of different upgrades	ハッシュを使って、さまざまな強化を行えます
+screen.251	P1	Hashes:	ハッシュ数：
+screen.252	P1	if sold for money	お金に交換した場合
+screen.253	P1	Hacknet Summary	Hacknetの概要
+screen.254	P1	Hacknet Server limit reached	Hacknet Serverの台数上限に達しました
+screen.256	P1	Milestones don't reward you for completing them. They are here to guide you if you're lost. They will reset when you install Augmentations.	マイルストーンに達成報酬はありません。次の目標が分からないときの目安としてご利用ください。オーグメンテーションを導入するとリセットされます。
+screen.257	P1	Completing fl1ght.exe	fl1ght.exeの達成条件
+screen.259	P1	Acquired on	取得日時：
+screen.260	P1	No equivalent Steam achievement	対応するSteam実績はありません
+screen.261	P1	Acquired	取得済み
+screen.262	P1	Locked	未取得
+screen.263	P1	Unavailable	取得不可
+screen.264	P1	Secret	非公開
+screen.268	P1	Achievements are persistent rewards for various actions and challenges. A limited number of Bitburner achievements have corresponding achievements in Steam.	実績は、さまざまな行動や課題の達成によって獲得でき、継続して記録されます。一部には対応するSteam実績もあります。
+screen.269	P1	Search NS API	NS APIを検索
+screen.270	P1	Back	戻る
+screen.271	P1	Home	ホーム
+screen.272	P1	All Employers	すべての勤務先
+screen.274	P1	Money earned since you last installed Augmentations	前回のオーグメンテーション導入以降の収入
+screen.275	P1	Money earned in this BitNode	現在のBitNodeで得た収入
+screen.276	P1	Skills	スキル
+screen.278	P1	Multipliers	各種倍率
+screen.279	P1	Displays your current multipliers.	現在の各種倍率を表示します。
+screen.280	P1	When there is a dim number next to a multiplier, that means that the multiplier in question is being affected by BitNode multipliers.	倍率の隣に薄く表示された数値がある場合、その倍率にBitNodeの補正が適用されています。
+screen.281	P1	The dim number is the raw multiplier, and the undimmed number is the effective multiplier, as dictated by the BitNode.	薄い数値は元の倍率、通常の明るさの数値はBitNode補正を反映した実際の倍率です。
+screen.282	P1	Time Played	プレイ時間
+screen.283	P1	BitNode Multipliers	BitNodeの倍率補正
+screen.284	P1	Current City	現在の都市
+screen.285	P1	Cloud Servers	クラウドサーバー
+screen.286	P1	Augmentations Installed	導入済みオーグメンテーション
+screen.287	P1	Karma	カルマ
+screen.288	P1	If this is set, no error modals will be shown for the next five minutes, and only log errors to the Recent Errors page.	5分間、エラーのポップアップを表示しません。エラーは「最近のエラー」画面にのみ記録されます。
+screen.289	P1	Suppress error modals (5 min)	エラーのポップアップを非表示（5分間）
+screen.291	P1	This page displays a list of all of your scripts that are currently running across every machine. It also provides information about each script's production. The scripts are categorized by the hostname of the servers on which they are running.	すべてのサーバーで実行中のスクリプトを一覧表示し、それぞれの生産量を確認できます。実行先サーバーのホスト名ごとに分類されています。
+screen.292	P1	Servers/page:	1ページのサーバー数：
+screen.293	P1	Scripts/page:	1ページのスクリプト数：
+screen.294	P1	Create program	プログラムを作成
+screen.295	P1	This page displays any programs that you are able to create. Writing the code for a program takes time, which can vary based on how complex the program is. If you are working on creating a program you can cancel at any time. Your progress will be saved and you can continue later.	作成できるプログラムの一覧です。開発にかかる時間は、プログラムの複雑さによって変わります。途中で中止しても進捗は保存され、後から再開できます。
+screen.297	P1	Resume focus	集中して作業を再開
+screen.299	P1	Unlocks after you gain	ハッキングレベルをあと
+screen.300	P1	Unlocks at hacking level:	開発可能なハッキングレベル：
+screen.301	P1	Current completion:	現在の進捗：
+expanded.1	P1	World	ワールド
+expanded.2	P1	Create Program	プログラム作成
+expanded.3	P1	Overview	キャラクター概要
+expanded.4	P1	Active	実行中
+expanded.5	P1	Recently Killed	終了済み
+expanded.6	P1	Recent Errors	最近のエラー
+expanded.7	P1	View Script Logs	スクリプトのログを表示
+expanded.8	P1	Errors Page	エラー一覧
+expanded.9	P1	Killing script	スクリプトを停止しています
+expanded.10	P1	Threads:	スレッド数：
+expanded.11	P1	Args:	引数：
+expanded.12	P1	Arguments:	引数：
+expanded.13	P1	Online:	オンライン中：
+expanded.14	P1	Offline:	オフライン中：
+expanded.15	P1	Total online production:	オンライン中の総生産量：
+expanded.16	P1	Total offline production:	オフライン中の総生産量：
+expanded.17	P1	Total online time:	オンラインでの稼働時間：
+expanded.18	P1	Total offline time:	オフラインでの稼働時間：
+expanded.19	P1	Total Running Time:	合計稼働時間：
+expanded.20	P1	Online Money Made:	オンライン中の収入：
+expanded.21	P1	Offline Money Made:	オフライン中の収入：
+expanded.22	P1	Online Exp Gained:	オンライン中の獲得経験値：
+expanded.23	P1	Offline Exp Gained:	オフライン中の獲得経験値：
+expanded.24	P1	Money Spent:	支出：
+expanded.25	P1	Money Produced:	生産した金額：
+expanded.26	P1	Hash Rate:	ハッシュの生産速度：
+expanded.27	P1	Production Rate:	生産速度：
+expanded.28	P1	Purchase Hacknet Node -	Hacknet Nodeを購入 —
+expanded.29	P1	Purchase Hacknet Server -	Hacknet Serverを購入 —
+expanded.30	P1	Nodes	ノード
+expanded.31	P1	Servers	サーバー
+expanded.32	P1	Hacking Chance	ハッキング成功率
+expanded.33	P1	Hacking Speed	ハッキング速度
+expanded.34	P1	Hacking Money	ハッキングによる獲得金額
+expanded.35	P1	Hacking Growth	growによる増加量
+expanded.36	P1	Hacking Level	ハッキングレベル
+expanded.37	P1	Hacking Experience	ハッキング経験値
+expanded.38	P1	Strength Level	筋力レベル
+expanded.39	P1	Strength Experience	筋力の経験値
+expanded.40	P1	Defense Level	防御力レベル
+expanded.41	P1	Defense Experience	防御力の経験値
+expanded.42	P1	Dexterity Level	器用さのレベル
+expanded.43	P1	Dexterity Experience	器用さの経験値
+expanded.44	P1	Agility Level	敏捷性のレベル
+expanded.45	P1	Agility Experience	敏捷性の経験値
+expanded.46	P1	Charisma Level	カリスマレベル
+expanded.47	P1	Charisma Experience	カリスマの経験値
+expanded.48	P1	Hacknet Production	Hacknetの生産量
+expanded.49	P1	Hacknet Purchase Cost	Hacknetの購入費用
+expanded.50	P1	Hacknet RAM Upgrade Cost	HacknetのRAM増設費用
+expanded.51	P1	Hacknet Core Purchase Cost	Hacknetのコア増設費用
+expanded.52	P1	Hacknet Level Upgrade Cost	Hacknetのレベル強化費用
+expanded.53	P1	Company Reputation Gain	企業での評判の獲得量
+expanded.54	P1	Faction Reputation Gain	派閥での評判の獲得量
+expanded.55	P1	Salary	給与
+expanded.56	P1	Crime Success Chance	犯罪の成功率
+expanded.57	P1	Crime Money	犯罪による獲得金額
+expanded.58	P1	Darknet Money	darknetでの獲得金額
+expanded.59	P1	Bladeburner Success Chance	Bladeburnerの成功率
+expanded.60	P1	Bladeburner Max Stamina	Bladeburnerの最大スタミナ
+expanded.61	P1	Bladeburner Stamina Gain	Bladeburnerのスタミナ回復量
+expanded.62	P1	Bladeburner Field Analysis	Bladeburnerの現地分析
+expanded.63	P1	IPvGO Node Power bonus	IPvGOのノード性能ボーナス
+expanded.64	P1	IPvGO Max Rep Converted to Favor	IPvGOの評判から好感度への変換上限
+expanded.65	P1	Total:	合計：
+expanded.66	P1	Augmentations:	オーグメンテーション：
+expanded.67	P1	Bladeburner:	Bladeburnerの収入：
+expanded.68	P1	Casino:	カジノ：
+expanded.69	P1	Coding Contracts:	コーディングコントラクト：
+expanded.70	P1	Company Work:	企業での仕事：
+expanded.71	P1	Class:	授業：
+expanded.72	P1	Corporation:	企業経営：
+expanded.73	P1	Crimes:	犯罪：
+expanded.74	P1	Darknet:	darknetの収入：
+expanded.75	P1	Gang:	ギャング：
+expanded.76	P1	Gang Expenses:	ギャングの支出：
+expanded.77	P1	Hacking:	ハッキング：
+expanded.78	P1	Hacknet:	Hacknetの収入：
+expanded.79	P1	Hacknet Expenses:	Hacknetの支出：
+expanded.80	P1	Hospital:	入院：
+expanded.81	P1	Infiltration:	潜入：
+expanded.82	P1	Servers:	サーバー：
+expanded.83	P1	Stock:	株取引：
+expanded.84	P1	Total playtime:	総プレイ時間：
+expanded.85	P1	Since last Augmentation:	前回のオーグメンテーション導入から：
+expanded.86	P1	Since last BitNode:	現在のBitNode開始から：
+expanded.87	P1	Gain root access on CSEC	CSECのroot権限を取得する
+expanded.88	P1	Install the backdoor on CSEC	CSECにbackdoorを設置する
+expanded.89	P1	Join the faction hinted at in csec-test.msg	csec-test.msgに示された派閥へ加入する
+expanded.90	P1	Join the faction hinted at in nitesec-test.msg	nitesec-test.msgに示された派閥へ加入する
+expanded.91	P1	Join the faction hinted at in j3.msg	j3.msgに示された派閥へ加入する
+expanded.92	P1	Join the faction hinted at in 19dfj3l1nd.msg	19dfj3l1nd.msgに示された派閥へ加入する
+expanded.93	P1	Install all the Augmentations from CyberSec	CyberSecのオーグメンテーションをすべて導入する
+expanded.94	P1	Install all the Augmentations from NiteSec	NiteSecのオーグメンテーションをすべて導入する
+expanded.95	P1	Install all the Augmentations from The Black Hand	The Black Handのオーグメンテーションをすべて導入する
+expanded.96	P1	Install all the Augmentations from BitRunners	BitRunnersのオーグメンテーションをすべて導入する
+expanded.97	P1	Complete fl1ght.exe	fl1ght.exeの条件を達成する
+expanded.98	P1	Find The Red Pill somewhere in the dark net	darknetのどこかにあるThe Red Pillを見つける
+expanded.99	P1	Install the special Augmentation from Daedalus	Daedalusの特別なオーグメンテーションを導入する
+expanded.100	P1	Install the final backdoor and free yourself.	最後のbackdoorを設置し、自由を手に入れる
+expanded.101	P1	This virus is used to gain root access to a machine if enough ports are opened.	必要な数のポートが開いているマシンのroot権限を取得するウイルスです。
+expanded.102	P1	This program executes a brute force attack that opens SSH ports	総当たり攻撃でSSHポートを開くプログラムです。
+expanded.103	P1	This program cracks open FTP ports	FTPポートを開くプログラムです。
+expanded.104	P1	This program opens SMTP ports by redirecting data	データを中継してSMTPポートを開くプログラムです。
+expanded.105	P1	Travel Agency	旅行代理店
+expanded.106	P1	Hospital	病院
+expanded.107	P1	World Stock Exchange	世界証券取引所
+expanded.108	P1	Travel to	移動先：
+expanded.109	P1	From	出発地：
+expanded.110	P1	, you can travel to any other city! A ticket costs	から、ほかの都市へ移動できます。移動費用：
+expanded.111	P1	You can travel to any city from here.	ここからほかの都市へ移動できます。
+expanded.112	P1	Guides	ガイド
+expanded.113	P1	Basic Mechanics	基本の仕組み
+expanded.114	P1	Advanced Mechanics	発展的な仕組み
+expanded.115	P1	Resources	参考資料
+expanded.116	P1	Migration	移行ガイド
+expanded.117	P1	Scripts	スクリプト
+expanded.118	P1	Script	スクリプト
+expanded.119	P1	server	サーバー
+expanded.120	P1	Companies	企業
+expanded.121	P1	Crimes	犯罪
+expanded.122	P1	Programs	プログラム
+expanded.123	P1	Stock market	株式市場
+expanded.124	P1	Coding contracts	コーディングコントラクト
+expanded.125	P1	Autocomplete	入力補完
+expanded.126	P1	Hacking algorithms	ハッキングのアルゴリズム
+expanded.127	P1	Offline scripts and bonus time	オフラインのスクリプトとボーナス時間
+expanded.128	P1	List of factions and their requirements	派閥と加入条件の一覧
+expanded.129	P1	BitNodes	BitNodeの仕組み
+expanded.130	P1	BitNode recommendation - Short guide	次のBitNodeの選び方（短縮版）
+expanded.131	P1	BitNode recommendation - Comprehensive guide	次のBitNodeの選び方（詳細版）
+expanded.132	P1	Source-Files	Source-Fileの仕組み
+expanded.133	P1	Hacknet nodes	Hacknet Nodeの仕組み
+expanded.134	P1	Hacknet servers	Hacknet Serverの仕組み
+expanded.135	P1	Grafting	グラフト
+expanded.136	P1	Learn to program	プログラミングを学ぶ
+expanded.137	P1	Game frozen or stuck?	ゲームが固まったときは？
+expanded.138	P1	TypeScript and React	TypeScriptとReact
+expanded.139	P1	Tools & Resources	ツールと参考資料
+expanded.140	P1	Changelog	更新履歴
+expanded.141	P1	Changelog - Legacy v2	旧バージョンの更新履歴（v2）
+expanded.142	P1	Changelog - Legacy v1	旧バージョンの更新履歴（v1）
+expanded.143	P1	Changelog - Legacy v0	旧バージョンの更新履歴（v0）
+expanded.144	P1	Bitburner v1.0.0 script migration guide	Bitburner v1.0.0へのスクリプト移行ガイド
+expanded.145	P1	Bitburner v2.0.0 script migration guide	Bitburner v2.0.0へのスクリプト移行ガイド
+expanded.146	P1	Netscript 2 migration guide (.script to .js)	Netscript 2移行ガイド（.scriptから.jsへ）
+expanded.147	P1	Before you start	始める前に
+expanded.148	P1	How Scripts work offline	オフライン時のスクリプトの動作
+expanded.149	P1	Identifying a Script	スクリプトの識別方法
+expanded.150	P1	Referencing Other Scripts	ほかのスクリプトの参照方法
+expanded.151	P1	Script Arguments	スクリプトの引数
+expanded.152	P1	Multithreading scripts	複数スレッドでの実行
+expanded.153	P1	Never-ending scripts	終了しないスクリプト
+expanded.154	P1	Working with Scripts in Terminal	ターミナルでのスクリプト操作
+expanded.155	P1	Learn to Program in JavaScript	JavaScriptでプログラミングを学ぶ
+expanded.156	P1	For Beginner Programmers	プログラミングが初めての方へ
+expanded.157	P1	For Experienced Programmers	ほかの言語の経験がある方へ
+expanded.158	P1	This distributed network of computers allows you to gain passive income. By upgrading a node's level, RAM, and CPU cores you can increase the amount of money it earns. You can also purchase new nodes to expand your Hacknet - The cost for each node increases as your network grows.	分散ネットワークに計算資源を提供することで、自動的に収入を得られます。ノードのレベル・RAM・CPUコアを強化すると収入が増えます。新しいノードの購入で規模を広げることもできますが、台数が増えるほど購入費用は上がります。
+expanded.159	P1	Hacknet nodes won't make as much money as basic hacking scripts, and they are not enough to progress alone.	Hacknet Nodeの収入は、基本的なハッキングスクリプトほど多くありません。これだけでゲームを進めるのは難しいでしょう。
+expanded.160	P1	In Bitburner, the world consists of six different cities:	Bitburnerの世界には、6つの都市があります。
+expanded.161	P1	Sector-12 (this is where you start out)	Sector-12（最初にいる都市）
+expanded.162	P1	Each city also offers different services such as gyms, universities, hardware stores, and places of work.	都市ごとに、ジム・大学・機器販売店・勤務先など、利用できる施設が異なります。
+expanded.163	P1	If you have little to no programming experience, that's okay! You don't need to be a great programmer in order to enjoy or play this game. In fact, this game could help you learn some basic programming concepts.	プログラミングの経験がなくても大丈夫です。熟練した技術がなくても、このゲームを楽しめます。遊びながら、基本的な考え方を学ぶこともできます。
+expanded.164	P1	Here are some good tutorials for learning programming/JavaScript as a beginner:	初めてプログラミングやJavaScriptを学ぶ方は、次の資料も参考にしてください。
+expanded.165	P1	The following section lists several good tutorials/resources for those who have experience programming but who have not worked extensively with JavaScript before.	ここでは、ほかの言語の経験はあるものの、JavaScriptにはあまり慣れていない方向けの資料を紹介します。
+expanded.166	P1	You can purchase more RAM for your home computer from tech vendors. You can also use cloud or hacked servers as a source of additional RAM.	homeのRAMは機器販売店で増設できます。クラウドサーバーやroot権限を取得したサーバーのRAMを使う方法もあります。
+expanded.167	P1	Many commands and functions target other scripts running on the same or a different server. Therefore, there must be a way to specify which script you want to affect.	多くのコマンドや関数では、同じサーバーや別のサーバーで動いているスクリプトを対象にします。そのため、操作するスクリプトを識別する方法が必要です。
+expanded.168	P1	One way to identify a script is by its unique PID (Process IDentifier).	一意のPID（プロセスID）で、スクリプトを識別できます。
+expanded.169	P1	However, if you are not careful, this can crash your game.	ただし、書き方によってはゲームが動かなくなる場合があります。
+expanded.170	P1	A red decoration will appear on the left side of the script editor, telling you about the issue.	エディターの左側に赤い印が表示され、問題の可能性を知らせます。
+expanded.171	P1	Create/Edit a script. The name of a script must end with a script extension (.js, .jsx, .ts, .tsx). You can also create a text file with a text extension (.txt, .json, .css).	スクリプトを作成・編集します。スクリプトの拡張子には.js、.jsx、.ts、.tsxを使います。.txt、.json、.cssのテキストファイルも作成できます。
+expanded.172	P1	Run a script with n threads and the specified arguments. Each argument should be separated by a space. Both the thread count and arguments are optional. If neither are specified, then the script will be run with a single thread and no arguments.	指定したスレッド数と引数でスクリプトを実行します。引数はスペースで区切ります。スレッド数と引数は省略可能で、両方を省略すると1スレッド・引数なしで実行します。
+achievement.0.desc	P1	Join CyberSec.	CyberSecに加入する。
+achievement.1.desc	P1	Join NiteSec.	NiteSecに加入する。
+achievement.2.desc	P1	Join The Black Hand.	The Black Handに加入する。
+achievement.3.desc	P1	Join the BitRunners.	BitRunnersに加入する。
+achievement.4.desc	P1	Join Daedalus.	Daedalusに加入する。
+achievement.5.desc	P1	Join The Covenant.	The Covenantに加入する。
+achievement.6.desc	P1	Join the Illuminati.	Illuminatiに加入する。
+achievement.7.desc	P1	Acquire BruteSSH.exe	BruteSSH.exeを入手する。
+achievement.8.desc	P1	Acquire FTPCrack.exe	FTPCrack.exeを入手する。
+achievement.9.desc	P1	Acquire relaySMTP.exe	relaySMTP.exeを入手する。
+achievement.10.desc	P1	Acquire HTTPWorm.exe	HTTPWorm.exeを入手する。
+achievement.11.desc	P1	Acquire SQLInject.exe	SQLInject.exeを入手する。
+achievement.12.desc	P1	Acquire Formulas.exe	Formulas.exeを入手する。
+achievement.13.desc	P1	Acquire SF1.1	SF1.1を取得する。
+achievement.13.title	P1	Source Genesis	ソースの創世
+achievement.14.desc	P1	Acquire SF2.1	SF2.1を取得する。
+achievement.14.title	P1	Rise of the Underworld	裏社会の台頭
+achievement.15.desc	P1	Acquire SF3.1	SF3.1を取得する。
+achievement.15.title	P1	Corporatocracy	企業による支配
+achievement.16.desc	P1	Acquire SF4.1	SF4.1を取得する。
+achievement.16.title	P1	The Singularity	シンギュラリティ
+achievement.17.desc	P1	Acquire SF5.1	SF5.1を取得する。
+achievement.17.title	P1	Artificial Intelligence	人工知能
+achievement.18.desc	P1	Acquire SF6.1	SF6.1を取得する。
+achievement.19.desc	P1	Acquire SF7.1	SF7.1を取得する。
+achievement.20.desc	P1	Acquire SF8.1	SF8.1を取得する。
+achievement.20.title	P1	Ghost of Wall Street	ウォール街の亡霊
+achievement.21.desc	P1	Acquire SF9.1	SF9.1を取得する。
+achievement.21.title	P1	Hacktocracy	ハッカーによる支配
+achievement.22.desc	P1	Acquire SF10.1	SF10.1を取得する。
+achievement.22.title	P1	Digital Carbon	デジタル・カーボン
+achievement.23.desc	P1	Acquire SF11.1	SF11.1を取得する。
+achievement.23.title	P1	The Big Crash	大暴落
+achievement.24.desc	P1	Acquire SF12.1	SF12.1を取得する。
+achievement.24.title	P1	The Recursion	再帰
+achievement.25.desc	P1	Acquire SF13.1	SF13.1を取得する。
+achievement.25.title	P1	They're lunatics	あいつらはどうかしている
+achievement.26.desc	P1	Acquire SF14.1	SF14.1を取得する。
+achievement.26.title	P1	IPvGO Subnet Takeover	IPvGOのサブネット制圧
+achievement.27.desc	P1	Acquire SF15.1	SF15.1を取得する。
+achievement.27.title	P1	The Secrets of the Dark Net	darknetの秘密
+achievement.28.desc	P1	Have $1Q on your home computer.	homeの所持金を$1Qにする。
+achievement.28.title	P1	Here comes the money!	お金がやってくる！
+achievement.29.desc	P1	Be $1b in debt.	借金を$1bまで増やす。
+achievement.29.title	P1	Massive debt	巨額の借金
+achievement.30.desc	P1	Install your first augmentation.	最初のオーグメンテーションを導入する。
+achievement.30.title	P1	I never asked for this.	こんなの頼んでいない。
+achievement.31.desc	P1	Have 100 augmentation installed at once.	100個のオーグメンテーションを同時に導入した状態にする。
+achievement.31.title	P1	I asked for this.	これは頼んだ。
+achievement.32.desc	P1	Have 40 augmentation queued at once.	オーグメンテーションを同時に40個、導入待ちにする。
+achievement.32.title	P1	It's time to install	さあ、導入の時間だ
+achievement.33.desc	P1	Achieve 100 000 hacking skill.	ハッキングスキルを100,000にする。
+achievement.33.title	P1	Power Overwhelming	圧倒的な力
+achievement.34.desc	P1	Achieve 3000 in all combat stats.	すべての戦闘能力を3,000にする。
+achievement.34.title	P1	One punch man	一撃必殺
+achievement.35.desc	P1	Install Neuroflux Governor level 255	Neuroflux Governorをレベル255まで導入する。
+achievement.35.title	P1	Neuroflux is love, Neuroflux is live	Neurofluxこそ愛、Neurofluxこそ命
+achievement.36.desc	P1	Write an ns2 script.	ns2スクリプトを書く。
+achievement.36.title	P1	Maximum speed!	最高速へ！
+achievement.37.desc	P1	Restart the game using the reload & kill all option because you froze it with an infinite loop.	無限ループでゲームが停止し、「再読み込みして全スクリプトを停止」で再起動する。
+achievement.38.desc	P1	Run 1000 scripts simultaneously.	1,000本のスクリプトを同時に実行する。
+achievement.38.title	P1	Need more real life ram	現実のRAMも足りない
+achievement.39.desc	P1	Drain a server of all its money.	サーバーのお金をすべて盗む。
+achievement.39.title	P1	Big trouble	大問題
+achievement.40.desc	P1	Maximize your home computer ram.	homeのRAMを最大まで増設する。
+achievement.40.title	P1	Download more ram	RAMをもっとダウンロード
+achievement.41.desc	P1	Maximize your home computer cores.	homeのコアを最大まで増設する。
+achievement.41.title	P1	Download more cores?	コアもダウンロード？
+achievement.42.desc	P1	Have 30 scripts on your home computer.	homeに30本のスクリプトを置く。
+achievement.42.title	P1	Thank you folders!	フォルダーがあってよかった！
+achievement.43.desc	P1	Reach -1m karma.	カルマを-1mまで下げる。
+achievement.43.title	P1	Wretched hive of scum and villainy	悪党たちの巣窟
+achievement.44.desc	P1	Make 1q on the stock market.	株式市場で1qを稼ぐ。
+achievement.44.title	P1	Wolf of wall street.	ウォール街の狼
+achievement.45.desc	P1	Get a discount at Powerhouse Gym by backdooring their server.	Powerhouse Gymのサーバーにbackdoorを設置し、割引を受ける。
+achievement.45.title	P1	Discount!	割引だ！
+achievement.46.desc	P1	Write a script that costs 32GB per thread.	1スレッド当たり32GBのRAMを使うスクリプトを書く。
+achievement.46.title	P1	You'll need upgrade for this one.	これには増設が必要だ。
+achievement.47.desc	P1	Purchase your first hacknet node.	最初のHacknet Nodeを購入する。
+achievement.47.title	P1	Free money!	何もしなくてもお金が！
+achievement.48.desc	P1	Have 30 hacknet nodes.	Hacknet Nodeを30台所有する。
+achievement.48.title	P1	Big network	大きなネットワーク
+achievement.49.desc	P1	Maximize a hacknet node.	Hacknet Nodeを最大まで強化する。
+achievement.49.title	P1	That's the limit	これが限界
+achievement.50.desc	P1	Make 10m from hacknet nodes.	Hacknet Nodeで10mを稼ぐ。
+achievement.50.title	P1	The original hacker	元祖ハッカー
+achievement.51.desc	P1	Reach 10m reputation with a faction.	いずれかの派閥で10mの評判を得る。
+achievement.51.title	P1	Well liked	人気者
+achievement.52.desc	P1	Unlock donations with a faction.	いずれかの派閥への寄付を解放する。
+achievement.52.title	P1	Donate!	寄付しよう！
+achievement.53.desc	P1	Travel anywhere.	ほかの都市へ移動する。
+achievement.53.title	P1	World explorer	世界を旅する者
+achievement.54.desc	P1	Workout at a gym.	ジムでトレーニングする。
+achievement.54.title	P1	Gains!	鍛え上げろ！
+achievement.55.desc	P1	Purchase the TOR router.	TORルーターを購入する。
+achievement.55.title	P1	The Onion Network	オニオン・ネットワーク
+achievement.56.desc	P1	Go to the hospital.	病院へ行く。
+achievement.56.title	P1	Ouch!	痛い！
+achievement.57.desc	P1	Form a gang.	ギャングを結成する。
+achievement.57.title	P1	Gangster	ギャングスター
+achievement.58.desc	P1	Recruit all gang members.	ギャングのメンバーを上限まで集める。
+achievement.58.title	P1	Don	首領
+achievement.59.desc	P1	Have 100% of the territory.	縄張りを100%獲得する。
+achievement.59.title	P1	Stay out of my territory	ここは俺たちの縄張りだ
+achievement.60.desc	P1	Have a gang member with 10 000 in 1 skill.	ギャングのメンバー1人の、いずれかのスキルを10,000にする。
+achievement.60.title	P1	One punch guy	一撃で片付ける男
+achievement.61.desc	P1	Create a corporation.	企業を設立する。
+achievement.61.title	P1	A small 150b loan.	ほんの150bの借り入れ。
+achievement.62.desc	P1	Lower your tribute through lobbying.	ロビー活動で上納額を減らす。
+achievement.62.title	P1	Lobbying is great!	ロビー活動は最高だ！
+achievement.63.desc	P1	Have a division with a production multiplier of 1000.	いずれかの部門の生産倍率を1,000にする。
+achievement.63.title	P1	Streamlined manufacturing	効率的な製造
+achievement.64.desc	P1	Have a division with 3000 employee.	いずれかの部門の従業員数を3,000人にする。
+achievement.64.title	P1	Small town	小さな町
+achievement.65.desc	P1	Expand to the Real Estate division.	不動産事業へ進出する。
+achievement.65.title	P1	Own the land	土地の支配者
+achievement.66.desc	P1	Reach intelligence 255	知能を255にする。
+achievement.66.title	P1	Smart!	賢い！
+achievement.67.desc	P1	Join the Bladeburner division.	Bladeburner部門に入る。
+achievement.68.desc	P1	Reach maximum level of Overclock	Overclockを最大レベルにする。
+achievement.68.title	P1	Overclock!	オーバークロック！
+achievement.69.desc	P1	Have 100 000 unspent bladeburner skill points.	Bladeburnerの未使用スキルポイントを100,000貯める。
+achievement.69.title	P1	You should really spend those.	そろそろ使ったほうがいい
+achievement.70.desc	P1	Purchase the 4S market data.	4S市場データを購入する。
+achievement.71.desc	P1	Purchase your first hacknet server.	最初のHacknet Serverを購入する。
+achievement.71.title	P1	The improved hacker.	進化したハッカー
+achievement.72.desc	P1	Buy all hacknet servers.	Hacknet Serverを上限まで購入する。
+achievement.72.title	P1	Full network	完全なネットワーク
+achievement.73.desc	P1	Maximize a hacknet server.	Hacknet Serverを最大まで強化する。
+achievement.73.title	P1	That's the new limit.	新たな限界
+achievement.74.desc	P1	Make $1b with hacknet servers.	Hacknet Serverで$1bを稼ぐ。
+achievement.74.title	P1	Not passive anymore	もう放置するだけではない
+achievement.75.desc	P1	Cap your hashes.	ハッシュを容量上限まで貯める。
+achievement.75.title	P1	What a waste.	もったいない。
+achievement.76.desc	P1	Acquire all 8 sleeves.	8体すべてのスリーブを取得する。
+achievement.76.title	P1	You and what army?	その軍勢はどこに？
+achievement.77.desc	P1	Spend 1h straight on the bitverse.	Bitverse画面で連続1時間過ごす。
+achievement.77.title	P1	Too many options.	選択肢が多すぎる。
+achievement.78.desc	P1	Destroy a bitnode in under 2 days.	2日以内にBitNodeを破壊する。
+achievement.78.title	P1	Speed demon.	驚異的な速さ
+achievement.79.desc	P1	Reach SF x.3 in each BitNode.	すべてのBitNodeでSF x.3に到達する。
+achievement.79.title	P1	More BitNodes, please!	もっとBitNodeを！
+achievement.80.desc	P1	Fail to cheat an IPvGO game and be ejected from the subnet.	IPvGOの不正行為に失敗し、サブネットから追放される。
+achievement.80.title	P1	IPvGO anticheat	IPvGOの不正対策
+achievement.81.desc	P1	Get a winning streak of 10 against Illuminati.	Illuminati相手に10連勝する。
+achievement.81.title	P1	Ten Steps Ahead	十手先を読む
+achievement.82.desc	P1	Install a backdoor on 50 or more darknet servers at once.	darknetのサーバー50台以上に、同時にbackdoorを設置した状態にする。
+achievement.82.title	P1	Make your Own Network	自分だけのネットワーク
+achievement.83.desc	P1	Install the augment from the deepest server.	最深部のサーバーからオーグメンテーションを導入する。
+achievement.83.title	P1	Into the Depths	深淵へ
+achievement.84.desc	P1	Destroy BN1 with at most 128GB and 1 core.	RAM128GB以下・1コアの条件でBN1を破壊する。
+achievement.84.title	P1	BN1: Challenge	BN1：チャレンジ
+achievement.85.desc	P1	Destroy BN2 without forming a gang.	ギャングを結成せずにBN2を破壊する。
+achievement.85.title	P1	BN2: Challenge	BN2：チャレンジ
+achievement.86.desc	P1	Destroy BN3 without creating corporation.	企業を設立せずにBN3を破壊する。
+achievement.86.title	P1	BN3: Challenge	BN3：チャレンジ
+achievement.87.desc	P1	Destroy BN6 without joining the bladeburner division.	Bladeburner部門に入らずにBN6を破壊する。
+achievement.87.title	P1	BN6: Challenge	BN6：チャレンジ
+achievement.88.desc	P1	Destroy BN7 without joining the bladeburner division.	Bladeburner部門に入らずにBN7を破壊する。
+achievement.88.title	P1	BN7: Challenge	BN7：チャレンジ
+achievement.89.desc	P1	Destroy BN8 without purchasing the 4s market data.	4S市場データを購入せずにBN8を破壊する。
+achievement.89.title	P1	BN8: Challenge	BN8：チャレンジ
+achievement.90.desc	P1	Destroy BN9 without using hacknet servers or hacknet nodes.	Hacknet ServerもHacknet Nodeも使わずにBN9を破壊する。
+achievement.90.title	P1	BN9: Challenge	BN9：チャレンジ
+achievement.91.desc	P1	Destroy BN10 without using sleeves.	スリーブを使わずにBN10を破壊する。
+achievement.91.title	P1	BN10: Challenge	BN10：チャレンジ
+achievement.92.desc	P1	Destroy BN12 50 times.	BN12を50回破壊する。
+achievement.92.title	P1	BN12: Challenge	BN12：チャレンジ
+achievement.93.desc	P1	Complete BN13 without Stanek's Gift.	Stanek's Giftを使わずにBN13を完了する。
+achievement.93.title	P1	BN13: Challenge	BN13：チャレンジ
+achievement.94.desc	P1	Destroy BN14 without making a move or cheating via IPvGO APIs.	IPvGO APIによる着手も不正行為も行わずにBN14を破壊する。
+achievement.94.title	P1	BN14: Challenge	BN14：チャレンジ
+achievement.95.desc	P1	Complete BN15 without ever calling dnet.heartbleed.	dnet.heartbleedを一度も呼ばずにBN15を完了する。
+achievement.95.title	P1	BN15: Challenge	BN15：チャレンジ
+achievement.96.desc	P1	Circumventing the ram cost of document.	documentのRAM使用量を回避する。
+achievement.96.title	P1	Exploit: bypass	裏技：回避
+achievement.97.desc	P1	Tamper with the Numbers prototype.	Numberのプロトタイプを改変する。
+achievement.97.title	P1	Exploit: prototype tampering	裏技：プロトタイプの改変
+achievement.98.desc	P1	Click the unclickable.	クリックできないものをクリックする。
+achievement.98.title	P1	Exploit: unclickable	裏技：クリック不可
+achievement.99.desc	P1	Call the undocumented function.	文書化されていない関数を呼び出す。
+achievement.99.title	P1	Exploit: undocumented	裏技：未公開
+achievement.100.desc	P1	Compress time.	時間を圧縮する。
+achievement.100.title	P1	Exploit: time compression	裏技：時間圧縮
+achievement.101.desc	P1	Alter reality.	現実を改変する。
+achievement.101.title	P1	Exploit: reality alteration	裏技：現実改変
+achievement.102.desc	P1	Harness the power of the noodles.	ヌードルの力を引き出す。
+achievement.102.title	P1	Exploit: noodles	裏技：ヌードル
+achievement.103.desc	P1	Acquire the EditSaveFile Source-File -1	EditSaveFileのSource-File -1を取得する。
+achievement.103.title	P1	Exploit: edit	裏技：編集
+achievement.104.desc	P1	This achievement cannot be unlocked.	この実績は解除できません。
+achievement.104.title	P1	UNACHIEVABLE	達成不能
+achievement.105.desc	P1	Open the dev menu.	開発者メニューを開く。
+achievement.105.title	P1	Exploit: you're not meant to access this	裏技：立ち入り禁止
+achievement.106.desc	P1	Make good use of the rainbow.	虹を有効活用する。
+achievement.106.title	P1	Exploit: rainbow	裏技：レインボー
+achievement.107.desc	P1	Beat BN1 in megabyteburner 2000.	megabyteburner 2000でBN1をクリアする。
+achievement.107.title	P1	Exploit: true recursion	裏技：真の再帰
+detail.1	P1	└ Threads:	└ スレッド数：
+detail.2	P1	└ Args:	└ 引数：
+detail.3	P1	└ Online Time:	└ オンライン稼働時間：
+detail.4	P1	└ Offline Time:	└ オフライン稼働時間：
+detail.5	P1	└ Total online production:	└ オンライン中の総生産量：
+detail.6	P1	└ Total offline production:	└ オフライン中の総生産量：
+detail.7	P1	└ Online production rate:	└ オンライン中の生産速度：
+detail.8	P1	LOG	ログ
+detail.9	P1	more hacking levels	レベル上げると解放
+detail.10	P1	(Level	(レベル
+detail.11	P1	Here, you can purchase a Hacknet Node, a specialized machine that can connect and contribute its resources to the Hacknet network. This allows you to take a small percentage of profits from hacks performed on the network. Essentially, you are renting out your Node's computing power.	Hacknetに計算資源を提供する専用マシン、Hacknet Nodeを購入できます。ネットワークで行われるハッキングの利益の一部を受け取る仕組みで、ノードの計算能力を貸し出しているようなものです。
+detail.12	P1	Each Hacknet Node you purchase will passively earn you money. Each Hacknet Node can be upgraded in order to increase its computing power and thereby increase the profit you earn from it.	購入したHacknet Nodeは自動で収入を生み出します。強化して計算能力を高めると、より多くの利益を得られます。
+detail.13	P1	Here, you can purchase a Hacknet Server, an upgraded version of the Hacknet Node. Hacknet Servers will perform computations and operations on the network, earning you hashes. Hashes can be spent on a variety of different upgrades.	Hacknet Nodeの上位機種であるHacknet Serverを購入できます。ネットワーク上で計算や処理を行い、ハッシュを生産します。ハッシュはさまざまな強化に使えます。
+detail.14	P1	Hacknet Servers can also be used as servers to run scripts. However, running scripts on a server will reduce its hash rate (hashes generated per second). A Hacknet Server's hash rate will be reduced by the percentage of RAM that is being used by that Server to run scripts.	Hacknet Serverではスクリプトも実行できます。ただし、スクリプトが使用するRAMの割合に応じて、毎秒のハッシュ生産量が減少します。
+detail.15	P1	This virus opens up HTTP ports	HTTPポートを開くウイルスです。
+detail.16	P1	This virus opens SQL ports	SQLポートを開くウイルスです。
+detail.17	P1	This program allows you to use the scan-analyze command with a depth up to 5	scan-analyzeコマンドで、深さ5まで調べられるようになります。
+detail.18	P1	This program allows you to use the scan-analyze command with a depth up to 10	scan-analyzeコマンドで、深さ10まで調べられるようになります。
+detail.19	P1	This program is used to display hacking and Netscript-related information about servers	サーバーのハッキングやNetscriptに関する情報を表示するプログラムです。
+detail.20	P1	This program allows you to directly connect to other servers through the 'scan-analyze' command	scan-analyzeの結果から、ほかのサーバーへ直接接続できるようになります。
+detail.21	P1	This program allows you to use the formulas API	formulas APIを利用できるようになります。
+detail.22	P1	This program creates a portal to the BitNode Nexus (allows you to restart and switch BitNodes)	BitNode Nexusへのポータルを作ります。ゲームを再開始し、別のBitNodeへ移動できます。
+detail.23	P1	Undo	元に戻す
+detail.24	P1	Redo	やり直す
+detail.25	P1	Cut	切り取り
+detail.26	P1	Copy	コピー
+detail.27	P1	Paste	貼り付け
+detail.28	P1	Select All	すべて選択
+detail.29	P1	Find	検索
+detail.30	P1	Replace	置換
+detail.31	P1	Go to Definition	定義へ移動
+detail.32	P1	Go to References	参照へ移動
+detail.33	P1	Peek Definition	定義をその場で表示
+detail.34	P1	Rename Symbol	シンボル名を変更
+detail.35	P1	Format Document	文書を整形
+detail.36	P1	Command Palette	コマンドパレット
+detail.37	P1	Save As	名前を付けて保存
+editorHint.use	P1	Use	ファイルを開くには、
+editorHint.in	P1	in	を
+active.recentList	P1	List of all recently killed scripts.	最近終了したスクリプトの一覧です。
+active.totalProduction	P1	Total production since last Augment Installation:	前回のオーグメンテーション導入以降の総生産量：

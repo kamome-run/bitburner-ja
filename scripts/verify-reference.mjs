@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 import { root } from './catalog.mjs';
 import { loadHelpCatalog } from './help-catalog.mjs';
 import { rawApiPages } from './api-source.mjs';
+import {loadMapsCatalog} from './maps-catalog.mjs';
 const game = process.argv[2];
 if (!game) throw Error('Usage: node scripts/verify-reference.mjs <Steam Bitburner directory>');
 const bytes = fs.readFileSync(path.join(game, 'resources/app/dist/main.bundle.js'));
@@ -12,7 +13,12 @@ if (crypto.createHash('sha256').update(bytes).digest('hex') !== profile.hashes['
 const bundle = bytes.toString('utf8'); const originals = rawApiPages(bundle); const catalog = loadHelpCatalog();
 for (const page of catalog.pages) if (originals.get(page.id) !== page.en) throw Error('Source API mismatch: ' + page.id);
 for (const error of catalog.errors) if (!bundle.includes(error.match)) throw Error('Source error wording not found: ' + error.id);
-const report = { gameVersion: '3.0.1', buildId: profile.buildId, apiPagesMatched: catalog.pages.length, errorFragmentsMatched: catalog.errors.length, readOnly: true };
+const achievements=JSON.parse(fs.readFileSync(new URL('translations/achievement-reference.json',root)));
+for(const item of achievements.entries){const en=item.description;if(!bundle.includes(en)&&!bundle.includes(en.replaceAll("'","\\'"))&&!bundle.includes(JSON.stringify(en).slice(1,-1)))throw Error('Achievement wording not found: '+item.id);}
+const maps=loadMapsCatalog();const sourceMap=JSON.parse(fs.readFileSync(path.join(game,'resources/app/dist/main.bundle.js.map')));
+const world=sourceMap.sources.findIndex(name=>name.endsWith('/src/ui/React/WorldMap.tsx'));
+if(world<0||crypto.createHash('sha256').update(sourceMap.sourcesContent[world]).digest('hex')!==maps.world.sourceSha256)throw Error('World map source changed');
+const report = { gameVersion: '3.0.1', buildId: profile.buildId, apiPagesMatched: catalog.pages.length, errorFragmentsMatched: catalog.errors.length, achievementDescriptionsMatched:achievements.entries.length, worldCitiesMatched:maps.world.markers.length, readOnly: true };
 fs.mkdirSync(new URL('test-output/', root), { recursive: true });
 fs.writeFileSync(new URL('test-output/reference-verification.json', root), JSON.stringify(report, null, 2) + '\n');
-console.log(`PASS: ${catalog.pages.length} API source snapshots and ${catalog.errors.length} error fragments match the pinned live bundle (read-only).`);
+console.log(`PASS: ${catalog.pages.length} API pages, ${catalog.errors.length} error fragments, ${achievements.entries.length} achievement descriptions and ${maps.world.markers.length} world cities match pinned live files (read-only).`);

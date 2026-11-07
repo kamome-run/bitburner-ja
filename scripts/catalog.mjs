@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 export const root = new URL('../', import.meta.url);
-export function loadCatalog(file = new URL('translations/ja.tsv', root)) {
+const primaryCatalog = new URL('translations/ja.tsv', root);
+export function loadCatalog(file = primaryCatalog) {
   const lines = fs.readFileSync(file, 'utf8').replace(/^\uFEFF/u, '').trimEnd().split(/\r?\n/u);
   if (lines.shift() !== 'id\tpriority\ten\tja') throw Error('Invalid TSV header');
   const ids = new Set(), english = new Set();
@@ -18,5 +19,16 @@ export function loadCatalog(file = new URL('translations/ja.tsv', root)) {
     if (!/[\u3040-\u30ff\u3400-\u9fff]/u.test(ja) && !['Hacknet', 'Bladeburner'].includes(ja)) throw Error(`Untranslated: ${id}`);
     return { id, priority, en, ja };
   });
+  if (file === primaryCatalog) {
+    const patterns = JSON.parse(fs.readFileSync(new URL('translations/patterns.json', root)));
+    for (const entry of patterns) {
+      if (!/^[a-z][A-Za-z0-9.]+$/u.test(entry.id) || ids.has(entry.id)) throw Error('Duplicate/invalid pattern key');
+      if (!entry.en || !entry.ja || !entry.slots || Object.keys(entry.slots).length > 3) throw Error('Invalid pattern');
+      const slots = s => [...s.matchAll(/\{(\w+)\}/gu)].map(m => m[1]).sort();
+      if (JSON.stringify(slots(entry.en)) !== JSON.stringify(slots(entry.ja)) || JSON.stringify(slots(entry.en)) !== JSON.stringify(Object.keys(entry.slots).sort())) throw Error('Pattern placeholder mismatch');
+      for (const type of Object.values(entry.slots)) if (!['integer','sourceFile','program','city','amount'].includes(type)) throw Error('Unknown slot type');
+      ids.add(entry.id); entries.push(entry);
+    }
+  }
   return entries;
 }

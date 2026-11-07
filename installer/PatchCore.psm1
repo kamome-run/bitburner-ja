@@ -54,7 +54,13 @@ function Read-Profile([string]$Path) {
     if ($p.schema -ne 1 -or $p.appId -ne '1812820' -or $p.target -ne $script:Target -or $p.payload -ne $script:Payload) { throw 'Invalid profile.' }
     if ($p.payloadSha256 -notmatch '^[a-f0-9]{64}$' -or @($p.hashes.PSObject.Properties).Count -eq 0) { throw 'Invalid profile hashes.' }
     foreach ($entry in $p.hashes.PSObject.Properties) { if ($entry.Value -notmatch '^[a-f0-9]{64}$') { throw 'Invalid SHA-256.' } }
+    if ($p.PSObject.Properties.Name -contains 'upgradePayloadSha256') { foreach ($hash in @($p.upgradePayloadSha256)) { if ($hash -notmatch '^[a-f0-9]{64}$') { throw 'Invalid upgrade SHA-256.' } } }
     return $p
+}
+function Test-KnownPayload([string]$Hash, $Profile) {
+    if ($Hash -eq $Profile.payloadSha256) { return $true }
+    if ($Profile.PSObject.Properties.Name -contains 'upgradePayloadSha256') { return @($Profile.upgradePayloadSha256) -contains $Hash }
+    return $false
 }
 function Assert-Stopped {
     if (Get-Process -Name 'bitburner' -ErrorAction SilentlyContinue) { throw 'Close Bitburner before patching.' }
@@ -84,17 +90,18 @@ function Get-State([string]$Root, $Profile) {
     $legacyHash = Get-BytesSha (Get-PatchedHtml $backup $script:LegacyMarker)
     $currentHash = Get-Sha $target
     Add-Member -InputObject $s -NotePropertyName legacy -NotePropertyValue $false -Force
+    Add-Member -InputObject $s -NotePropertyName upgrade -NotePropertyValue ($s.payloadSha -ne $Profile.payloadSha256) -Force
     if (Test-Path -LiteralPath $legacyPayload) {
-        if ((Test-Path -LiteralPath $payload) -or $s.patchedSha -ne $legacyHash -or $s.payloadSha -ne $Profile.payloadSha256 -or (Get-Sha $legacyPayload) -ne $s.payloadSha -or ($currentHash -ne $s.originalSha -and $currentHash -ne $legacyHash)) { throw 'Legacy patch files changed or conflict. Migration refused.' }
+        if ((Test-Path -LiteralPath $payload) -or $s.patchedSha -ne $legacyHash -or -not (Test-KnownPayload $s.payloadSha $Profile) -or (Get-Sha $legacyPayload) -ne $s.payloadSha -or ($currentHash -ne $s.originalSha -and $currentHash -ne $legacyHash)) { throw 'Legacy patch files changed or conflict. Migration refused.' }
         $s.legacy = $true
         return $s
     }
     # An inactive, verified backup can be reused after an older release removed
     # its patch. Never migrate an active old payload or an unknown HTML file.
     if ((Get-Sha $target) -eq $s.originalSha -and -not (Test-Path -LiteralPath $payload)) {
-        return [pscustomobject]@{ schema = 1; originalSha = $s.originalSha; patchedSha = (Get-BytesSha (Get-PatchedHtml $backup)); payloadSha = $Profile.payloadSha256; legacy = $false }
+        return [pscustomobject]@{ schema = 1; originalSha = $s.originalSha; patchedSha = (Get-BytesSha (Get-PatchedHtml $backup)); payloadSha = $Profile.payloadSha256; legacy = $false; upgrade = $false }
     }
-    if ($s.payloadSha -ne $Profile.payloadSha256) { throw 'Different patch release is active. Remove it with its original installer first.' }
+    if (-not (Test-KnownPayload $s.payloadSha $Profile)) { throw 'Different patch release is active. Remove it with its original installer first.' }
     if ((Get-BytesSha (Get-PatchedHtml $backup)) -ne $s.patchedSha) { throw 'Backup state patched hash is invalid.' }
     return $s
 }
@@ -127,6 +134,7 @@ function Invoke-BitburnerPatch {
         Assert-Compatible $root $profile -IgnoreIndex
         $s = Get-State $root $profile
         if ($null -ne $s -and $s.legacy) { return 'Legacy loader detected: run apply to migrate to dist (game not yet verified)' }
+        if ($null -ne $s -and $s.upgrade -and (Get-Sha $target) -eq $s.patchedSha -and (Test-Path -LiteralPath $payload) -and (Get-Sha $payload) -eq $s.payloadSha) { return 'Known older translation: run apply to update (backup retained)' }
         if ($null -ne $s -and (Get-Sha $target) -eq $s.patchedSha -and (Test-Path -LiteralPath $payload) -and (Get-Sha $payload) -eq $s.payloadSha) { return 'Applied' }
         if ($null -ne $s -and ((Get-Sha $target) -ne $s.originalSha -or (Test-Path -LiteralPath $payload))) { return 'Interrupted: run recover' }
         if ((Get-Sha $target) -ne $profile.hashes.($script:Target)) { throw 'HTML hash mismatch.' }
@@ -146,7 +154,7 @@ function Invoke-BitburnerPatch {
             return 'Restored (backup retained)'
         }
         Assert-Compatible $root $profile -IgnoreIndex
-        if ($null -ne $state -and $state.legacy) {
+        if ($null -ne $state -and ($state.legacy -or $state.upgrade)) {
             # Preflight the new package before removing the legacy loader.
             $null = Assert-SafePath $PayloadPath
             if ((Get-Sha $PayloadPath) -ne $profile.payloadSha256) { throw 'Distribution resource corrupted.' }
@@ -168,7 +176,7 @@ function Invoke-BitburnerPatch {
         $backup = Get-ChildPath $root '.bitburner-ja-backup/original.html'
         if (-not (Test-Path -LiteralPath $backup)) { Write-Atomic $backup ([IO.File]::ReadAllBytes($target)) }
         if ((Get-Sha $backup) -ne $profile.hashes.($script:Target)) { throw 'Existing backup is not the original. Refusing overwrite.' }
-        $state = @{ schema = 1; originalSha = $profile.hashes.($script:Target); patchedSha = $patchedSha; payloadSha = $profile.payloadSha256; legacy = $false }
+        $state = @{ schema = 1; originalSha = $profile.hashes.($script:Target); patchedSha = $patchedSha; payloadSha = $profile.payloadSha256; legacy = $false; upgrade = $false }
         $statePath = Get-ChildPath $root '.bitburner-ja-backup/state.json'
         Write-Atomic $statePath ($script:Utf8.GetBytes(($state | ConvertTo-Json)))
         try {

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 const runtime = () => fs.readFileSync(new URL('../dist/bitburner-ja.runtime.js', import.meta.url), 'utf8');
-test('display adapter preserves node identity and restores text after simulated React updates', () => {
+for (const lateExit of [false, true]) test('draggable tutorial translates and logs remain protected' + (lateExit ? ' when controls arrive later' : ''), () => {
   let notify;
   class Text {
     nodeType = 3;
@@ -12,25 +12,36 @@ test('display adapter preserves node identity and restores text after simulated 
   }
   class Element {
     nodeType = 1; dataset = {}; children = []; listeners = {}; attributes = {};
-    constructor(tag, { protectedNode = false, tutorial = false } = {}) { this.tag = tag; this.protectedNode = protectedNode; this.tutorial = tutorial; }
+    constructor(tag, { protectedNode = false, tutorial = false, draggable = false } = {}) { this.tag = tag; this.protectedNode = protectedNode; this.tutorial = tutorial; this.draggable = draggable; }
     appendChild(child) { child.parentElement = this; this.children.push(child); return child; }
     addEventListener(name, fn) { this.listeners[name] = fn; }
     setAttribute(name, value) { this.attributes[name] = value; }
+    getAttribute(name) { return this.attributes[name] ?? null; }
     closest(selector) {
       if (selector === '.MuiPaper-root') return this.tutorial ? this : this.parentElement?.closest(selector);
-      return (this.protectedNode || this.dataset.bitburnerJa) ? this : this.parentElement?.closest(selector);
+      if (selector === '.react-draggable') return this.draggable ? this : this.parentElement?.closest(selector);
+      return ((this.protectedNode && selector.split(',').includes(this.tag)) || this.dataset.bitburnerJa) ? this : this.parentElement?.closest(selector);
     }
-    querySelectorAll(selector) { return this.children.filter(c => selector === 'button' && c.tag === 'button'); }
+    querySelectorAll(selector) { return this.children.filter(c => c.nodeType === 1).flatMap(c => [...((selector === c.tag) || (selector === '[placeholder],[title]' && (c.attributes.placeholder || c.attributes.title)) ? [c] : []), ...c.querySelectorAll(selector)]); }
     set textContent(value) { this.children = [new Text(value, this)]; }
     get textContent() { return this.children.map(c => c.nodeType === 3 ? c.data : c.textContent).join(''); }
   }
   const body = new Element('body'); const head = new Element('head');
   const label = body.appendChild(new Element('span')); label.textContent = 'Stats'; const identity = label.children[0];
   const code = body.appendChild(new Element('code', { protectedNode: true })); code.textContent = 'Stats';
-  const tutorial = body.appendChild(new Element('section', { tutorial: true }));
+  const overview = body.appendChild(new Element('section', { tutorial: true, draggable: true }));
+  const title = overview.appendChild(new Element('p')); title.textContent = 'Tutorial';
+  const toggle = overview.appendChild(new Element('button')); toggle.setAttribute('aria-label', 'expand or collapse character overview');
+  const tutorial = overview.appendChild(new Element('section', { tutorial: true }));
   const line = tutorial.appendChild(new Element('p')); line.textContent = 'This tutorial will show you the basics of the game. You may skip the tutorial at any time.';
-  const exit = tutorial.appendChild(new Element('button')); exit.textContent = 'Exit Tutorial';
+  const exit = new Element('button'); exit.textContent = 'Exit Tutorial'; if (!lateExit) tutorial.appendChild(exit);
   const ordinary = body.appendChild(new Element('p')); ordinary.textContent = 'The';
+  const ordinaryIn = body.appendChild(new Element('p')); ordinaryIn.textContent = 'in';
+  const editorHint = body.appendChild(new Element('p')); const useHint=editorHint.appendChild(new Text('Use ',editorHint));const hintCode=editorHint.appendChild(new Element('code',{protectedNode:true}));hintCode.textContent='nano FILENAME';const inHint=editorHint.appendChild(new Text(' in',editorHint));
+  const search = body.appendChild(new Element('input', { protectedNode: true })); search.setAttribute('placeholder', 'Search NS API'); search.value = 'ns.hack("n00dles")';
+  const log = body.appendChild(new Element('section', { draggable: true }));
+  const logLine = log.appendChild(new Element('p')); logLine.textContent = 'Stats';
+  const fakeExit = log.appendChild(new Element('button')); fakeExit.textContent = 'Exit Tutorial';
   const storage = new Map();
   const context = {
     document: { body, head, readyState: 'complete', documentElement: {}, createElement: tag => new Element(tag),
@@ -42,10 +53,15 @@ test('display adapter preserves node identity and restores text after simulated 
     NodeFilter: { SHOW_TEXT: 4 }, MutationObserver: class { constructor(callback) { notify = callback; } observe() {} disconnect() {} }
   };
   vm.runInNewContext(runtime(), context, { timeout: 1000 });
+  if (lateExit) { tutorial.appendChild(exit); notify([{type:'childList',target:tutorial,addedNodes:[exit]}]); }
   const control = body.children.find(child => child.dataset?.bitburnerJa === 'locale');
   assert.equal(label.textContent, 'ステータス'); assert.equal(label.children[0], identity);
   assert.match(line.textContent, /基本/); assert.equal(ordinary.textContent, 'The'); assert.equal(code.textContent, 'Stats');
+  assert.equal(title.textContent, 'チュートリアル'); assert.equal(logLine.textContent, 'Stats');
+  assert.equal(useHint.data.trim(),'ファイルを開くには、');assert.equal(inHint.data.trim(),'を');assert.equal(hintCode.textContent,'nano FILENAME');assert.equal(ordinaryIn.textContent,'in');
+  assert.equal(search.getAttribute('placeholder'), 'NS APIを検索'); assert.equal(search.value, 'ns.hack("n00dles")');
   control.listeners.click(); assert.equal(label.textContent, 'Stats'); assert.match(line.textContent, /^This tutorial/);
+  assert.equal(search.getAttribute('placeholder'), 'Search NS API');
   control.listeners.click(); identity.data = 'Terminal'; notify([{ type: 'characterData', target: identity }]);
   assert.equal(label.textContent, 'ターミナル');
   const added = body.appendChild(new Element('p')); added.textContent = 'Parameters'; notify([{ type: 'childList', addedNodes: [added] }]);

@@ -5,6 +5,9 @@
 ## 構成
 
 - `translations/ja.tsv`：ID、優先度、英語、日本語の4列。UTF-8、1項目1行、タブ区切り。
+- `translations/patterns.json`：入力の型を限定した動的文章。任意の正規表現・コード評価は追加しない。
+- `translations/maps.json`：原作の都市位置・AA、概略の陸地、英日ラベル。`runtime/maps-*`は元のDOMを残し、選択時だけ元の操作へ渡す。
+- `translations/achievement-reference.json`：原作108実績の参照データ。全達成条件の訳と実バンドルとの一致を検証。
 - `runtime/`：ゲームロジックとは独立した表示アダプター。
 - `translations/api-reference.json` / `api-ja.tsv`：12件の原文スナップショットと、日本語訳の対応。原文SHA-256・コード保持を検査。
 - `translations/errors.json` / `help-ui.json`：原文を変更しないエラー解説と、ヘルプの英日ラベル。
@@ -19,6 +22,8 @@
 用語は `docs/GLOSSARY.md` に合わせます。API名、引数名、コマンド、ホスト名、識別子、コード例は変更しません。`{count}` のようなプレースホルダーは英日で同じ名前・数を保ちます。Reactのテキストノードはインラインコードやリンクで分割されるため、長文全体を辞書へ追加するだけでは一致しないことがあります。
 
 `tutorial.*` は誤訳を避けるため、終了ボタンのあるチュートリアルパネル内だけで適用します。`dynamic.saved` はプレースホルダー処理の開発用サンプルで、実ゲームでの使用実績はありません。汎用的すぎる単語を全画面で翻訳しないでください。
+
+Overviewのドラッグ領域は、原作の展開ボタンのaria-labelとチュートリアル終了ボタンの両方で判別します。ログ保護を一括解除しないでください。入力欄はplaceholder/titleだけを翻訳し、valueやaria-labelは変更しません。`editorHint.*`の短い語はnanoの使い方案内に限定します。
 
 ```powershell
 npm.cmd ci --ignore-scripts
@@ -52,6 +57,8 @@ Steam Build ID、package.json、Constants、Electron、公式タグを個別に�
 `npm.cmd run test:browser` は一時プロファイルのChromiumでフィクスチャを検証します。実ゲームやSteam連携は検証しません。本環境では失敗しており、公開前に別環境で再実行してください。`test-output/ui-preview.png` が生成できた場合でも、それはゲームのスクリーンショットではありません。
 
 `node scripts/verify-copy.mjs <ゲームフォルダー>` は24個の実ファイルのコピーへ適用・解除し、元とコピーのハッシュを検証します。`test-output` と `upstream` は配布しません。
+
+合成インストーラーテストは一時フォルダーだけを使い、テスト子プロセス内でのみ起動中判定を置き換えます。製品に回避スイッチはありません。別の回帰テストで本来の起動中拒否を検証します。CLI経由のコピー検証は本来の判定を使うため、実ゲームも閉じて実行してください。
 
 `npm.cmd run release` はチェック、ビルド、自動テストの後、許可リストだけをZIPへ格納します。公開はしません。型宣言は生成されますが、TypeScriptコンパイラーによる型チェックは現環境では未実施です。ランタイムにはIDではなく英語ノードを照合する経路もあります。
 

@@ -19,7 +19,18 @@ for (let i = 0; i < map.sources.length; i++) {
 }
 const unique = [...new Map(candidates.map(c => [c.en, c])).values()];
 const tutorial = candidates.filter(c => c.source.endsWith('/InteractiveTutorialRoot.tsx'));
-const report = { method: 'Heuristic JSX text-node candidates. Excludes expressions, docs, runtime strings. Not whole-game coverage.', entries: entries.length, candidates: unique.length, matched: unique.filter(c => c.translated).length, tutorial: { candidates: tutorial.length, matched: tutorial.filter(c => c.translated).length }, missing: unique.filter(c => !c.translated) };
+const definitions={settings:/\/GameOptions\/ui\//u,editor:/\/ScriptEditor\/ui\//u,activeScripts:/\/ui\/ActiveScripts\//u,programs:/\/Programs\//u,stats:/\/ui\/CharacterStats\.tsx/u,hacknet:/\/Hacknet\/ui\//u,milestones:/\/Milestones\//u,documentation:/\/Documentation\/ui\//u,achievements:/\/Achievements\//u};
+const uiAreas={};
+for(const [name,pattern] of Object.entries(definitions)){
+  const list=new Set();for(let i=0;i<map.sources.length;i++){
+    if(!pattern.test(map.sources[i]))continue;const source=map.sourcesContent[i]||'';
+    for(const regex of [/>([^<>{}]+)(?=[<{])/gu,/\b(?:name|label|text|title|tooltip)\s*=\s*["']([^"']+)["']/gu,/\b(?:mult|name|label|text|title|tooltip)\s*:\s*"([^"\n]+)"/gu])for(const m of source.matchAll(regex)){
+      const en=norm(m[1]);if(/[A-Za-z]{3}/u.test(en)&&!/[=;]|=>|\bprops\.|^[,)]|^void|\bPlayer\./u.test(en))list.add(en);
+    }
+  }
+  uiAreas[name]={candidates:list.size,matched:[...list].filter(en=>known.has(en)).length,missing:[...list].filter(en=>!known.has(en))};
+}
+const report = { method: 'Heuristic JSX text-node candidates. Excludes expressions, docs, runtime strings. Not whole-game coverage. uiAreas additionally include common UI attributes and multiplier labels.', entries: entries.length, candidates: unique.length, matched: unique.filter(c => c.translated).length, tutorial: { candidates: tutorial.length, matched: tutorial.filter(c => c.translated).length }, uiAreas, missing: unique.filter(c => !c.translated) };
 fs.mkdirSync(new URL('docs/', root), { recursive: true });
 fs.writeFileSync(new URL('docs/coverage.json', root), JSON.stringify(report, null, 2));
 fs.writeFileSync(new URL('docs/new-strings.tsv', root), 'source\ten\n' + report.missing.map(c => `${c.source}\t${c.en}`).join('\n') + '\n');

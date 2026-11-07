@@ -1,10 +1,6 @@
 source	en
 webpack:///./src/Achievements/AchievementCategory.tsx	): JSX.Element
-webpack:///./src/Achievements/AchievementEntry.tsx	Acquired on
-webpack:///./src/Achievements/AchievementEntry.tsx	No equivalent Steam achievement
-webpack:///./src/Achievements/AchievementsRoot.tsx	Achievements are persistent rewards for various actions and challenges. A limited number of Bitburner achievements have corresponding achievements in Steam.
 webpack:///./src/Arcade/ui/ArcadeRoot.tsx	Megabyte burner 2000
-webpack:///./src/PersonObjects/Grafting/ui/GraftingRoot.tsx	Back
 webpack:///./src/Augmentation/ui/AugmentationsRoot.tsx	Bitburner blood donation community program
 webpack:///./src/Augmentation/ui/AugmentationsRoot.tsx	The blood donation program is a continuous real life event started on 2022-04-01. To participate, simply go donate blood, plasma, or platelets to a local organization and take a picture as proof (hide your personal information). Then, send the proof to hydroflame on reddit or discord.
 webpack:///./src/Augmentation/ui/AugmentationsRoot.tsx	Currently accumulated
@@ -51,7 +47,6 @@ webpack:///./src/Augmentation/ui/PurchasableAugmentations.tsx	This Augmentation 
 webpack:///./src/Augmentation/ui/PurchasableAugmentations.tsx	faction
 webpack:///./src/Augmentation/ui/PurchasableAugmentations.tsx	Certain
 webpack:///./src/Augmentation/ui/PurchasableAugmentations.tsx	gangs
-webpack:///./src/ui/React/CharacterOverview.tsx	Grafting
 webpack:///./src/Augmentation/ui/PurchasableAugmentations.tsx	0 && !props.parent.sleeveAugs &&
 webpack:///./src/Augmentation/ui/PurchaseAugmentationModal.tsx	Would you like to purchase the
 webpack:///./src/PersonObjects/Sleeve/ui/CovenantSleeveMemoryUpgrade.tsx	Purchase
@@ -59,7 +54,6 @@ webpack:///./src/Augmentation/ui/SourceFiles.tsx	This Source-File can only be ac
 webpack:///./src/Augmentation/ui/SourceFiles.tsx	It increases all of the player's multipliers by 0.1%
 webpack:///./src/Augmentation/ui/SourceFiles.tsx	You have found the following exploits:
 webpack:///./src/Augmentation/ui/SourceFiles.tsx	Source Files
-webpack:///./src/Hacknet/ui/HacknetServerElem.tsx	Level:
 webpack:///./src/Augmentation/ui/SourceFiles.tsx	Active level:
 webpack:///./src/BitNode/BitNode.tsx	This is the first BitNode created by the Enders to imprison the minds of humans. It became the prototype and testing ground for all of the BitNodes that followed.
 webpack:///./src/BitNode/BitNode.tsx	This is the first BitNode that you play through. It has no special modifications or mechanics.
@@ -232,7 +226,6 @@ webpack:///./src/Bladeburner/ui/OperationPage.tsx	Carry out operations for the B
 webpack:///./src/Bladeburner/ui/OperationPage.tsx	Operations can affect the chaos level and Synthoid population of your current city. The exact effects vary between different Operations.
 webpack:///./src/Bladeburner/ui/OperationPage.tsx	For operations, you can use a team. You must first recruit team members. Having a larger team will improve your chances of success.
 webpack:///./src/Bladeburner/ui/OperationPage.tsx	You can unlock higher-level operations by successfully completing them. Higher-level operations are more difficult, but grant more rank and experience.
-webpack:///./src/Hacknet/ui/HacknetServerElem.tsx	MAX LEVEL
 webpack:///./src/Bladeburner/ui/SkillElem.tsx	Skill Points required:
 webpack:///./src/Bladeburner/ui/Stats.tsx	Skill Points:
 webpack:///./src/Bladeburner/ui/SkillPage.tsx	You will gain one skill point every
@@ -337,7 +330,6 @@ webpack:///./src/Corporation/ui/DivisionOffice.tsx	Upgrade size
 webpack:///./src/Corporation/ui/DivisionOffice.tsx	Buy Tea -
 webpack:///./src/Corporation/ui/modals/ExportModal.tsx	Industry:
 webpack:///./src/Corporation/ui/DivisionOverview.tsx	Multiplier for this industry's sales due to its awareness and popularity.
-webpack:///./src/DevMenu/ui/SleevesDev.tsx	Total:
 webpack:///./src/Corporation/ui/DivisionOverview.tsx	Advertising Multiplier:
 webpack:///./src/Corporation/ui/DivisionOverview.tsx	], ["Expenses:",
 webpack:///./src/Corporation/ui/DivisionOverview.tsx	], ["Profit:",
@@ -642,7 +634,6 @@ webpack:///./src/DarkWeb/DarkWeb.tsx	Player.money)
 webpack:///./src/DevMenu.tsx	Development Menu - Only meant to be used for testing/debugging
 webpack:///./src/DevMenu/ui/AchievementsDev.tsx	Achievements:
 webpack:///./src/DevMenu/ui/AchievementsDev.tsx	Grant All
-webpack:///./src/GameOptions/ui/KeyBindingPage.tsx	Clear
 webpack:///./src/DevMenu/ui/AchievementsDev.tsx	Disable Engine Check
 webpack:///./src/DevMenu/ui/AchievementsDev.tsx	Enable Engine Check
 webpack:///./src/DevMenu/ui/AchievementsDev.tsx	Grant
@@ -657,7 +648,6 @@ webpack:///./src/DevMenu/ui/CodingContractsDev.tsx	Generate Random Contract
 webpack:///./src/DevMenu/ui/CodingContractsDev.tsx	Generate Random Contract on Home Comp
 webpack:///./src/DevMenu/ui/CodingContractsDev.tsx	Generate Specified Contract Type on Home Comp
 webpack:///./src/DevMenu/ui/StatsDev.tsx	void
-webpack:///./src/DevMenu/ui/CompaniesDev.tsx	Companies
 webpack:///./src/DevMenu/ui/CompaniesDev.tsx	Company:
 webpack:///./src/ui/React/ReputationInfo.tsx	Reputation:
 webpack:///./src/ui/React/FavorInfo.tsx	Favor:
@@ -699,13 +689,10 @@ webpack:///./src/DevMenu/ui/GeneralDev.tsx	Hashes (current:
 webpack:///./src/DevMenu/ui/GeneralDev.tsx	Give Hashes
 webpack:///./src/DevMenu/ui/GeneralDev.tsx	Clear Hashes
 webpack:///./src/DevMenu/ui/GeneralDev.tsx	Max Home RAM (current:
-webpack:///./src/DevMenu/ui/GeneralDev.tsx	Corporation:
 webpack:///./src/DevMenu/ui/GeneralDev.tsx	Destroy Corporation
 webpack:///./src/DevMenu/ui/GeneralDev.tsx	Create Corporation
-webpack:///./src/DevMenu/ui/GeneralDev.tsx	Gang:
 webpack:///./src/DevMenu/ui/GeneralDev.tsx	Leave Gang
 webpack:///./src/Faction/ui/CreateGangModal.tsx	Create Gang
-webpack:///./src/ui/React/CharacterOverview.tsx	Bladeburner:
 webpack:///./src/DevMenu/ui/GeneralDev.tsx	Leave BladeBurner
 webpack:///./src/DevMenu/ui/GeneralDev.tsx	Join BladeBurner
 webpack:///./src/DevMenu/ui/GeneralDev.tsx	Misc:
@@ -715,12 +702,10 @@ webpack:///./src/DevMenu/ui/GeneralDev.tsx	Quick w0rld_d34m0n
 webpack:///./src/DevMenu/ui/GeneralDev.tsx	Hack w0rld_d34m0n
 webpack:///./src/DevMenu/ui/GeneralDev.tsx	Throw Error
 webpack:///./src/DevMenu/ui/GeneralDev.tsx	Check Messages
-webpack:///./src/DevMenu/ui/ProgramsDev.tsx	Programs
 webpack:///./src/DevMenu/ui/ProgramsDev.tsx	Program:
 webpack:///./src/DevMenu/ui/ProgramsDev.tsx	Add:
 webpack:///./src/DevMenu/ui/ProgramsDev.tsx	One
 webpack:///./src/DevMenu/ui/ProgramsDev.tsx	All
-webpack:///./src/DevMenu/ui/ServersDev.tsx	Servers
 webpack:///./src/DevMenu/ui/ServersDev.tsx	Server:
 webpack:///./src/DevMenu/ui/ServersDev.tsx	Root:
 webpack:///./src/DevMenu/ui/ServersDev.tsx	Root one
@@ -740,7 +725,6 @@ webpack:///./src/DevMenu/ui/SleevesDev.tsx	Sync:
 webpack:///./src/DevMenu/ui/SourceFilesDev.tsx	-1 sleeve
 webpack:///./src/DevMenu/ui/SourceFilesDev.tsx	+1 sleeve
 webpack:///./src/DevMenu/ui/SourceFilesDev.tsx	Extra sleeves:
-webpack:///./src/DevMenu/ui/SourceFilesDev.tsx	Source-Files
 webpack:///./src/DevMenu/ui/SourceFilesDev.tsx	Note: This tool sets both the owned level and the overridden level.
 webpack:///./src/DevMenu/ui/SourceFilesDev.tsx	Exploits:
 webpack:///./src/DevMenu/ui/StatsDev.tsx	, endAdornment: (
@@ -766,18 +750,13 @@ webpack:///./src/DevMenu/ui/TimeSkipDev.tsx	1 day
 webpack:///./src/Diagnostic/FileDiagnosticModal.tsx	Filename
 webpack:///./src/Diagnostic/FileDiagnosticModal.tsx	Size
 webpack:///./src/Diagnostic/FileDiagnosticModal.tsx	Welcome to the file diagnostic! If your save file is really big it's likely because you have too many text/scripts. This tool can help you narrow down where they are.
-webpack:///./src/Documentation/ui/DocumentationRoot.tsx	Home
 webpack:///./src/ScriptEditor/ui/useVimEditor.tsx	Promise
 webpack:///./src/Electron.tsx	exportScripts("*", Player.getHomeComputer()), getSaveData: async (): Promise
 webpack:///./src/Electron.tsx	Router.toPage(Page.ImportSave,
 webpack:///./src/ErrorHandling/ErrorModal.tsx	Script:
 webpack:///./src/ErrorHandling/ErrorModal.tsx	PID:
-webpack:///./src/ui/ActiveScripts/ActiveScriptsRoot.tsx	If this is set, no error modals will be shown for the next five minutes, and only log errors to the Recent Errors page.
-webpack:///./src/ErrorHandling/ErrorModal.tsx	View Script Logs
-webpack:///./src/ErrorHandling/ErrorModal.tsx	Errors Page
 webpack:///./src/ErrorHandling/RecentErrorsPage.tsx	Count
 webpack:///./src/ErrorHandling/RecentErrorsPage.tsx	Message
-webpack:///./src/ErrorHandling/RecentErrorsPage.tsx	Script
 webpack:///./src/ErrorHandling/RecentErrorsPage.tsx	Time
 webpack:///./src/Exploits/Unclickable.tsx	Click on this to upgrade your Source-File -1!
 webpack:///./src/Faction/FactionInfo.tsx	Humanity never changes. No matter how civilized society becomes, it will eventually fall back into chaos. And from this chaos, we are the invisible hand that guides them to order.
@@ -900,14 +879,8 @@ webpack:///./src/Faction/ui/ShareOption.tsx	Current bonus:
 webpack:///./src/Faction/ui/ShareOption.tsx	RAM shared via this tool is rounded down to the nearest multiple of 4.
 webpack:///./src/Faction/ui/ShareOption.tsx	For example, a value of 18 GB results in 16 GB.
 webpack:///./src/Faction/ui/ShareOption.tsx	Share
-webpack:///./src/GameOptions/ui/AutoexecInput.tsx	No script will be auto-launched
 webpack:///./src/GameOptions/ui/CreditsModal.tsx	Bitburner
-webpack:///./src/GameOptions/ui/CreditsModal.tsx	Original Code and Concept
 webpack:///./src/GameOptions/ui/CreditsModal.tsx	danielyxie
-webpack:///./src/GameOptions/ui/CreditsModal.tsx	Lead Developers
-webpack:///./src/GameOptions/ui/CreditsModal.tsx	Current Maintainers
-webpack:///./src/GameOptions/ui/CreditsModal.tsx	Recent patch contributors:
-webpack:///./src/GameOptions/ui/CreditsModal.tsx	Thanks for Playing!
 webpack:///./src/GameOptions/ui/GameOptionsRoot.tsx	, Interface:
 webpack:///./src/GameOptions/ui/GameOptionsRoot.tsx	, "Numeric Display":
 webpack:///./src/GameOptions/ui/GameOptionsRoot.tsx	, Gameplay:
@@ -915,85 +888,9 @@ webpack:///./src/GameOptions/ui/GameOptionsRoot.tsx	, Misc:
 webpack:///./src/GameOptions/ui/GameOptionsRoot.tsx	, "Remote API":
 webpack:///./src/GameOptions/ui/GameOptionsRoot.tsx	, "Key Binding":
 webpack:///./src/Terminal/ui/TerminalInput.tsx	): Promise
-webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx	Export your game to a text file.
-webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx	Import your game from a text file.
-webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx	This will
-webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx	overwrite
-webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx	your current game. Back it up first!
-webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx	Compare Save
-webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx	Importing a new game will
-webpack:///./src/ui/React/ImportSaveComparison.tsx	completely wipe
-webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx	the current data!
-webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx	Make sure to have a backup of your current save file before importing.
-webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx	The file you are attempting to import seems valid.
-webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx	The export date of the save file is
-webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx	Total play time of imported game:
-webpack:///./src/ui/React/ImportSaveComparison.tsx	This setting is only used in the Steam app. If this setting is enabled, the game will automatically sync your unlocked Steam achievements to Steam Cloud.
-webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx	Forcefully kill all active running scripts, in case there is a bug or some unexpected issue with the game. After using this, save the game and then reload the page. This is different than normal kill in that normal kill will tell the script to shut down while force kill just removes the references to it (and it should crash on its own). This will not remove the files on your computer, just forcefully kill all running instances of all scripts.
-webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx	Force kill all active scripts
-webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx	If your save file is extremely big you can use this button to view a map of all the files on every server. Be careful: there might be spoilers.
-webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx	Diagnose files
-webpack:///./src/Themes/ui/ThemeBrowser.tsx	Theme Browser
-webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx	Start a GitHub issue to help the devs find bugs!
-webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx	Report Bug
-webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx	Credits
 webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx	Discord
 webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx	Reddit
-webpack:///./src/GameOptions/ui/GameOptionsSidebar.tsx	Save ID:
-webpack:///./src/GameOptions/ui/GameplayPage.tsx	If this is set, then any messages you receive will not appear as popups on the screen. They will still get sent to your home computer as '.msg' files and can be viewed with the 'cat' Terminal command.
-webpack:///./src/GameOptions/ui/GameplayPage.tsx	If this is set, then any faction invites you receive will not appear as popups on the screen. Your outstanding faction invites can be viewed in the 'Factions' page.
-webpack:///./src/GameOptions/ui/GameplayPage.tsx	If this is set, the confirmation message before traveling will not show up. You will automatically be deducted the travel cost as soon as you click.
-webpack:///./src/GameOptions/ui/GameplayPage.tsx	If this is set, the confirmation message before buying augmentation will not show up.
-webpack:///./src/GameOptions/ui/GameplayPage.tsx	If this is set, the stock market will never create any popup.
-webpack:///./src/GameOptions/ui/GameplayPage.tsx	If this is set, script errors will never create any popups. The errors can still be seen on the "Recent Errors" tab in the Active Scripts page.
-webpack:///./src/GameOptions/ui/GameplayPage.tsx	If this is set, then having your Bladeburner actions interrupted by being busy with something else will not display a popup message.
-webpack:///./src/GameOptions/ui/InterfacePage.tsx	If this is set, ASCII art for UI elements will be disabled. This setting does not affect ASCII art in the description of factions.
-webpack:///./src/GameOptions/ui/InterfacePage.tsx	If this is set, text effects will not be displayed. This can help if text is difficult to read in certain areas.
-webpack:///./src/GameOptions/ui/InterfacePage.tsx	If this is set, progress bars in the character overview will be hidden.
-webpack:///./src/GameOptions/ui/InterfacePage.tsx	Example: 1 hour 13 seconds becomes 1 hour 0 minutes 13 seconds.
-webpack:///./src/GameOptions/ui/InterfacePage.tsx	Terminal commands and log entries will be timestamped. See https://date-fns.org/docs/Getting-Started/
-webpack:///./src/GameOptions/ui/InterfacePage.tsx	Example timestamp:
-webpack:///./src/GameOptions/ui/KeyBindingPage.tsx	Press the key you would like to use
-webpack:///./src/GameOptions/ui/KeyBindingPage.tsx	Default
-webpack:///./src/GameOptions/ui/KeyBindingPage.tsx	You can assign up to 2 key combinations per "action". If a key combination is assigned to many actions, pressing that key combination will perform all those actions.
-webpack:///./src/GameOptions/ui/KeyBindingPage.tsx	Some key combinations cannot be used. Your OS and browsers usually have some built-in key bindings that cannot be overridden. For example, on Windows, Windows+R always opens the "Run" dialog.
-webpack:///./src/GameOptions/ui/KeyBindingPage.tsx	When you set up key bindings, the list of conflicts may contain "Endgame content". It means that the key combination is currently used for features that you have not unlocked.
-webpack:///./src/GameOptions/ui/KeyBindingPage.tsx	On non-Apple keyboards, the "Windows" key (other names: win, start, super, meta, etc.) is shown as ⊞. On Apple keyboards, the command key is shown as ⌘.
-webpack:///./src/GameOptions/ui/KeyBindingPage.tsx	How to use
-webpack:///./src/GameOptions/ui/MiscPage.tsx	If this is set, then most hotkeys (keyboard shortcuts) in the game are disabled. This includes Terminal commands, hotkeys to navigate between different parts of the game, and the "Save and Close (Ctrl + b)" hotkey in the Text Editor.
-webpack:///./src/GameOptions/ui/MiscPage.tsx	Improved Bash emulation mode. Setting this to 1 enables several new Terminal shortcuts and features that more closely resemble a real Bash-style shell. Note that when this mode is enabled, the default browser shortcuts are overridden by the new Bash shortcuts.
-webpack:///./src/GameOptions/ui/MiscPage.tsx	If there is user-entered text in the terminal, using the up arrow will search through the terminal history for previous commands that start with the current text, instead of navigating to the most recent history item. Search results can be executed immediately via 'enter', or autofilled into the terminal with 'tab'.
-webpack:///./src/GameOptions/ui/MiscPage.tsx	This setting is only used when opening a file through ways that do not determine the editor mode. Using 'nano' or 'vim' will set the editor mode for the specified files, while 'ls' will open the file using the the value from this setting.
-webpack:///./src/GameOptions/ui/NumericDisplayOptions.tsx	If this is set, numbers displayed in exponential form will use engineering notation instead of scientific notation.
-webpack:///./src/GameOptions/ui/NumericDisplayOptions.tsx	If this is set, suffixed form will not be used, and numbers that would have been suffixed will be displayed with exponential form instead.
-webpack:///./src/GameOptions/ui/NumericDisplayOptions.tsx	If this is set, thousands separators will not be displayed.
-webpack:///./src/GameOptions/ui/NumericDisplayOptions.tsx	The default number of decimal places to display on small numbers. Default value: 3
-webpack:///./src/GameOptions/ui/NumericDisplayOptions.tsx	If this is set, zeroes at the end of a fractional part of a decimal will not be displayed.
-webpack:///./src/GameOptions/ui/NumericDisplayOptions.tsx	If this is set all references to memory will use GiB instead of GB, in accordance with IEC 60027-2.
-webpack:///./src/GameOptions/ui/NumericDisplayOptions.tsx	If enabled, the currency symbol appears after the number (e.g., 100€ instead of €100)
-webpack:///./src/GameOptions/ui/RemoteAPIPage.tsx	These settings control the Remote API for Bitburner. This is typically used to write scripts using an external text editor and then upload files to the home server.
-webpack:///./src/GameOptions/ui/RemoteAPIPage.tsx	This hostname is used to connect to a Remote API, please ensure that it matches with your Remote API hostname.
-webpack:///./src/GameOptions/ui/RemoteAPIPage.tsx	If you use IPv6, you need to wrap it in square brackets. For example: [::1]
-webpack:///./src/GameOptions/ui/RemoteAPIPage.tsx	Default: localhost.
-webpack:///./src/GameOptions/ui/RemoteAPIPage.tsx	This port number is used to connect to the Remote API. Please ensure that it matches with your Remote API server port.
-webpack:///./src/GameOptions/ui/RemoteAPIPage.tsx	The value must be in the range of [0, 65535]. Set it to 0 to disable the feature.
-webpack:///./src/GameOptions/ui/RemoteAPIPage.tsx	When the connection is closed, Bitburner will automatically reconnect after this delay.
-webpack:///./src/GameOptions/ui/RemoteAPIPage.tsx	The value must be in seconds. Set it to 0 to disable the feature.
-webpack:///./src/GameOptions/ui/RemoteAPIPage.tsx	Use wss instead of ws when connecting to RFA clients.
-webpack:///./src/GameOptions/ui/RemoteAPIPage.tsx	Connect
 webpack:///./src/GameOptions/ui/RemoteFileApiConnectionStatus.tsx	Router.toPage(Page.Options,
-webpack:///./src/GameOptions/ui/RemoteFileApiConnectionStatus.tsx	Status:
-webpack:///./src/GameOptions/ui/SystemPage.tsx	Path to a script (with optional args) to run on game load. The script will be run on home, launched before any saved running scripts. It will have the "temporary" setting, so if it stays running it won't be saved.
-webpack:///./src/GameOptions/ui/SystemPage.tsx	The maximum number of recently killed scripts the game will keep.
-webpack:///./src/GameOptions/ui/SystemPage.tsx	The maximum number of lines a script's logs can hold. Setting this too high can cause the game to use a lot of memory if you have many scripts running.
-webpack:///./src/GameOptions/ui/SystemPage.tsx	The maximum number of entries that can be written to a port using Netscript's write() function. Setting this too high can cause the game to use a lot of memory.
-webpack:///./src/GameOptions/ui/SystemPage.tsx	The maximum number of entries that can be written to the terminal. Setting this too high can cause the game to use a lot of memory.
-webpack:///./src/GameOptions/ui/SystemPage.tsx	The time (in seconds) between each autosave. Set to 0 to disable autosave.
-webpack:///./src/GameOptions/ui/SystemPage.tsx	The minimum number of milliseconds between tail rerenders. Setting this too low can result in poor performance if you have many tail windows open.
-webpack:///./src/GameOptions/ui/SystemPage.tsx	If this is set, there will be no "Game Saved!" toast appearing after an auto-save.
-webpack:///./src/GameOptions/ui/SystemPage.tsx	If this is set, there will be no warning triggered when auto-save is disabled (at 0).
-webpack:///./src/GameOptions/ui/SystemPage.tsx	Save your game any time a file is saved in the script editor.
-webpack:///./src/GameOptions/ui/SystemPage.tsx	If this is set, the save file will exclude all running scripts. This is only useful if your save is lagging a lot. You'll have to restart your script every time you launch the game, possibly by using the "autoexec" option.
 webpack:///./src/Gang/ui/AscensionModal.tsx	Your gang,
 webpack:///./src/Gang/ui/AscensionModal.tsx	Hacking: x
 webpack:///./src/Gang/ui/AscensionModal.tsx	Strength: x
@@ -1162,29 +1059,7 @@ webpack:///./src/Hacknet/data/HashUpgradesMetadata.tsx	Improves studying by
 webpack:///./src/Hacknet/data/HashUpgradesMetadata.tsx	Improves training by
 webpack:///./src/Hacknet/data/HashUpgradesMetadata.tsx	Acquired a total of
 webpack:///./src/Hacknet/data/HashUpgradesMetadata.tsx	Generated
-webpack:///./src/Hacknet/ui/GeneralInfo.tsx	The Hacknet is a global, decentralized network of machines. It is used by hackers all around the world to anonymously share computing power and perform distributed cyberattacks without the fear of being traced.
-webpack:///./src/Hacknet/ui/HacknetServerElem.tsx	MAX RAM
-webpack:///./src/Hacknet/ui/HacknetServerElem.tsx	MAX CORES
-webpack:///./src/Hacknet/ui/HacknetServerElem.tsx	Production:
-webpack:///./src/Hacknet/ui/HacknetServerElem.tsx	RAM:
-webpack:///./src/Hacknet/ui/HacknetServerElem.tsx	Cores:
-webpack:///./src/Hacknet/ui/HacknetRoot.tsx	Spend Hashes on Upgrades
-webpack:///./src/Hacknet/ui/HacknetServerElem.tsx	(effective increase, taking current RAM usage into account)
-webpack:///./src/Hacknet/ui/HacknetServerElem.tsx	MAX CACHE
-webpack:///./src/engine.tsx	hashes
-webpack:///./src/Hacknet/ui/HacknetServerElem.tsx	hashes produced by this server since last augment installation.
-webpack:///./src/Hacknet/ui/HacknetServerElem.tsx	current production rate.
-webpack:///./src/Hacknet/ui/HacknetServerElem.tsx	Hash Capacity:
-webpack:///./src/Hacknet/ui/HacknetServerElem.tsx	Cache Level:
-webpack:///./src/Hacknet/ui/HacknetUpgradeElem.tsx	Cost:
-webpack:///./src/Hacknet/ui/HacknetUpgradeElem.tsx	, Bought:
-webpack:///./src/ui/React/ServerDropdown.tsx	Buy
 webpack:///./src/Hacknet/ui/HacknetUpgradeElem.tsx	0 && effect &&
-webpack:///./src/Hacknet/ui/HashUpgradeModal.tsx	Spend your hashes on a variety of different upgrades
-webpack:///./src/Hacknet/ui/HashUpgradeModal.tsx	Hashes:
-webpack:///./src/Hacknet/ui/PlayerInfo.tsx	if sold for money
-webpack:///./src/Hacknet/ui/PlayerInfo.tsx	Hacknet Summary
-webpack:///./src/Hacknet/ui/PurchaseButton.tsx	Hacknet Server limit reached
 webpack:///./src/Infiltration/ui/BackwardGame.tsx	Type it
 webpack:///./src/Infiltration/ui/BracketGame.tsx	Close the brackets
 webpack:///./src/Infiltration/ui/BribeGame.tsx	stage.correctIndex)
@@ -1405,12 +1280,8 @@ webpack:///./src/Locations/ui/SpecialLocation.tsx	The city is dark and quiet. It
 webpack:///./src/Locations/ui/SpecialLocation.tsx	Nearby, an ancient automat sits askew, its screen flickering with static, still covered with ads for the compact disks it sells for credits.
 webpack:///./src/Locations/ui/SpecialLocation.tsx	On it, a faded sign reads:
 webpack:///./src/Locations/ui/SpecialLocation.tsx	Resistance, change, & freedom: powered by privacy. Darkscape Navigator is the only way to escape the oppression of the Great Firewall.
-webpack:///./src/Locations/ui/SpecialLocation.tsx	IPvGO Subnet Takeover
 webpack:///./src/Locations/ui/TechVendorLocation.tsx	getCloudServerMaxRam())
 webpack:///./src/Locations/ui/TechVendorLocation.tsx	"You can order bigger cloud servers via scripts. We don't take custom orders in person."
-webpack:///./src/Locations/ui/TravelAgencyRoot.tsx	Travel Agency
-webpack:///./src/Locations/ui/TravelAgencyRoot.tsx	From
-webpack:///./src/Locations/ui/TravelAgencyRoot.tsx	Travel to
 webpack:///./src/Locations/ui/TravelConfirmationModal.tsx	Would you like to travel to
 webpack:///./src/Locations/ui/UniversityLocation.tsx	Study Computer Science (free)
 webpack:///./src/Locations/ui/UniversityLocation.tsx	Take Data Structures course (
@@ -1420,8 +1291,6 @@ webpack:///./src/Locations/ui/UniversityLocation.tsx	Take Management course (
 webpack:///./src/Locations/ui/UniversityLocation.tsx	Take Leadership course (
 webpack:///./src/Message/MessageHelpers.tsx	Message received from unknown sender:
 webpack:///./src/Message/MessageHelpers.tsx	This message was saved as
-webpack:///./src/Milestones/ui/MilestonesRoot.tsx	Milestones don't reward you for completing them. They are here to guide you if you're lost. They will reset when you install Augmentations.
-webpack:///./src/Milestones/ui/MilestonesRoot.tsx	Completing fl1ght.exe
 webpack:///./src/Netscript/NetscriptHelpers.tsx	): string
 webpack:///./src/Netscript/NetscriptHelpers.tsx	" if (nativeArg instanceof Map)
 webpack:///./src/Netscript/NetscriptHelpers.tsx	1e9), got $
@@ -1526,20 +1395,10 @@ webpack:///./src/PersonObjects/Sleeve/ui/TaskSelector.tsx	0 && !details.first.in
 webpack:///./src/PersonObjects/Sleeve/ui/TaskSelector.tsx	0 && !details2.includes(s2))
 webpack:///./src/PersonObjects/Sleeve/ui/TravelModal.tsx	Have this sleeve travel to a different city. This affects the gyms and universities at which this sleeve can study. Traveling to a different city costs
 webpack:///./src/PersonObjects/Sleeve/ui/TravelModal.tsx	. It will also set your current sleeve task to idle.
-webpack:///./src/Programs/ui/ProgramsRoot.tsx	Create program
-webpack:///./src/Programs/ui/ProgramsRoot.tsx	This page displays any programs that you are able to create. Writing the code for a program takes time, which can vary based on how complex the program is. If you are working on creating a program you can cancel at any time. Your progress will be saved and you can continue later.
 webpack:///./src/Programs/ui/ProgramsRoot.tsx	) || (create.req() &&
-webpack:///./src/Programs/ui/ProgramsRoot.tsx	Resume focus
 webpack:///./src/Programs/ui/ProgramsRoot.tsx	) : ( //Button if the program is not currently worked on
-webpack:///./src/Programs/ui/ProgramsRoot.tsx	Unlocks after you gain
-webpack:///./src/Programs/ui/ProgramsRoot.tsx	Unlocks at hacking level:
-webpack:///./src/Programs/ui/ProgramsRoot.tsx	Current completion:
 webpack:///./src/RedPill.tsx	You received a Source-File for destroying a BitNode!
-webpack:///./src/ScriptEditor/ui/NoOpenScripts.tsx	No open files
-webpack:///./src/Themes/ui/ThemeEntry.tsx	Use
 webpack:///./src/ScriptEditor/ui/NoOpenScripts.tsx	nano FILENAME
-webpack:///./src/ScriptEditor/ui/NoOpenScripts.tsx	the terminal to open files
-webpack:///./src/ScriptEditor/ui/OptionsModal.tsx	Theme:
 webpack:///./src/ScriptEditor/ui/OptionsModal.tsx	monokai
 webpack:///./src/ScriptEditor/ui/OptionsModal.tsx	solarized-dark
 webpack:///./src/ScriptEditor/ui/OptionsModal.tsx	solarized-light
@@ -1547,42 +1406,13 @@ webpack:///./src/ScriptEditor/ui/OptionsModal.tsx	dark
 webpack:///./src/ScriptEditor/ui/OptionsModal.tsx	light
 webpack:///./src/ScriptEditor/ui/OptionsModal.tsx	dracula
 webpack:///./src/ScriptEditor/ui/OptionsModal.tsx	one-dark
-webpack:///./src/ScriptEditor/ui/OptionsModal.tsx	Custom theme
-webpack:///./src/ScriptEditor/ui/OptionsModal.tsx	Edit custom theme
-webpack:///./src/ScriptEditor/ui/OptionsModal.tsx	Indent using spaces:
-webpack:///./src/ScriptEditor/ui/OptionsModal.tsx	Tab size:
-webpack:///./src/ScriptEditor/ui/OptionsModal.tsx	Auto-detect indentation:
-webpack:///./src/ScriptEditor/ui/OptionsModal.tsx	Word wrap:
-webpack:///./src/ScriptEditor/ui/OptionsModal.tsx	Off
-webpack:///./src/ScriptEditor/ui/OptionsModal.tsx	Bounded
-webpack:///./src/ScriptEditor/ui/OptionsModal.tsx	Word Wrap Column
-webpack:///./src/ScriptEditor/ui/OptionsModal.tsx	Font family:
-webpack:///./src/ScriptEditor/ui/OptionsModal.tsx	Font size:
-webpack:///./src/ScriptEditor/ui/OptionsModal.tsx	Enable font ligatures:
-webpack:///./src/ScriptEditor/ui/OptionsModal.tsx	Cursor style:
-webpack:///./src/ScriptEditor/ui/OptionsModal.tsx	Cursor blinking:
-webpack:///./src/ScriptEditor/ui/OptionsModal.tsx	Run Beautify on Save:
-webpack:///./src/ScriptEditor/ui/OptionsModal.tsx	Enable Sticky Scroll:
 webpack:///./src/ScriptEditor/ui/OptionsModal.tsx	props.onOptionChange("stickyScroll",
-webpack:///./src/ScriptEditor/ui/OptionsModal.tsx	Enable Minimap:
 webpack:///./src/ScriptEditor/ui/OptionsModal.tsx	props.onOptionChange("minimap",
-webpack:///./src/ScriptEditor/ui/OptionsModal.tsx	Autosave on focus change:
 webpack:///./src/ScriptEditor/ui/ScriptEditorRoot.tsx	code files: Map
 webpack:///./src/ScriptEditor/ui/StatusBar.tsx	void, )
 webpack:///./src/ScriptEditor/ui/StatusBar.tsx	void) | null, options:
-webpack:///./src/ScriptEditor/ui/Tab.tsx	This file is on a non-home server. You will lose all files on non-home servers when they are deleted or recreated (install augmentations, soft reset, deleted by NS APIs, etc.).
 webpack:///./src/ScriptEditor/ui/Tabs.tsx	, spellCheck: false, endAdornment: (
-webpack:///./src/ScriptEditor/ui/ThemeEditorModal.tsx	Customize Editor theme
-webpack:///./src/ScriptEditor/ui/ThemeEditorModal.tsx	Hover over input boxes for more information
-webpack:///./src/ScriptEditor/ui/ThemeEditorModal.tsx	If enabled, the
-webpack:///./src/ScriptEditor/ui/ThemeEditorModal.tsx	light theme will be used as the theme base, otherwise,
 webpack:///./src/ScriptEditor/ui/ThemeEditorModal.tsx	vs-dark
-webpack:///./src/ScriptEditor/ui/ThemeEditorModal.tsx	will be used.
-webpack:///./src/ScriptEditor/ui/ThemeEditorModal.tsx	Syntax
-webpack:///./src/ScriptEditor/ui/ThemeEditorModal.tsx	Reset to default
-webpack:///./src/ScriptEditor/ui/Toolbar.tsx	Beautify
-webpack:///./src/ScriptEditor/ui/Toolbar.tsx	Save
-webpack:///./src/ScriptEditor/ui/Toolbar.tsx	Run
 webpack:///./src/Sidebar/ui/SidebarAccordion.tsx	void, page: Page)
 webpack:///./src/Sidebar/ui/SidebarRoot.tsx	, because the // props.children array will be a different object every time. return (
 webpack:///./src/Sidebar/ui/SidebarRoot.tsx	Bitburner v
@@ -1697,30 +1527,7 @@ webpack:///./src/engine.tsx	reputation divided amongst your factions
 webpack:///./src/engine.tsx	Auto-saves are
 webpack:///./src/engine.tsx	disabled
 webpack:///./src/ui/ActiveScripts/ServerAccordionContent.tsx	lastPage || n
-webpack:///./src/ui/ActiveScripts/ActiveScriptsPage.tsx	This page displays a list of all of your scripts that are currently running across every machine. It also provides information about each script's production. The scripts are categorized by the hostname of the servers on which they are running.
-webpack:///./src/ui/ActiveScripts/ActiveScriptsPage.tsx	Servers/page:
-webpack:///./src/ui/ActiveScripts/ActiveScriptsPage.tsx	Scripts/page:
-webpack:///./src/ui/ActiveScripts/WorkerScriptAccordion.tsx	└ Threads:
-webpack:///./src/ui/ActiveScripts/WorkerScriptAccordion.tsx	└ Args:
-webpack:///./src/ui/ActiveScripts/WorkerScriptAccordion.tsx	└ Online Time:
-webpack:///./src/ui/ActiveScripts/WorkerScriptAccordion.tsx	└ Offline Time:
-webpack:///./src/ui/ActiveScripts/WorkerScriptAccordion.tsx	└ Total online production:
-webpack:///./src/ui/ActiveScripts/WorkerScriptAccordion.tsx	└ Online production rate:
-webpack:///./src/ui/ActiveScripts/WorkerScriptAccordion.tsx	└ Total offline production:
-webpack:///./src/ui/ActiveScripts/WorkerScriptAccordion.tsx	LOG
-webpack:///./src/ui/ActiveScripts/RecentScriptsPage.tsx	List of all recently killed scripts.
-webpack:///./src/ui/ActiveScripts/ScriptProduction.tsx	Total production since last Augment Installation:
-webpack:///./src/ui/CharacterStats.tsx	All Employers
-webpack:///./src/ui/CharacterStats.tsx	Money earned since you last installed Augmentations
-webpack:///./src/ui/CharacterStats.tsx	Money earned in this BitNode
-webpack:///./src/ui/React/ImportSaveComparison.tsx	Skills
 webpack:///./src/ui/CharacterStats.tsx	0 && canAccessBitNodeFeature(5) && (
-webpack:///./src/ui/CharacterStats.tsx	Multipliers
-webpack:///./src/ui/CharacterStats.tsx	Displays your current multipliers.
-webpack:///./src/ui/CharacterStats.tsx	When there is a dim number next to a multiplier, that means that the multiplier in question is being affected by BitNode multipliers.
-webpack:///./src/ui/CharacterStats.tsx	The dim number is the raw multiplier, and the undimmed number is the effective multiplier, as dictated by the BitNode.
-webpack:///./src/ui/CharacterStats.tsx	Time Played
-webpack:///./src/ui/CharacterStats.tsx	BitNode Multipliers
 webpack:///./src/ui/Components/CustomBoundary.tsx	Error in custom react content. See console for details.
 webpack:///./src/ui/GameRoot.tsx	true, toPage: (page: Page, context?: PageContext
 webpack:///./src/ui/GameRoot.tsx	hiddenPages.has(pageWithContext.page), toPage: (page: Page, context?: PageContext

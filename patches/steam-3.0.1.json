@@ -31,5 +31,8 @@
     "resources/app/utils.js": "ad1aead6ca6d97dd9a5cfea348ef12c08ace17be2a7a7f8627a549b1e25d604d",
     "resources/app/windowTracker.js": "80c8cf382d4c983fe82ce6ce227b53a889c8f0a29912d4861005163bd49bac74",
     "version": "b0fe536e1fd2d93aa4d7c063dfd2780c756584e04c917c7057ca8b98c6c0c2d1"
-  }
+  },
+  "upgradePayloadSha256": [
+    "251315930d73e5abf0adae4e00a05681407b143bd2dd30ddfc964b5f4f45dcd4"
+  ]
 }

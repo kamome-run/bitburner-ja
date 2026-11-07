@@ -18,7 +18,7 @@ try {
     $allowed = @('README.md','README_EN.md','CONTRIBUTING.md','CHANGELOG.md','LICENSE','THIRD_PARTY_NOTICES.md','Start.cmd','package.json','package-lock.json','.gitignore','.gitattributes','translations','runtime','patches','installer','scripts','tests','docs','licenses','.github')
     foreach ($name in $allowed) { Copy-Item -LiteralPath (Join-Path $base $name) -Destination $stage -Recurse }
     $null = New-Item -ItemType Directory -Path (Join-Path $stage 'dist')
-    foreach ($file in @('bitburner-ja.runtime.js','profile.json','help-preview.html')) { Copy-Item -LiteralPath (Join-Path $base ('dist/' + $file)) -Destination (Join-Path $stage 'dist') }
+    foreach ($file in @('bitburner-ja.runtime.js','profile.json','help-preview.html','maps-preview.html')) { Copy-Item -LiteralPath (Join-Path $base ('dist/' + $file)) -Destination (Join-Path $stage 'dist') }
     # Reproducible Node source is included, but no game copies, maps, logs, saves or dependency trees.
     $items = @(Get-ChildItem -LiteralPath $stage -Recurse -File -Force)
     $manifest = foreach ($item in ($items | Sort-Object FullName)) {

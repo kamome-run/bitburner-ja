@@ -6,6 +6,21 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { loadCatalog } from '../scripts/catalog.mjs';
 const { createTranslator } = createRequire(import.meta.url)('../runtime/core.js');
+test('typed dynamic UI patterns preserve numeric values, cities and code identifiers', () => {
+  const t=createTranslator(loadCatalog());
+  assert.equal(t.text('Recent Errors (12)','ja'),'最近のエラー（12件）');
+  assert.equal(t.text('Displaying scripts 1-10 of 25','ja'),'スクリプト：全25件中 1〜10件を表示');
+  assert.equal(t.text('Acquire SF5.2','ja'),'SF5.2を取得する。');
+  assert.equal(t.text('Travel to New Tokyo','ja'),'New Tokyoへ移動');
+  assert.equal(t.text('Travel to unknown-city','ja'),'Travel to unknown-city');
+  assert.equal(t.text('Recent Errors (evil())','ja'),'Recent Errors (evil())');
+  assert.equal(t.text('Recent Errors (12)','en'),'Recent Errors (12)');
+});
+test('all 108 achievement descriptions have Japanese translations and preserve original IDs',()=>{
+  const snapshot=JSON.parse(fs.readFileSync(new URL('../translations/achievement-reference.json',import.meta.url)));
+  const translator=createTranslator(loadCatalog());assert.equal(snapshot.entries.length,108);
+  const ids=new Set();for(const entry of snapshot.entries){assert.ok(!ids.has(entry.id));ids.add(entry.id);const translated=translator.text(entry.description,'ja');assert.notEqual(translated,entry.description,entry.id);assert.match(translated,/[\u3040-\u30ff\u3400-\u9fff]/u);}
+});
 test('catalog validation and English fallback, Unicode and placeholders', () => {
   const entries = loadCatalog(); assert.ok(entries.length >= 160);
   const t = createTranslator(entries);

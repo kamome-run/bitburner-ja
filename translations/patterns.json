@@ -1,0 +1,10 @@
+[
+  {"id":"pattern.recentErrors","priority":"P1","en":"Recent Errors ({count})","ja":"最近のエラー（{count}件）","slots":{"count":"integer"}},
+  {"id":"pattern.displayScripts","priority":"P1","en":"Displaying scripts {first}-{last} of {total}","ja":"スクリプト：全{total}件中 {first}〜{last}件を表示","slots":{"first":"integer","last":"integer","total":"integer"}},
+  {"id":"pattern.sourceFile","priority":"P1","en":"Acquire {source}","ja":"{source}を取得する。","slots":{"source":"sourceFile"}},
+  {"id":"pattern.acquireProgram","priority":"P1","en":"Acquire {program}","ja":"{program}を入手する。","slots":{"program":"program"}},
+  {"id":"pattern.travelDone","priority":"P1","en":"You are now in {city}!","ja":"{city}に到着しました！","slots":{"city":"city"}},
+  {"id":"pattern.travelCity","priority":"P1","en":"Travel to {city}","ja":"{city}へ移動","slots":{"city":"city"}},
+  {"id":"pattern.hacknetPurchaseNode","priority":"P1","en":"Purchase Hacknet Node - {money}","ja":"Hacknet Nodeを購入 — {money}","slots":{"money":"amount"}},
+  {"id":"pattern.hacknetPurchaseServer","priority":"P1","en":"Purchase Hacknet Server - {money}","ja":"Hacknet Serverを購入 — {money}","slots":{"money":"amount"}}
+]

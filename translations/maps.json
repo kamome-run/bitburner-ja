@@ -1,0 +1,397 @@
+{
+  "labels": {
+    "open": {
+      "ja": "見やすい地図",
+      "en": "Readable map"
+    },
+    "world": {
+      "ja": "ワールド・移動先の地図",
+      "en": "World and travel map"
+    },
+    "city": {
+      "ja": "街の道路・施設マップ",
+      "en": "City roads and facilities"
+    },
+    "close": {
+      "ja": "閉じる",
+      "en": "Close"
+    },
+    "worldNote": {
+      "ja": "元のAAと同じ都市配置を使った模式図です。海と陸の形は見やすさのために簡略化しています。実際の地理を示すものではありません。",
+      "en": "A schematic using the original ASCII city positions. Land shapes are simplified for readability, not real geography."
+    },
+    "cityNote": {
+      "ja": "元のAAの道路と施設の位置を、そのまま図として表示しています。施設名の一覧からも選べます。",
+      "en": "Roads and facilities retain their original ASCII positions. You can also select a facility from the list."
+    },
+    "actions": {
+      "ja": "都市や施設を選ぶと、元のゲームと同じ操作を行います。移動費用と確認画面はゲームの設定に従います。",
+      "en": "Selecting a city or facility invokes its original game action. Travel costs and confirmation follow the game's settings."
+    },
+    "current": {
+      "ja": "現在地",
+      "en": "Current city"
+    },
+    "destinations": {
+      "ja": "都市・施設一覧",
+      "en": "Cities and facilities"
+    },
+    "land": {
+      "ja": "陸地",
+      "en": "Land"
+    },
+    "water": {
+      "ja": "海・水域",
+      "en": "Water"
+    },
+    "roads": {
+      "ja": "道路",
+      "en": "Roads"
+    },
+    "facilities": {
+      "ja": "施設",
+      "en": "Facilities"
+    }
+  },
+  "facilityTypes": {
+    "C": {
+      "ja": "会社",
+      "en": "Company"
+    },
+    "G": {
+      "ja": "ジム",
+      "en": "Gym"
+    },
+    "H": {
+      "ja": "病院",
+      "en": "Hospital"
+    },
+    "S": {
+      "ja": "スラム",
+      "en": "Slums"
+    },
+    "$": {
+      "ja": "証券取引所",
+      "en": "Stock market"
+    },
+    "T": {
+      "ja": "販売店・旅行代理店",
+      "en": "Vendor / travel agency"
+    },
+    "U": {
+      "ja": "大学",
+      "en": "University"
+    },
+    "¢": {
+      "ja": "カジノ",
+      "en": "Casino"
+    },
+    "?": {
+      "ja": "特別な施設",
+      "en": "Special location"
+    },
+    "X": {
+      "ja": "施設",
+      "en": "Location"
+    }
+  },
+  "annotationLabels": {
+    "hospital": {
+      "ja": "病院",
+      "en": "hospital"
+    },
+    "travel agency": {
+      "ja": "旅行代理店",
+      "en": "travel agency"
+    },
+    "the slums": {
+      "ja": "スラム",
+      "en": "the slums"
+    },
+    "casino": {
+      "ja": "カジノ",
+      "en": "casino"
+    },
+    "world stock exchange": {
+      "ja": "証券取引所",
+      "en": "world stock exchange"
+    }
+  },
+  "land": [
+    [
+      [
+        2,
+        3
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        16,
+        3
+      ],
+      [
+        22,
+        4
+      ],
+      [
+        23,
+        6
+      ],
+      [
+        20,
+        8
+      ],
+      [
+        18,
+        10
+      ],
+      [
+        14,
+        9
+      ],
+      [
+        11,
+        7
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        3,
+        5
+      ]
+    ],
+    [
+      [
+        20,
+        11
+      ],
+      [
+        24,
+        11
+      ],
+      [
+        29,
+        13
+      ],
+      [
+        31,
+        15
+      ],
+      [
+        29,
+        18
+      ],
+      [
+        25,
+        21
+      ],
+      [
+        23,
+        20
+      ],
+      [
+        22,
+        17
+      ]
+    ],
+    [
+      [
+        29,
+        7
+      ],
+      [
+        34,
+        6
+      ],
+      [
+        39,
+        7
+      ],
+      [
+        42,
+        10
+      ],
+      [
+        39,
+        14
+      ],
+      [
+        35,
+        17
+      ],
+      [
+        32,
+        15
+      ],
+      [
+        30,
+        11
+      ]
+    ],
+    [
+      [
+        32,
+        3
+      ],
+      [
+        38,
+        1
+      ],
+      [
+        44,
+        2
+      ],
+      [
+        50,
+        1
+      ],
+      [
+        58,
+        2
+      ],
+      [
+        65,
+        3
+      ],
+      [
+        66,
+        6
+      ],
+      [
+        62,
+        9
+      ],
+      [
+        58,
+        10
+      ],
+      [
+        56,
+        13
+      ],
+      [
+        52,
+        11
+      ],
+      [
+        48,
+        10
+      ],
+      [
+        44,
+        8
+      ],
+      [
+        42,
+        5
+      ],
+      [
+        38,
+        5
+      ],
+      [
+        35,
+        7
+      ]
+    ],
+    [
+      [
+        55,
+        14
+      ],
+      [
+        60,
+        14
+      ],
+      [
+        64,
+        15
+      ],
+      [
+        66,
+        17
+      ],
+      [
+        63,
+        19
+      ],
+      [
+        58,
+        18
+      ],
+      [
+        54,
+        16
+      ]
+    ]
+  ],
+  "world": {
+    "sourceSha256": "f34da3e9a73a9412a3ab60cdf2d7f2a534ed322c6c9c656db227edc635fe6baa",
+    "rows": [
+      "               ,_   .  ._. _.  .",
+      "           , _-\\','|~\\~      ~/      ;-'_   _-'     ,;_;_,    ~~-",
+      "  /~~-\\_/-'~'--' \\~~| ',    ,'      /  / ~|-_\\_/~/~      ~~--~~~~'--_",
+      "  /              ,/'-/~ '\\ ,' _  , 'V,'|~                   ._/-, /~",
+      "  ~/-'~\\_,       '-,| '|. '   ~  ,\\ /'~                /    /_  /~",
+      ".-~      '|        '',\\~|\\       _\\~     ,_  ,     C         /,",
+      "          '\\     S  /'~          |_/~\\\\,-,~  \\ \"         ,_,/ |",
+      "           |       /            ._-~'\\_ _~|              \\ ) N",
+      "            \\   __-\\           '/      ~ |\\  \\_          /  ~",
+      "  .,         '\\ |,  ~-_      - |          \\\\_' ~|  /\\  \\~ ,",
+      "               ~-_'  _;       '\\           '-,   \\,' /\\/  |",
+      "                 '\\_,~'\\_       \\_ _,       /'    '  |, /|'",
+      "                   /     \\_       ~ |      /         \\  ~'; -,_.",
+      "                   |       ~\\        |    |  ,        '-_, ,; ~ ~\\",
+      "                    \\,   A  /        \\    / /|            ,-, ,   -,",
+      "                     |    ,/          |  |' |/          ,-   ~ \\   '.",
+      "                    ,|   ,/           \\ ,/              \\   I   |",
+      "                    /    |             ~                 -~~-, /   _",
+      "                    | ,-'                                    ~    /",
+      "                    / ,'                                      ~",
+      "                    ',|  ~",
+      "                      ~'"
+    ],
+    "markers": [
+      {
+        "id": "Volhaven",
+        "name": "Volhaven",
+        "x": 36,
+        "y": 3
+      },
+      {
+        "id": "Chongqing",
+        "name": "Chongqing",
+        "x": 51,
+        "y": 5
+      },
+      {
+        "id": "Sector12",
+        "name": "Sector-12",
+        "x": 17,
+        "y": 6
+      },
+      {
+        "id": "NewTokyo",
+        "name": "New Tokyo",
+        "x": 61,
+        "y": 7
+      },
+      {
+        "id": "Aevum",
+        "name": "Aevum",
+        "x": 25,
+        "y": 14
+      },
+      {
+        "id": "Ishima",
+        "name": "Ishima",
+        "x": 60,
+        "y": 16
+      }
+    ]
+  }
+}
