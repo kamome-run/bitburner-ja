@@ -1,0 +1,55 @@
+// Minimal DOM model for adapter logic. Does not replace browser/layout QA.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const runtime = () => fs.readFileSync(new URL('../dist/bitburner-ja.runtime.js', import.meta.url), 'utf8');
+test('display adapter preserves node identity and restores text after simulated React updates', () => {
+  let notify;
+  class Text {
+    nodeType = 3;
+    constructor(data, parentElement) { this.data = data; this.parentElement = parentElement; }
+  }
+  class Element {
+    nodeType = 1; dataset = {}; children = []; listeners = {}; attributes = {};
+    constructor(tag, { protectedNode = false, tutorial = false } = {}) { this.tag = tag; this.protectedNode = protectedNode; this.tutorial = tutorial; }
+    appendChild(child) { child.parentElement = this; this.children.push(child); return child; }
+    addEventListener(name, fn) { this.listeners[name] = fn; }
+    setAttribute(name, value) { this.attributes[name] = value; }
+    closest(selector) {
+      if (selector === '.MuiPaper-root') return this.tutorial ? this : this.parentElement?.closest(selector);
+      return (this.protectedNode || this.dataset.bitburnerJa) ? this : this.parentElement?.closest(selector);
+    }
+    querySelectorAll(selector) { return this.children.filter(c => selector === 'button' && c.tag === 'button'); }
+    set textContent(value) { this.children = [new Text(value, this)]; }
+    get textContent() { return this.children.map(c => c.nodeType === 3 ? c.data : c.textContent).join(''); }
+  }
+  const body = new Element('body'); const head = new Element('head');
+  const label = body.appendChild(new Element('span')); label.textContent = 'Stats'; const identity = label.children[0];
+  const code = body.appendChild(new Element('code', { protectedNode: true })); code.textContent = 'Stats';
+  const tutorial = body.appendChild(new Element('section', { tutorial: true }));
+  const line = tutorial.appendChild(new Element('p')); line.textContent = 'This tutorial will show you the basics of the game. You may skip the tutorial at any time.';
+  const exit = tutorial.appendChild(new Element('button')); exit.textContent = 'Exit Tutorial';
+  const ordinary = body.appendChild(new Element('p')); ordinary.textContent = 'The';
+  const storage = new Map();
+  const context = {
+    document: { body, head, readyState: 'complete', documentElement: {}, createElement: tag => new Element(tag),
+      createTreeWalker(node) {
+        const nodes = []; function walk(e) { for (const c of e.children || []) { if (c.nodeType === 3) nodes.push(c); else walk(c); } } walk(node);
+        let index = -1; return { nextNode() { index++; this.currentNode = nodes[index]; return index < nodes.length; } };
+      } },
+    localStorage: { getItem: k => storage.get(k), setItem: (k, v) => storage.set(k, v) },
+    NodeFilter: { SHOW_TEXT: 4 }, MutationObserver: class { constructor(callback) { notify = callback; } observe() {} disconnect() {} }
+  };
+  vm.runInNewContext(runtime(), context, { timeout: 1000 });
+  const control = body.children.at(-1);
+  assert.equal(label.textContent, 'ステータス'); assert.equal(label.children[0], identity);
+  assert.match(line.textContent, /基本/); assert.equal(ordinary.textContent, 'The'); assert.equal(code.textContent, 'Stats');
+  control.listeners.click(); assert.equal(label.textContent, 'Stats'); assert.match(line.textContent, /^This tutorial/);
+  control.listeners.click(); identity.data = 'Terminal'; notify([{ type: 'characterData', target: identity }]);
+  assert.equal(label.textContent, 'ターミナル');
+  const added = body.appendChild(new Element('p')); added.textContent = 'Parameters'; notify([{ type: 'childList', addedNodes: [added] }]);
+  assert.equal(added.textContent, '引数');
+  control.listeners.click(); assert.equal(label.textContent, 'Terminal'); assert.equal(added.textContent, 'Parameters');
+  assert.equal(storage.get('bitburner-ja.locale.v1'), 'en'); assert.equal(context.document.documentElement.lang, 'en');
+});

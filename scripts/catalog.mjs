@@ -1,0 +1,22 @@
+import fs from 'node:fs';
+export const root = new URL('../', import.meta.url);
+export function loadCatalog(file = new URL('translations/ja.tsv', root)) {
+  const lines = fs.readFileSync(file, 'utf8').replace(/^\uFEFF/u, '').trimEnd().split(/\r?\n/u);
+  if (lines.shift() !== 'id\tpriority\ten\tja') throw Error('Invalid TSV header');
+  const ids = new Set(), english = new Set();
+  const entries = lines.map((line, i) => {
+    const fields = line.split('\t');
+    if (fields.length !== 4) throw Error(`Invalid columns: line ${i + 2}`);
+    const [id, priority, en, ja] = fields;
+    if (!/^[a-z][A-Za-z0-9.]+$/u.test(id) || ids.has(id)) throw Error(`Duplicate/invalid key: ${id}`);
+    if (english.has(en.replace(/\s+/gu, ' ').trim())) throw Error(`Duplicate source: ${en}`);
+    ids.add(id); english.add(en.replace(/\s+/gu, ' ').trim());
+    if (!/^P[012]$/u.test(priority) || !en || !ja) throw Error(`Missing translation: ${id}`);
+    const placeholders = s => [...s.matchAll(/\{\w+\}/gu)].map(m => m[0]).sort().join(',');
+    if (placeholders(en) !== placeholders(ja)) throw Error(`Placeholder mismatch: ${id}`);
+    for (const m of en.matchAll(/`[^`]+`/gu)) if (!ja.includes(m[0])) throw Error(`Code changed: ${id}`);
+    if (!/[\u3040-\u30ff\u3400-\u9fff]/u.test(ja) && !['Hacknet', 'Bladeburner'].includes(ja)) throw Error(`Untranslated: ${id}`);
+    return { id, priority, en, ja };
+  });
+  return entries;
+}

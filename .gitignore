@@ -1,0 +1,6 @@
+upstream/
+source-index.json
+dist/
+release/
+test-output/
+*.log

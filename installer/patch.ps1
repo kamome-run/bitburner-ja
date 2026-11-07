@@ -1,0 +1,23 @@
+[CmdletBinding()]
+param([ValidateSet('status','apply','remove','recover')][string]$Action = 'status', [string]$GamePath)
+$ErrorActionPreference = 'Stop'
+Import-Module (Join-Path $PSScriptRoot 'PatchCore.psm1') -Force
+$logDirectory = Join-Path $env:LOCALAPPDATA 'BitburnerJa/logs'
+$null = New-Item -ItemType Directory -Path $logDirectory -Force
+$log = Join-Path $logDirectory ('patch-' + (Get-Date -Format 'yyyyMMdd') + '.log')
+try {
+    if (-not $GamePath) {
+        $games = @(Find-Bitburner)
+        if ($games.Count -ne 1) { throw 'Game folder not uniquely detected. Supply -GamePath with your Steam Bitburner folder.' }
+        $GamePath = $games[0]
+    }
+    $base = Split-Path $PSScriptRoot -Parent
+    $result = Invoke-BitburnerPatch -Action $Action -GamePath $GamePath -ProfilePath (Join-Path $base 'dist/profile.json') -PayloadPath (Join-Path $base 'dist/bitburner-ja.runtime.js')
+    Write-Output $result
+    Add-Content -LiteralPath $log -Value ("$(Get-Date -Format o) $Action : $result") -Encoding UTF8
+    exit 0
+} catch {
+    Add-Content -LiteralPath $log -Value ("$(Get-Date -Format o) $Action : ERROR $_") -Encoding UTF8
+    Write-Error $_ -ErrorAction Continue
+    exit 1
+}

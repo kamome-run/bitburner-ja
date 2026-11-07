@@ -1,0 +1,191 @@
+id	priority	en	ja
+ui.stats	P1	Stats	ステータス
+ui.terminal	P1	Terminal	ターミナル
+ui.editor	P1	Script Editor	スクリプトエディター
+ui.scripts	P1	Active Scripts	実行中のスクリプト
+ui.docs	P1	Documentation	ドキュメント
+ui.options	P1	Options	設定
+ui.city	P1	City	街
+ui.travel	P1	Travel	移動
+ui.jobs	P1	Job	仕事
+ui.factions	P1	Factions	派閥
+ui.augmentations	P1	Augmentations	オーグメンテーション
+ui.milestones	P1	Milestones	マイルストーン
+ui.achievements	P1	Achievements	実績
+ui.infiltration	P1	Infiltration	潜入
+ui.stock	P1	Stock Market	株式市場
+ui.gang	P1	Gang	ギャング
+ui.corporation	P1	Corporation	企業
+ui.sleeves	P1	Sleeves	スリーブ
+ui.bladeburner	P1	Bladeburner	Bladeburner
+ui.hacknet	P1	Hacknet	Hacknet
+ui.next	P0	Next	次へ
+ui.previous	P0	Previous	前へ
+ui.exitTutorial	P0	Exit Tutorial	チュートリアルを終了
+ui.finishTutorial	P0	Finish Tutorial	チュートリアルを完了
+ui.resetTutorial	P1	Reset tutorial	チュートリアルを最初から
+ui.save	P1	Save Game	ゲームを保存
+ui.export	P1	Export Game	セーブをエクスポート
+ui.import	P1	Import Game	セーブをインポート
+ui.cancel	P1	Cancel	キャンセル
+ui.close	P1	Close	閉じる
+ui.confirm	P1	Confirm	確認
+ui.yes	P1	Yes	はい
+ui.no	P1	No	いいえ
+ui.delete	P1	Delete	削除
+ui.settings	P1	Settings	設定
+ui.general	P1	General	全般
+ui.theme	P1	Theme	テーマ
+ui.shortcuts	P1	Keyboard Shortcuts	キーボードショートカット
+ui.search	P1	Search	検索
+ui.saveClose	P1	Save & Close	保存して閉じる
+ui.saveAll	P1	Save All	すべて保存
+ui.kill	P1	Kill Script	スクリプトを停止
+ui.killAll	P1	Kill All Scripts	すべてのスクリプトを停止
+ui.refresh	P1	Refresh	更新
+ui.reputation	P1	Reputation	評判
+ui.favor	P1	Favor	好感度
+ui.money	P1	Money	所持金
+ui.hacking	P1	Hacking	ハッキング
+ui.strength	P1	Strength	筋力
+ui.defense	P1	Defense	防御力
+ui.dexterity	P1	Dexterity	器用さ
+ui.agility	P1	Agility	敏捷性
+ui.charisma	P1	Charisma	カリスマ
+ui.intelligence	P1	Intelligence	知能
+ui.level	P1	Level	レベル
+ui.experience	P1	Experience	経験値
+ui.tutorial	P0	Tutorial	チュートリアル
+ui.api	P0	NS API documentation	NS APIリファレンス
+ui.beginner	P0	Beginner's guide	初心者ガイド
+ui.faq	P1	FAQ	よくある質問
+tutorial.welcome	P0	Welcome to Bitburner, a cyberpunk-themed incremental RPG! The game takes place in a dark, dystopian future... The year is 2077...	サイバーパンクの世界で成長を楽しむRPG、Bitburnerへようこそ！舞台は暗いディストピアの未来……時は2077年。
+tutorial.intro	P0	This tutorial will show you the basics of the game. You may skip the tutorial at any time.	このチュートリアルではゲームの基本を説明します。いつでも途中で終了できます。
+tutorial.replay	P0	You can replay this tutorial by going to the Options tab and pressing "Reset tutorial".	設定画面の「チュートリアルを最初から」で、何度でもやり直せます。
+tutorial.collapse	P0	You can also collapse this panel to temporarily hide this tutorial.	このパネルを折りたたむと、チュートリアルを一時的に非表示にできます。
+tutorial.statsGo	P0	Let's start by heading to the Stats page. Click	まずステータス画面を開きましょう。次の項目をクリックしてください。
+tutorial.leftMenu	P0	on the main navigation menu (left-hand side of the screen)	画面左側のメインメニューにあります。
+tutorial.statsInfo	P0	shows a lot of important information about your progress, such as your skills, money, and bonuses.	この画面では、スキルや所持金、ボーナスなど、成長に関わる大切な情報を確認できます。
+tutorial.terminalGo	P0	Let's head to your computer's terminal by clicking	次に、自分のコンピューターのターミナルを開きましょう。次の項目をクリックしてください。
+tutorial.mainMenu	P0	on the main navigation menu.	メインメニューにあります。
+tutorial.terminalInfo	P0	is used to interface with your home computer as well as all of the other machines around the world.	ターミナルでは、自分のコンピューターや世界中のほかのマシンを操作できます。
+tutorial.helpEnter	P0	Let's try it out. Start by entering	試してみましょう。まず、次のコマンドを入力してください。
+tutorial.enter	P0	(Don't forget to press Enter after typing the command)	（入力したら、忘れずにEnterキーを押してください）
+tutorial.helpInfo	P0	displays a list of all available Terminal commands, how to use them, and a description of what they do.	helpは、使用できるターミナルコマンドと、その使い方や機能を一覧表示します。
+tutorial.another	P0	Let's try another command. Enter	別のコマンドも試しましょう。次を入力してください。
+tutorial.lsName	P0	( "ls" is short for "list" )	（lsはlistの略です）
+tutorial.lsInfo	P0	is a basic command that lists the files on the computer. Right now, it shows that you have a program called	lsは、コンピューター内のファイルを一覧表示する基本コマンドです。今は、次のプログラムがあることが分かります。
+tutorial.nukeLater	P0	NUKE.exe on your computer. We'll get to what this does later.	NUKE.exeです。何に使うかは後で説明します。
+tutorial.scanEnter	P0	Using your home computer's terminal, you can connect to other machines throughout the world. Let's do that now by first entering	自分のターミナルから、世界中のほかのマシンに接続できます。まず、次を入力しましょう。
+tutorial.scanInfo	P0	shows all available network connections. In other words, it displays a list of all servers that can be connected to from your current machine. A server is identified by its hostname.	scanは、利用できる接続先を表示します。つまり、今のマシンから直接接続できるサーバーの一覧です。各サーバーはホスト名で識別します。
+tutorial.whichServer	P0	That's great and all, but there's so many servers. Which one should you go to?	サーバーがたくさんありますね。どこに接続すればよいのでしょう？
+tutorial.scanAnalyzeInfo	P0	gives some more detailed information about servers on the network. Try it now!	scan-analyzeでは、ネットワーク内のサーバーについて、より詳しい情報を確認できます。試してみましょう！
+tutorial.scanAnalyzeOne	P0	shows more detailed information about each server that you can connect to (servers that are a distance of one node away).	直接接続できる、1ノード先のサーバーの詳しい情報が表示されます。
+tutorial.scanAnalyzeTwo	P0	It is also possible to run scan-analyze with a higher depth. Let's try a depth of two with the following command:	scan-analyzeでは、さらに先まで調べられます。次のコマンドで深さを2にしてみましょう。
+tutorial.connectInfo	P0	Now you can see information about all servers that are up to two nodes away, as well as figure out how to navigate to those servers through the network. You can only connect to a server that is one node away. To connect to a machine, use	2ノード先までのサーバー情報と、そこまでの経路が分かりました。ただし、直接接続できるのは1ノード先だけです。接続には次のコマンドを使います。
+tutorial.results	P0	From the results of	次のコマンドの結果を見ると、
+tutorial.n00dlesConnect	P0	we can see that the n00dles server is only one node away. Let's connect to it now using:	n00dlesは1ノード先にあります。次のコマンドで接続しましょう。
+tutorial.connected	P0	You are now connected to another machine! What can you do now? You can hack it!	ほかのマシンに接続できました！ここで何ができるのでしょう？ハッキングです！
+tutorial.digitalMoney	P0	In the year 2077, currency has become digital and decentralized. People and corporations store their money on servers and computers. Using your hacking abilities, you can hack servers to steal money and gain experience.	2077年、お金はデジタル化され、分散管理されています。人々や企業はサーバーにお金を保管しています。ハッキングでサーバーからお金を盗み、経験値を得られます。
+tutorial.analyzeEnter	P0	Before you try to hack a server, you should run diagnostics using	ハッキングする前に、次のコマンドでサーバーを調べましょう。
+tutorial.when	P0	When	次のコマンドが
+tutorial.analyzeFinish	P0	finishes running it will show useful information about hacking the server.	完了すると、ハッキングに役立つ情報が表示されます。
+tutorial.rootInfo	P0	For this server, the required hacking skill is only 1, which means you can hack it right now. However, in order to hack a server you must first gain root access. The NUKE.exe program that we saw earlier on your home computer is a virus that will grant you root access to a machine if there are enough open ports.	このサーバーの必要ハッキングスキルは1なので、今のスキルで対応できます。ただし、先にroot権限を取得する必要があります。先ほど見たNUKE.exeは、必要な数のポートが開いていればroot権限を取得できるウイルスです。
+tutorial.nukeEnter	P0	shows that there do not need to be any open ports on this machine for the NUKE virus to work, so go ahead and run the virus using	このマシンでは、ポートを開かなくてもNUKEを使えると分かります。次のコマンドで実行してください。
+tutorial.rootObtained	P0	You now have root access! You can hack the server using	root権限を取得できました！次のコマンドでハッキングできます。
+tutorial.tryNow	P0	Try doing that now.	今、試してみましょう。
+tutorial.hackMechanics	P0	You are now attempting to hack the server. Performing a hack takes time and only has a certain percentage chance of success. This time and success chance is determined by a variety of factors, including your hacking skill and the server's security level.	ハッキングを開始しました。完了までには時間がかかり、必ず成功するわけではありません。所要時間と成功率は、自分のハッキングスキルやサーバーのセキュリティレベルなどで決まります。
+tutorial.hackMoney	P0	If your attempt to hack the server is successful, you will steal a certain percentage of the server's total money. This percentage is affected by your hacking skill and the server's security level.	成功すると、サーバー内のお金の一部を盗めます。盗める割合は、自分のハッキングスキルやサーバーのセキュリティレベルで変わります。
+tutorial.deplete	P0	The amount of money on a server is not limitless. So, if you constantly hack a server and deplete its money, then you will encounter diminishing returns in your hacking. You will need to use	サーバーのお金は無限ではありません。盗み続けて残高が減ると、得られるお金も少なくなります。そこで、次のコマンドを使います。
+tutorial.grow	P0	which tricks the company into adding money to their server and	growで企業をだましてサーバーのお金を増やし、次のコマンドも使いましょう。
+tutorial.weaken	P0	which increases the speed of hack and grow.	weakenはhackとgrowの処理を速くします。
+tutorial.home	P0	From any server you can get back home using	どのサーバーからでも、次のコマンドでhomeへ戻れます。
+tutorial.homeFirst	P0	Let's head home before creating our first script!	最初のスクリプトを作る前に、homeへ戻りましょう！
+tutorial.automate	P0	Hacking is the core mechanic of the game and is necessary for progressing. However, you don't want to be hacking manually the entire time. You can automate your hacking by writing scripts!	ハッキングはゲームを進めるための中心的な仕組みです。でも、ずっと手動で操作する必要はありません。スクリプトを書けば自動化できます！
+tutorial.nano	P0	To create a new script or edit an existing one, you can use	新しいスクリプトの作成や編集には、次のコマンドを使います。
+tutorial.extension	P0	Scripts must end with a script extension (.js, .jsx, .ts, .tsx). Let's make a script now by entering	スクリプトのファイル名には.js、.jsx、.ts、.tsxのいずれかの拡張子が必要です。次を入力して作成しましょう。
+tutorial.editor	P0	This is the script editor. You can use it to program your scripts. Click this text to copy it and paste it into the text editor:	これがスクリプトエディターです。ここでプログラムを書きます。下のコードをクリックしてコピーし、エディターに貼り付けてください。
+tutorial.loop	P0	For anyone with basic programming experience, this code should be straightforward. This script will continuously hack the n00dles server.	基本的なプログラミング経験があれば、読み取りやすいコードでしょう。このスクリプトはn00dlesを繰り返しハッキングします。
+tutorial.searchApi	P0	Use the search tool at the bottom to find and have a quick glance at documentation of any NS APIs.	下部の検索欄から、NS APIの説明をすばやく調べられます。
+tutorial.toAccess	P0	To access	次の資料を開くには、
+tutorial.apiLink	P0	, press the link at the bottom.	下部のリンクをクリックしてください。
+tutorial.saveEditor	P0	To save and close the script editor, press the button at the bottom.	保存してエディターを閉じるには、下部のボタンを押してください。
+tutorial.ram	P0	Now we'll run the script. Scripts require a certain amount of RAM to run, and can be run on any machine which you have root access to. Different servers have different amounts of RAM. You can also purchase more RAM for your home server.	次にスクリプトを実行します。実行にはRAMが必要で、root権限のあるマシンで動かせます。RAM容量はサーバーごとに異なります。homeのRAMは購入して増やせます。
+tutorial.free	P0	To check how much RAM is available on this machine, enter	このマシンの空きRAMを調べるには、次を入力してください。
+tutorial.run	P0	We have 8GB of free RAM on this machine, which is enough to run our script. Let's run our script using	空きRAMは8GBあり、このスクリプトを実行できます。次のコマンドで起動しましょう。
+tutorial.runningBefore	P0	Your script is now running! It will continuously run in the background and will automatically stop if the code ever completes (the	スクリプトが動き始めました！バックグラウンドで動作し、コードの処理が終わると自動停止します（
+tutorial.runningAfter	P0	will never complete because it runs an infinite loop).	は無限ループなので、自動では終わりません）。
+tutorial.offline	P0	These scripts can passively earn you income and hacking experience. Your scripts will also earn money and experience while you are offline, although at a slightly slower rate.	スクリプトは自動でお金とハッキング経験値を稼ぎます。オフライン中も、効率は少し落ちますが、お金と経験値を得られます。
+tutorial.scriptStats	P0	Let's check out some statistics for our running scripts by clicking	実行中のスクリプトの状況を見てみましょう。次をクリックしてください。
+tutorial.activeInfo	P0	This page displays information about all of your scripts that are running across every server. You can use this to gauge how well your scripts are doing.	この画面では、すべてのサーバーで実行中のスクリプトを確認できます。稼働状況や成果を調べるのに役立ちます。
+tutorial.clickHome	P0	Click on Home to see the scripts running on it.	Homeをクリックすると、そこで動いているスクリプトが表示されます。
+tutorial.clickScript	P0	Then click on n00dles.js to see the scripts information.	続いてn00dles.jsをクリックすると、詳細を確認できます。
+tutorial.backTo	P0	Let's go back to	次の画面へ戻りましょう。
+tutorial.tail	P0	One last thing about scripts, each active script contains logs that detail what it's doing. We can check these logs using the tail command. Do that now for the script we just ran by typing	もうひとつ、実行中のスクリプトには処理内容を記録するログがあります。tailコマンドで確認できます。今起動したスクリプトのログを、次のコマンドで開きましょう。
+tutorial.logEmpty	P0	The log for this script won't show much right now (it might show nothing at all) because it just started running...but check back again in a few minutes!	起動直後なので、ログにはまだほとんど何も表示されないかもしれません。数分後にもう一度確認してみましょう！
+tutorial.basics	P0	This covers the basics of hacking. To learn more about writing scripts, select	ハッキングの基本は以上です。スクリプトの書き方を詳しく知りたいときは、次の項目を選んでください。
+tutorial.readDocs	P0	in the main navigation menu to look at the documentation.	メインメニューからドキュメントを開けます。
+tutorial.moveOn	P0	For now, let's move on to something else!	では、別の機能も見てみましょう！
+tutorial.hacknetGo	P0	Hacking is not the only way to earn money. One other way to passively earn money is by purchasing and upgrading Hacknet Nodes. Let's go to	お金を稼ぐ方法はハッキングだけではありません。Hacknet Nodeを購入して強化する方法もあります。次の画面を開きましょう。
+tutorial.hacknetMenu	P0	through the main navigation menu now.	メインメニューから移動できます。
+tutorial.buyNode	P0	Here you can purchase new Hacknet Nodes and upgrade your existing ones. Let's purchase a new one now.	ここではHacknet Nodeの購入と強化ができます。新しく1台購入してみましょう。
+tutorial.boughtNode	P0	You just purchased a Hacknet Node! This Hacknet Node will passively earn you money over time, both online and offline. When you get enough money, you can upgrade your newly-purchased Hacknet Node below.	Hacknet Nodeを購入できました！オンライン中もオフライン中も、時間とともにお金を稼ぎます。お金が貯まったら、下の欄から強化できます。
+tutorial.letsGo	P0	Let's go to	次の画面へ移動しましょう。
+tutorial.world	P0	This page lists all of the different locations you can currently travel to. Each location has something that you can do. There's a lot of content out in the world, make sure you explore and discover!	ここには、今訪れることのできる場所が並んでいます。それぞれの場所でさまざまな行動ができます。世界を探索して、新しいものを見つけましょう！
+tutorial.lastClick	P0	Lastly, click on	最後に、次をクリックしてください。
+tutorial.docsInfo	P0	This page contains a lot of different documentation about the game's contents and mechanics. I know it's a lot, but I highly suggest you read (or at least skim) through this before you start playing. Some pages are inaccessible at the start and will be unlocked later.	ゲームの内容や仕組みを説明する資料が集まっています。量は多いですが、プレイを始める前に、ひととおり目を通すことをおすすめします。最初は開けず、進行すると読めるページもあります。
+tutorial.ctrlLink	P0	If you click a link in these pages while holding Ctrl key (Control key on Mac keyboard), it will be opened in a new tab. If you play the Steam version, that link will be opened in your default browser.	Ctrlキー（MacではControlキー）を押しながらリンクをクリックすると、新しいタブで開きます。Steam版では既定のブラウザーで開きます。
+tutorial.readThese	P0	You should at least check these pages:	少なくとも、次のページは確認してみてください。
+tutorial.the	P0	The	資料：
+tutorial.beginnerGuide	P0	contains the guide for new players, navigating you through most of the early game.	初めての方向けに、序盤の進め方を説明しています。
+tutorial.apiReference	P0	contains reference materials for all NS APIs.	すべてのNS APIの仕様を確認できる資料です。
+tutorial.faqInfo	P0	contains questions often asked by beginners of the game.	初心者からよく寄せられる質問をまとめています。
+tutorial.docsBest	P0	This documentation page is the best place to get up-to-date information, especially when you get stuck. If you have a question and cannot find the answer here, please ask us on Discord.	最新情報を調べるには、このドキュメントが最適です。困ったときはまず確認しましょう。答えが見つからない場合は、公式Discordで質問できます。
+tutorial.oldDocs	P0	The documentation at readthedocs is outdated and unmaintained. Do not use them!	readthedocsの資料は古く、更新も止まっています。参照しないでください！
+tutorial.end	P0	That's the end of the tutorial. Hope you enjoy the game!	チュートリアルは以上です。Bitburnerを楽しんでください！
+api.parameters	P0	Parameters	引数
+api.returns	P0	Returns	戻り値
+api.remarks	P0	Remarks	補足
+api.example	P0	Example	使用例
+api.examples	P0	Examples	使用例
+api.signature	P0	Signature:	シグネチャ：
+api.hack	P0	Steal a server's money.	サーバーのお金を盗みます。
+api.grow	P0	Spoof money in a server's bank account, increasing the amount available.	サーバーの銀行口座を操作して、利用できるお金を増やします。
+api.weaken	P0	Reduce a server's security level.	サーバーのセキュリティレベルを下げます。
+api.sleep	P0	Suspends the script for n milliseconds.	スクリプトをnミリ秒間待機させます。
+api.scan	P0	Get the list of hostnames or IP addresses connected to a server. This function does not return darknet servers (e.g., darkweb). Use	指定したサーバーに接続しているホスト名またはIPアドレスを一覧取得します。darkwebなどのdarknetサーバーは対象外です。darknetの一覧には、
+api.scanProbe	P0	if you want to list darknet servers.	を使ってください。
+api.hostname	P0	Hostname of the target server.	対象サーバーのホスト名。
+api.root	P0	Returns a boolean indicating whether or not the player has root access to the specified target server.	指定したサーバーのroot権限を取得済みかどうかを、真偽値で返します。
+api.print	P0	Prints one or more values or variables to the script’s logs.	1つ以上の値や変数をスクリプトのログに出力します。
+api.tprint	P0	Prints one or more values or variables to the Terminal.	1つ以上の値や変数をターミナルに出力します。
+api.parameter	P0	Parameter	引数
+api.type	P0	Type	型
+api.description	P0	Description	説明
+api.optional	P0	(Optional)	（省略可能）
+api.hackHost	P0	Hostname/IP of the target server to hack. Optional. Defaults to current server if not provided.	hack対象のホスト名またはIPアドレス。省略すると、スクリプトを実行しているサーバーが対象になります。
+api.growHost	P0	Hostname/IP of the target server to grow. Optional. Defaults to current server if not provided.	grow対象のホスト名またはIPアドレス。省略すると、スクリプトを実行しているサーバーが対象になります。
+api.weakenHost	P0	Hostname/IP of the target server to weaken. Optional. Defaults to current server if not provided.	weaken対象のホスト名またはIPアドレス。省略すると、スクリプトを実行しているサーバーが対象になります。
+api.opts	P0	Optional parameters for configuring function behavior.	関数の動作を設定するための任意の引数。
+api.hackReturn	P0	A promise that resolves to the amount of money stolen (which is zero if the hack is unsuccessful).	盗んだ金額を結果として返すPromise。ハッキングに失敗した場合は0になります。
+api.hackRemark	P0	Function that is used to try and hack servers to steal money and gain hacking experience. The runtime for this command depends on your hacking level and the target server’s security level when this function is called. In order to hack a server you must first gain root access to that server and also have the required hacking level.	サーバーをハッキングして、お金とハッキング経験値を得ようとする関数です。所要時間は、呼び出し時点のハッキングレベルと対象サーバーのセキュリティレベルで決まります。実行には、対象のroot権限と必要なハッキングレベルが必要です。
+api.growReturn	P0	The total effective multiplier that was applied to the server's money (after both additive and multiplicative growth).	加算と乗算の両方による増加を含めた、サーバーのお金に対する実際の増加倍率。
+api.growRemark	P0	Use your hacking skills to increase the amount of money available on a server.	ハッキングスキルを使い、サーバー内の利用可能なお金を増やします。
+api.growAdd	P0	Once the grow is complete, $1 is added to the server's available money for every script thread. This additive growth allows for rescuing a server even after it is emptied.	growが完了すると、スレッド1本につき1ドルがサーバーのお金に加算されます。この加算があるので、残高が0になったサーバーでも回復させられます。
+api.growMultiply	P0	After this addition, the thread count is also used to determine a multiplier, which the server's money is then multiplied by.	加算の後、スレッド数から決まる倍率がサーバーのお金に掛けられます。
+api.growBase	P0	The multiplier scales exponentially with thread count, and its base depends on the server's security level and in inherent "growth" statistic that varies between different servers.	倍率はスレッド数に応じて指数的に大きくなります。その底は、セキュリティレベルと、サーバーごとに異なる固有のgrowth値で決まります。
+api.weakenRemark	P0	Use your hacking skills to attack a server’s security, lowering the server’s security level. The runtime for this function depends on your hacking level and the target server’s security level when this function is called.	ハッキングスキルで対象のセキュリティレベルを下げます。所要時間は、呼び出し時点のハッキングレベルと対象のセキュリティレベルで決まります。
+api.sleepMillis	P0	Number of milliseconds to sleep. Default to 0.	待機する時間（ミリ秒）。既定値は0です。
+api.sleepReturn	P0	A promise that resolves to true when the sleep is completed.	待機が終わるとtrueを結果として返すPromise。
+api.scanHost	P0	Optional. Hostname/IP of the server to scan, default to current server.	省略可能。調べるサーバーのホスト名またはIPアドレス。既定では、スクリプトを実行しているサーバーを調べます。
+api.scanOpts	P0	Optional. Controls whether the function returns IPs.	省略可能。ホスト名ではなくIPアドレスを返すかどうかを指定します。
+api.scanReturn	P0	Returns an array containing the hostnames or IP addresses of all servers that are one node way from the specified target server. The hostnames/IPs in the returned array are strings. Returns hostnames by default.	対象から1ノード先にあるすべてのサーバーのホスト名またはIPアドレスを、文字列の配列で返します。既定ではホスト名を返します。
+api.scanTree	P0	The server network is a tree graph with the home server at the root. The parent node is always the first item of the returned array.	サーバーネットワークはhomeを根とする木構造です。返される配列では、親ノードが常に先頭になります。
+api.scanExample	P0	For example, let's say the network looks like this:	たとえば、次のようなネットワークを考えます。
+api.scanDepth	P0	If you run the "scan-analyze" command at home, it won't show all servers due to its limited maximum depth. You can use this function with BFS (Breadth-first search) or DFS (Depth-first search) to traverse the network and discover all servers.	homeでscan-analyzeを実行しても、探索できる深さに上限があるため、すべてのサーバーは表示されません。この関数と幅優先探索（BFS）または深さ優先探索（DFS）を組み合わせると、ネットワーク全体を探索できます。
+api.hasRootSummary	P0	Check if you have root access on a server.	サーバーのroot権限を取得しているか確認します。
+api.printColor	P0	If the argument is a string, you can color code your message by prefixing your string with one of these strings:	引数が文字列の場合、先頭に次の文字列を付けると表示色を指定できます。
+errors.outOfRam	P0	Not enough RAM to run this script.	このスクリプトを実行するためのRAMが足りません。
+errors.notFound	P0	Script not found.	スクリプトが見つかりません。
+errors.noRoot	P0	You do not have root access to this server.	このサーバーのroot権限を取得していません。
+dynamic.saved	P1	Saved {count} files.	{count}個のファイルを保存しました。
