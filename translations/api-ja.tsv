@@ -53,11 +53,11 @@ Returns an array of hostnames.	ホスト名の配列を返します。
 Returns an array containing the hostnames or IP addresses of all servers that are one node way from the specified target server. The hostnames/IPs in the returned array are strings. Returns hostnames by default.	対象から1ノード先にあるすべてのサーバーのホスト名またはIPアドレスを、文字列の配列で返します。既定ではホスト名を返します。
 The server network is a tree graph with the home server at the root. The parent node is always the first item of the returned array.	サーバーネットワークはhomeを根とする木構造です。返される配列では、親ノードが常に先頭になります。
 For example, let's say the network looks like this:	たとえば、次のようなネットワークを考えます。
-ns.scan("home"): \["n00dles", "joesguns"\]: "home" is the root, so it does not have a parent node.	ns.scan("home"): \["n00dles", "joesguns"\]。"home"は根なので、親ノードはありません。
-ns.scan("n00dles"): \["home"\]: "home" is the parent node of "n00dles".	ns.scan("n00dles"): \["home"\]。"n00dles"の親ノードは"home"です。
-ns.scan("joesguns"): \["home", "CSEC"\]: "home" is the parent node of "joesguns".	ns.scan("joesguns"): \["home", "CSEC"\]。"joesguns"の親ノードは"home"です。
-ns.scan("CSEC"): \["joesguns", "omega-net"\]: "joesguns" is the parent node of "CSEC".	ns.scan("CSEC"): \["joesguns", "omega-net"\]。"CSEC"の親ノードは"joesguns"です。
-ns.scan("omega-net"): \["CSEC"\]: "CSEC" is the parent node of "omega-net".	ns.scan("omega-net"): \["CSEC"\]。"omega-net"の親ノードは"CSEC"です。
+ns.scan("home"): \["n00dles", "joesguns"\]: "home" is the root, so it does not have a parent node.	ns.scan("home") の戻り値は \["n00dles", "joesguns"\] です。home は根なので、親ノードはありません。
+ns.scan("n00dles"): \["home"\]: "home" is the parent node of "n00dles".	ns.scan("n00dles") の戻り値は \["home"\] です。n00dles の親ノードは home です。
+ns.scan("joesguns"): \["home", "CSEC"\]: "home" is the parent node of "joesguns".	ns.scan("joesguns") の戻り値は \["home", "CSEC"\] です。joesguns の親ノードは home です。
+ns.scan("CSEC"): \["joesguns", "omega-net"\]: "joesguns" is the parent node of "CSEC".	ns.scan("CSEC") の戻り値は \["joesguns", "omega-net"\] です。CSEC の親ノードは joesguns です。
+ns.scan("omega-net"): \["CSEC"\]: "CSEC" is the parent node of "omega-net".	ns.scan("omega-net") の戻り値は \["CSEC"\] です。omega-net の親ノードは CSEC です。
 If you run the "scan-analyze" command at home, it won't show all servers due to its limited maximum depth. You can use this function with BFS (Breadth-first search) or DFS (Depth-first search) to traverse the network and discover all servers.	homeでscan-analyzeを実行しても、探索できる深さに上限があるため、すべてのサーバーは表示されません。この関数と幅優先探索（BFS）または深さ優先探索（DFS）を組み合わせると、ネットワーク全体を探索できます。
 Returns a string with the hostname of the server that the script is running on.	スクリプトを実行しているサーバーのホスト名を文字列で返します。
 Hostname of the server that the script runs on.	スクリプトを実行しているサーバーのホスト名。
