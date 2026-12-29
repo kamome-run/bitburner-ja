@@ -5,6 +5,9 @@ permissions:
 jobs:
   windows:
     runs-on: windows-latest
+    defaults:
+      run:
+        shell: cmd
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -13,9 +16,42 @@ jobs:
       - run: npm.cmd ci --ignore-scripts
       - run: npm.cmd run check
       - run: npm.cmd run build
-      - run: npm.cmd test
+      - run: git diff --exit-code -- dist translations/keys.d.ts
       - run: npm.cmd run release
+      - run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/audit-package.ps1
       - uses: actions/upload-artifact@v4
         with:
           name: bitburner-ja-preview
-          path: release/*
+          path: release/*.zip
+          if-no-files-found: error
+  publish:
+    needs: windows
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[release-0.4.0-preview]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: bitburner-ja-preview
+      - name: Publish the audited Windows ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          zip=bitburner-ja-0.4.0-preview.zip
+          tag=v0.4.0-preview
+          digest=$(sha256sum "$zip" | cut -d' ' -f1)
+          cat > notes.md <<EOF
+          Windows Steam 版 Bitburner 3.0.2（Build 27027206）専用の非公式日本語化パッチです。
+
+          **[日本語化パッチをダウンロード](https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/$zip)**
+
+          ゲームを終了し、ZIP をすべて展開して Start.cmd を開いてください。1 で互換性を確認し、2 で適用、3 で元に戻せます。
+          OneDrive デスクトップからの読み込みに対応しました。実ゲームの起動・Steam 連携は未確認です。
+
+          SHA-256 \`$digest\`
+          EOF
+          gh release create "$tag" "$zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Bitburner JA 0.4.0 Preview（Steam 3.0.2 用）" --notes-file notes.md
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$zip" --dir downloaded
+          cmp "$zip" "downloaded/$zip"

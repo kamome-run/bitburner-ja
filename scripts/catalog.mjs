@@ -4,6 +4,7 @@ const primaryCatalog = new URL('translations/ja.tsv', root);
 export function loadCatalog(file = primaryCatalog) {
   const lines = fs.readFileSync(file, 'utf8').replace(/^\uFEFF/u, '').trimEnd().split(/\r?\n/u);
   if (lines.shift() !== 'id\tpriority\ten\tja') throw Error('Invalid TSV header');
+  if (file === primaryCatalog) lines.push(...fs.readFileSync(new URL('translations/steam302.tsv', root), 'utf8').trimEnd().split(/\r?\n/u).slice(1));
   const ids = new Set(), english = new Set();
   const entries = lines.map((line, i) => {
     const fields = line.split('\t');

@@ -25,6 +25,9 @@
       text(source, locale) {
         const e = byEnglish.get(normalize(source));
         if (locale !== 'ja') return source;
+        if (source.startsWith('New update!\n') && source.includes('## v3.0.2 Release:')) {
+          return source.split('\n').map(line => byEnglish.get(normalize(line))?.ja ?? line).join('\n');
+        }
         if (!e && source.length <= 500) {
           for (const pattern of patterns) {
             const match = pattern.regex.exec(normalize(source)); if (!match) continue;

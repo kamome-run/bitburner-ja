@@ -15,7 +15,7 @@ function detect(roots) {
   return JSON.parse(result.stdout.replace(/^\uFEFF/u, '').trim());
 }
 function fixture() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bbja-test-'));
+  const dir = fs.mkdtempSync(path.join(fs.realpathSync.native(os.tmpdir()), 'bbja-test-'));
   const game = path.join(dir, 'steamapps/common/Bitburner');
   fs.mkdirSync(path.join(game, 'resources/app/dist'), { recursive: true });
   const html = '<html><head></head><body>Stats</body></html>\r\n';

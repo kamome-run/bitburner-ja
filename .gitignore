@@ -1,6 +1,9 @@
 upstream/
 source-index.json
-dist/
+/dist/*
+!/dist/profile.json
+!/dist/bitburner-ja.runtime.js
+/mod-3.0.2/
 release/
 test-output/
 *.log

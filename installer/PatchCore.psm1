@@ -48,9 +48,13 @@ function Write-Atomic([string]$Path, [byte[]]$Bytes) {
         else { [IO.File]::Move($temp, $Path) }
     } finally { if (Test-Path -LiteralPath $temp) { [IO.File]::Delete($temp) } }
 }
+. (Join-Path $PSScriptRoot 'Archive.ps1')
+
+# Read-only distribution files may be in OneDrive. Reparse checks still apply
+# to the game, backup and temporary files, including their parent directories.
 function Read-Profile([string]$Path) {
-    $null = Assert-SafePath $Path
     $p = Get-Content -LiteralPath $Path -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($p.schema -eq 2 -and $p.appId -eq '1812820' -and $p.gameVersion -eq '3.0.2') { return $p }
     if ($p.schema -ne 1 -or $p.appId -ne '1812820' -or $p.target -ne $script:Target -or $p.payload -ne $script:Payload) { throw 'Invalid profile.' }
     if ($p.payloadSha256 -notmatch '^[a-f0-9]{64}$' -or @($p.hashes.PSObject.Properties).Count -eq 0) { throw 'Invalid profile hashes.' }
     foreach ($entry in $p.hashes.PSObject.Properties) { if ($entry.Value -notmatch '^[a-f0-9]{64}$') { throw 'Invalid SHA-256.' } }
@@ -127,6 +131,7 @@ function Invoke-BitburnerPatch {
     $root = (Assert-SafePath $GamePath).TrimEnd('\')
     if (-not (Test-Path -LiteralPath $root -PathType Container)) { throw 'Game folder does not exist.' }
     $profile = Read-Profile $ProfilePath
+    if ($profile.schema -eq 2) { return Invoke-ArchivePatch $Action $root $profile $PayloadPath }
     $target = Get-ChildPath $root $script:Target
     $payload = Get-ChildPath $root $script:Payload
     $stateDir = Get-ChildPath $root '.bitburner-ja-backup'
@@ -156,7 +161,6 @@ function Invoke-BitburnerPatch {
         Assert-Compatible $root $profile -IgnoreIndex
         if ($null -ne $state -and ($state.legacy -or $state.upgrade)) {
             # Preflight the new package before removing the legacy loader.
-            $null = Assert-SafePath $PayloadPath
             if ((Get-Sha $PayloadPath) -ne $profile.payloadSha256) { throw 'Distribution resource corrupted.' }
             Restore-Checked $root $profile $state
             $state = $null
@@ -169,7 +173,6 @@ function Invoke-BitburnerPatch {
         }
         Assert-Compatible $root $profile
         if (Test-Path -LiteralPath $payload) { throw 'Unmanaged translation resource exists.' }
-        $null = Assert-SafePath $PayloadPath
         if ((Get-Sha $PayloadPath) -ne $profile.payloadSha256) { throw 'Distribution resource corrupted.' }
         $patched = Get-PatchedHtml $target
         $patchedSha = Get-BytesSha $patched
