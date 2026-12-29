@@ -315,6 +315,57 @@ const BITBURNER_JA_MAPS = {"labels":{"open":{"ja":"見やすい地図","en":"Rea
   root.BitburnerJaMapsUI={mount};
 })(globalThis);
 
+// Module IDs and export names are specific to Steam build 27027206.
+// The installer loads this script between vendor and main, before the options
+// page imports its Select. Standalone previews have no game modules.
+function connectGameLocale(chunks) {
+  if (!chunks) return null;
+  const numericDisplay = 214443, select = 552561, react = 296540;
+  const settings = 301227, numberFormat = 105425;
+  let load;
+  chunks.push([['bitburner-ja'], {}, require => {
+    load = require;
+    const original = require.m[numericDisplay];
+    require.m[numericDisplay] = (module, exports, importModule) => {
+      // Only Numeric Display's Locale selector gets the additional MenuItem.
+      // Keep the game's onChange handler, including its number-format update.
+      function LocaleSelect(props) {
+        const React = importModule(react);
+        const Select = importModule(select).A;
+        const game = importModule(settings).w;
+        const formats = importModule(numberFormat).WB;
+        const [value, setValue] = React.useState(game.Locale);
+        React.useEffect(() => formats.subscribe(() => setValue(game.Locale)), []);
+        const items = React.Children.toArray(props.children);
+        const japanese = React.cloneElement(items[0], { key: 'ja', value: 'ja' }, 'ja');
+        items.splice(items.findIndex(item => item.props.value === 'lv'), 0, japanese);
+        return React.createElement(Select, { ...props, value }, items);
+      }
+      const pageImport = id => id === select ? { A: LocaleSelect } : importModule(id);
+      pageImport.d = importModule.d;
+      original(module, exports, pageImport);
+    };
+  }]);
+
+  // Read after main has initialized. The game emits this event both after
+  // loading settings from a save and when any number-format option changes.
+  return function bind(onChange) {
+    const game = load(settings).w;
+    const formats = load(numberFormat).WB;
+    let previous = 'en';
+    function sync() {
+      if (game.Locale !== 'ja') previous = game.Locale;
+      onChange(game.Locale === 'ja' ? 'ja' : 'en');
+    }
+    formats.subscribe(sync);
+    sync();
+    return () => {
+      game.Locale = game.Locale === 'ja' ? previous : 'ja';
+      formats.emit();
+    };
+  };
+}
+
 /* Display-only preview adapter. Text nodes are never replaced as DOM objects. */
 (() => {
   'use strict';
@@ -323,9 +374,8 @@ const BITBURNER_JA_MAPS = {"labels":{"open":{"ja":"見やすい地図","en":"Rea
   const editorHintText = new Set(BITBURNER_JA_ENTRIES.filter(e => e.id.startsWith('editorHint.')).map(e => BitburnerJaCore.normalize(e.en)));
   const original = new WeakMap();
   const originalAttributes = new WeakMap();
-  const storageKey = 'bitburner-ja.locale.v1';
-  let locale = 'ja';
-  try { locale = localStorage.getItem(storageKey) === 'en' ? 'en' : 'ja'; } catch { /* storage may be disabled */ }
+  const bindGameLocale = connectGameLocale(globalThis.webpackChunkbitburner);
+  let locale;
   const protectedSelector = 'script,style,pre,code,kbd,samp,input,textarea,select,[contenteditable],.monaco-editor,.monaco-hover,#terminal,[data-bitburner-ja], [data-ja-preserve]';
   const isTutorialExit = button => /^(Exit Tutorial|Finish Tutorial|チュートリアルを終了|チュートリアルを完了)$/u.test(button.textContent.trim());
   function isTutorialOverview(region) {
@@ -380,8 +430,8 @@ const BITBURNER_JA_MAPS = {"labels":{"open":{"ja":"見やすい地図","en":"Rea
   }
   function observe() { observer.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'title'] }); }
   function setLocale(next) {
-    locale = next === 'en' ? 'en' : 'ja';
-    try { localStorage.setItem(storageKey, locale); } catch { /* no save data access */ }
+    if (locale === next) return;
+    locale = next;
     observer.disconnect();
     document.documentElement.lang = locale;
     visit(document.body);
@@ -398,7 +448,6 @@ const BITBURNER_JA_MAPS = {"labels":{"open":{"ja":"見やすい地図","en":"Rea
     control = document.createElement('button');
     control.type = 'button';
     control.dataset.bitburnerJa = 'locale';
-    control.addEventListener('click', () => setLocale(locale === 'ja' ? 'en' : 'ja'));
     document.body.appendChild(control);
     observer = new MutationObserver(records => {
       observer.disconnect();
@@ -418,10 +467,25 @@ const BITBURNER_JA_MAPS = {"labels":{"open":{"ja":"見やすい地図","en":"Rea
       observe();
       if(mapsChanged)maps?.schedule();
     });
-    help = BitburnerJaHelpUI.mount({ document, catalog: BITBURNER_JA_HELP, getLocale: () => locale, toggleLocale: () => setLocale(locale === 'ja' ? 'en' : 'ja') });
+    let toggleLocale;
+    if (bindGameLocale) {
+      toggleLocale = bindGameLocale(setLocale);
+    } else {
+      // The standalone previews have no game settings or save file.
+      const storageKey = 'bitburner-ja.locale.v1';
+      let initial = 'ja';
+      try { if (localStorage.getItem(storageKey) === 'en') initial = 'en'; } catch { /* storage may be disabled */ }
+      setLocale(initial);
+      toggleLocale = () => {
+        setLocale(locale === 'ja' ? 'en' : 'ja');
+        try { localStorage.setItem(storageKey, locale); } catch { /* storage may be disabled */ }
+      };
+    }
+    control.addEventListener('click', toggleLocale);
+    help = BitburnerJaHelpUI.mount({ document, catalog: BITBURNER_JA_HELP, getLocale: () => locale, toggleLocale });
     maps = BitburnerJaMapsUI.mount({ document, catalog: BITBURNER_JA_MAPS, getLocale: () => locale });
-    setLocale(locale);
+    maps.refresh();
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+  if (document.readyState === 'loading' || (bindGameLocale && document.readyState === 'interactive')) document.addEventListener('DOMContentLoaded', start, { once: true });
   else start();
 })();

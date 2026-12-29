@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 const runtime = () => fs.readFileSync(new URL('../dist/bitburner-ja.runtime.js', import.meta.url), 'utf8');
-for (const lateExit of [false, true]) test('draggable tutorial translates and logs remain protected' + (lateExit ? ' when controls arrive later' : ''), () => {
+function fixture(lateExit = false) {
   let notify;
   class Text {
     nodeType = 3;
@@ -52,6 +52,10 @@ for (const lateExit of [false, true]) test('draggable tutorial translates and lo
     localStorage: { getItem: k => storage.get(k), setItem: (k, v) => storage.set(k, v) },
     NodeFilter: { SHOW_TEXT: 4 }, MutationObserver: class { constructor(callback) { notify = callback; } observe() {} disconnect() {} }
   };
+  return { context, storage, body, label, identity, code, title, tutorial, line, exit, ordinary, ordinaryIn, useHint, hintCode, inHint, search, logLine, notify: records => notify(records) };
+}
+for (const lateExit of [false, true]) test('draggable tutorial translates and logs remain protected' + (lateExit ? ' when controls arrive later' : ''), () => {
+  const { context, storage, body, label, identity, code, title, tutorial, line, exit, ordinary, ordinaryIn, useHint, hintCode, inHint, search, logLine, notify } = fixture(lateExit);
   vm.runInNewContext(runtime(), context, { timeout: 1000 });
   if (lateExit) { tutorial.appendChild(exit); notify([{type:'childList',target:tutorial,addedNodes:[exit]}]); }
   const control = body.children.find(child => child.dataset?.bitburnerJa === 'locale');
@@ -64,8 +68,67 @@ for (const lateExit of [false, true]) test('draggable tutorial translates and lo
   assert.equal(search.getAttribute('placeholder'), 'Search NS API');
   control.listeners.click(); identity.data = 'Terminal'; notify([{ type: 'characterData', target: identity }]);
   assert.equal(label.textContent, 'ターミナル');
-  const added = body.appendChild(new Element('p')); added.textContent = 'Parameters'; notify([{ type: 'childList', addedNodes: [added] }]);
+  const added = body.appendChild(context.document.createElement('p')); added.textContent = 'Parameters'; notify([{ type: 'childList', addedNodes: [added] }]);
   assert.equal(added.textContent, '引数');
   control.listeners.click(); assert.equal(label.textContent, 'Terminal'); assert.equal(added.textContent, 'Parameters');
   assert.equal(storage.get('bitburner-ja.locale.v1'), 'en'); assert.equal(context.document.documentElement.lang, 'en');
+});
+
+test('Steam Locale controls translation on initial load, menu changes, save reload and quick toggle', () => {
+  const { context, storage, body, label } = fixture();
+  const chunks = context.webpackChunkbitburner = [];
+  storage.set('bitburner-ja.locale.v1', 'ja'); // old preview preference must not override the game
+  let ready;
+  context.document.readyState = 'interactive';
+  context.document.addEventListener = (name, callback) => {
+    assert.equal(name, 'DOMContentLoaded');
+    ready = callback;
+  };
+  vm.runInNewContext(runtime(), context, { timeout: 1000 });
+  const game = { Locale: 'fr' };
+  const listeners = new Set();
+  const formats = {
+    subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
+    emit() { for (const fn of listeners) fn(); }
+  };
+  let selected;
+  const react = {
+    useState(value) { selected = value; return [value, next => { selected = next; }]; },
+    useEffect(fn) { fn(); },
+    Children: { toArray: items => [...items] },
+    cloneElement: (item, props, text) => ({ ...item, props, text }),
+    createElement: (type, props, children) => ({ type, props, children })
+  };
+  const modules = { 301227: { w: game }, 105425: { WB: formats }, 296540: react, 552561: { A: 'Select' } };
+  const load = id => modules[id];
+  load.m = { 214443(module, exports, get) { exports.Select = get(552561).A; } };
+  chunks[0][2](load);
+  const page = {};
+  load.m[214443]({}, page, load);
+  ready();
+  const button = name => body.children.find(c => c.dataset?.bitburnerJa === name);
+  assert.equal(label.textContent, 'Stats');
+  assert.equal(load(552561).A, 'Select');
+  const children = ['en', 'fr', 'it', 'lv', 'ru'].map(value => ({ props: { value }, text: value }));
+  const select = page.Select({ children, onChange(value) { game.Locale = value; formats.emit(); } });
+  assert.equal(select.props.value, 'fr');
+  assert.deepEqual(select.children.map(item => item.text), ['en', 'fr', 'it', 'ja', 'lv', 'ru']);
+  select.props.onChange(select.children[3].props.value);
+  assert.equal(game.Locale, 'ja');
+  assert.equal(label.textContent, 'ステータス');
+  assert.equal(button('help-open').textContent, '日本語ヘルプ');
+  assert.equal(button('maps-open').textContent, '見やすい地図');
+  const save = JSON.stringify(game);
+  button('locale').listeners.click();
+  assert.equal(selected, 'fr');
+  assert.equal(label.textContent, 'Stats');
+  button('locale').listeners.click();
+  assert.equal(selected, 'ja');
+  select.props.onChange('en');
+  assert.equal(label.textContent, 'Stats');
+  Object.assign(game, JSON.parse(save));
+  formats.emit();
+  assert.equal(label.textContent, 'ステータス');
+  assert.equal(selected, 'ja');
+  assert.equal(storage.get('bitburner-ja.locale.v1'), 'ja');
 });

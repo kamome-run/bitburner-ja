@@ -9,7 +9,7 @@ try {
     $base = Split-Path $PSScriptRoot -Parent
     foreach ($member in @('dist/profile.json','dist/bitburner-ja.runtime.js')) {
         if (!(Test-Path -LiteralPath (Join-Path $base $member) -PathType Leaf)) {
-            throw "Missing $member. Download bitburner-ja-0.4.0-preview.zip from https://github.com/kamome-run/bitburner-ja/releases and extract all files."
+            throw "Missing $member. Extract all files from the Bitburner JA ZIP and try again."
         }
     }
     if (-not $GamePath) {
@@ -20,6 +20,7 @@ try {
     }
     $result = Invoke-BitburnerPatch -Action $Action -GamePath $GamePath -ProfilePath (Join-Path $base 'dist/profile.json') -PayloadPath (Join-Path $base 'dist/bitburner-ja.runtime.js')
     Write-Output $result
+    if ($Action -eq 'apply') { Write-Output 'For Japanese, choose Options > Numeric Display > Locale > ja and save the game.' }
     Add-Content -LiteralPath $log -Value ("$(Get-Date -Format o) $Action : $result") -Encoding UTF8
     exit 0
 } catch {

@@ -9,6 +9,7 @@
     "bitburner.exe": "d83d8d07f6a0105607399380651a299b2f230448ac4c845a818a4051380688a9",
     "resources/app.asar": "a1ebb30490eb2c9dfacf4a7b063de44c171e7e13122009b15bc39aacbaf0bd49"
   },
-  "payloadSha256": "66a8341dae58ebbc5b183abdee936ea5187c96dc030a4afd9f05fd530baa56f9",
-  "patchedSha256": "5ebdfef627aa7e502bd657b920808df61a8b447e02efa52099e219ab762b8dc4"
+  "upgradeFromSha256": "5ebdfef627aa7e502bd657b920808df61a8b447e02efa52099e219ab762b8dc4",
+  "payloadSha256": "75dbbefbe48da7bde4db374beb0a781959a23e9b7a24695fc2ee3e02295cbaea",
+  "patchedSha256": "78d3749a4e225851dda88ad00666a148e8e6839f53ffc8c6214de82b2c66b580"
 }

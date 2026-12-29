@@ -13,7 +13,9 @@ const data = archive.subarray(8 + archive.readUInt32LE(4));
 const header = JSON.parse(archive.subarray(16, 16 + archive.readUInt32LE(12)));
 const entry = header.files['index.html'];
 const html = data.subarray(+entry.offset, +entry.offset + entry.size).toString();
-const index = Buffer.from(html.replace('</head>', '<script defer src="dist/bitburner-ja.runtime.js"></script></head>'));
+const main = '<script defer src=dist/main.bundle.js></script>';
+if (!html.includes(main)) throw Error('Unexpected main script');
+const index = Buffer.from(html.replace(main, '<script defer src="dist/bitburner-ja.runtime.js"></script>' + main));
 function metadata(bytes, offset) {
   if (bytes.length > 4194304) throw Error('Single block limit exceeded');
   const hash = sha(bytes);

@@ -1,8 +1,8 @@
-# Bitburner JA 0.4.0 Preview
+# Bitburner JA 0.5.0 Preview
 
 Windows Steam 版 **Bitburner 3.0.2（Build 27027206）** 用の非公式日本語化パッチです。
 
-**[日本語化パッチ ZIP をダウンロード](https://github.com/kamome-run/bitburner-ja/releases/download/v0.4.0-preview/bitburner-ja-0.4.0-preview.zip)** ・ [リリース一覧](https://github.com/kamome-run/bitburner-ja/releases)
+[リリース一覧](https://github.com/kamome-run/bitburner-ja/releases) ・ Locale での切り替えには `bitburner-ja-0.5.0-preview.zip` を使用してください。
 
 ## 使い方
 
@@ -10,8 +10,10 @@ Windows Steam 版 **Bitburner 3.0.2（Build 27027206）** 用の非公式日本�
 2. ダウンロードした ZIP を右クリックし、「すべて展開」を選びます。OneDrive 上では展開したフォルダー全体を端末で利用できる状態にしてください。
 3. 展開したフォルダーの **Start.cmd** をダブルクリックします。Windows PowerShell 5.1 を使用します。Node.js は不要です。
 4. **1（Check）** を選び、ゲームの場所は空欄で Enter を押すと Steam から検索します。見つからなければ Steam の「管理」→「ローカルファイルを閲覧」で開くフォルダーのパスを入力します。
-5. 「Compatible (not applied)」が表示されたら、もう一度 Start.cmd で **2（Apply）** を選びます。「Applied and verified」で適用完了です。
-6. ゲームを起動します。右上の English / 日本語で表示言語を切り替えられます。
+5. 「Compatible (not applied)」または「Compatible (upgrade available)」が表示されたら、もう一度 Start.cmd で **2（Apply）** を選びます。0.4.0 からも更新できます。「Applied and verified」で適用完了です。
+6. ゲームを起動し、**Options → Numeric Display → Locale → ja** を選ぶと、その場で日本語表示に切り替わります。次回も日本語で遊ぶにはゲームをセーブしてください。
+
+英語に戻すには **設定 → 数値表示 → Locale** で `en` など `ja` 以外を選びます。右上とヘルプ内の言語ボタンも同じ Locale 設定を変更します。Locale は数値の書式にも反映されます。旧版の言語ボタンの設定は引き継ぎません。パッチを解除する前に Locale を元の値に戻してセーブすると、元のゲームでも一覧にある値が選択された状態になります。
 
 ## 元に戻すには
 
@@ -22,7 +24,7 @@ Windows Steam 版 **Bitburner 3.0.2（Build 27027206）** 用の非公式日本�
 
 ## OneDrive で Reparse point refused と表示された場合
 
-旧版を使っている場合は上の ZIP を新しいフォルダーにすべて展開してください。0.4.0 では配布ファイルを OneDrive デスクトップから読み込めます。ゲーム本体やバックアップの書き込み先にジャンクションなどがある場合は停止します。Start.cmd 単体では動作しません。
+旧版を使っている場合は ZIP を新しいフォルダーにすべて展開してください。0.4.0 以降では配布ファイルを OneDrive デスクトップから読み込めます。ゲーム本体やバックアップの書き込み先にジャンクションなどがある場合は停止します。Start.cmd 単体では動作しません。
 
 ## 翻訳の範囲
 

@@ -18,7 +18,9 @@ function Write-TranslatedArchive($Source, $Temp, [byte[]]$Payload) {
         # Append a new index and runtime, redirect the index entry in the header.
         $inputFile.Position = $base + 139202688
         $html = $script:Utf8.GetString($reader.ReadBytes(1112))
-        $index = $script:Utf8.GetBytes($html.Replace('</head>', '<script defer src="dist/bitburner-ja.runtime.js"></script></head>'))
+        $main = '<script defer src=dist/main.bundle.js></script>'
+        if (!$html.Contains($main)) { throw 'Unexpected main script.' }
+        $index = $script:Utf8.GetBytes($html.Replace($main, '<script defer src="dist/bitburner-ja.runtime.js"></script>' + $main))
         $entry = [regex]::Match($header, '"index\.html":\{"size":1112,"offset":"139202688","integrity":\{[^{}]+\}\}')
         if (!$entry.Success) { throw 'Unexpected index entry.' }
         $header = $header.Replace($entry.Value, '"index.html":' + (Get-ArchiveEntry $index $size))
@@ -54,11 +56,12 @@ function Invoke-ArchivePatch($Action, $Root, $Profile, $PayloadPath) {
     if ($acf -notmatch '"appid"\s+"1812820"' -or $acf -notmatch '"buildid"\s+"27027206"' -or
         (Get-Sha (Get-ChildPath $Root 'bitburner.exe')) -ne $Profile.hashes.'bitburner.exe') { throw 'Expected Windows Steam 3.0.2 build 27027206.' }
     $current = Get-Sha $archive
-    if ($current -notin @($original, $patched)) { throw 'Unknown app.asar. Steam update or another mod detected.' }
+    if ($current -notin @($original, $patched, $Profile.upgradeFromSha256)) { throw 'Unknown app.asar. Steam update or another mod detected.' }
     if ((Test-Path -LiteralPath $backup) -and (Get-Sha $backup) -ne $original) { throw 'Backup hash mismatch.' }
-    if ($current -eq $patched -and !(Test-Path -LiteralPath $backup)) { throw 'Original archive backup missing. Use Steam file verification.' }
+    if ($current -ne $original -and !(Test-Path -LiteralPath $backup)) { throw 'Original archive backup missing. Use Steam file verification.' }
     if ($Action -eq 'status') {
         if ($current -eq $patched) { return 'Applied' }
+        if ($current -eq $Profile.upgradeFromSha256) { return 'Compatible (upgrade available)' }
         return 'Compatible (not applied)'
     }
     Assert-Stopped
@@ -73,7 +76,7 @@ function Invoke-ArchivePatch($Action, $Root, $Profile, $PayloadPath) {
         if ($install) {
             $payload = [IO.File]::ReadAllBytes($PayloadPath)
             if ((Get-BytesSha $payload) -ne $Profile.payloadSha256) { throw 'Distribution resource corrupted.' }
-            if (!(Test-Path -LiteralPath $backup)) {
+            if ($current -eq $original -and !(Test-Path -LiteralPath $backup)) {
                 [IO.File]::Copy($archive, $temp)
                 if ((Get-Sha $temp) -ne $original) { throw 'Backup verification failed.' }
                 [IO.File]::Move($temp, $backup)
