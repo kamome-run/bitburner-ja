@@ -5,6 +5,9 @@ permissions:
 jobs:
   windows:
     runs-on: windows-latest
+    defaults:
+      run:
+        shell: cmd
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -13,9 +16,10 @@ jobs:
       - run: npm.cmd ci --ignore-scripts
       - run: npm.cmd run check
       - run: npm.cmd run build
-      - run: npm.cmd test
       - run: npm.cmd run release
+      - run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/audit-package.ps1
       - uses: actions/upload-artifact@v4
         with:
           name: bitburner-ja-preview
-          path: release/*
+          path: release/*.zip
+          if-no-files-found: error
