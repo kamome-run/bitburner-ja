@@ -7,6 +7,9 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Catalog validation failed.' }
     & node scripts/build.mjs
     if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
+    $profile = Get-Content -LiteralPath dist/profile.json -Raw | ConvertFrom-Json
+    $pin = Get-Content -LiteralPath patches/steam-3.0.2.json -Raw | ConvertFrom-Json
+    if ($profile.payloadSha256 -ne $pin.payloadSha256) { throw 'Recalculate the archive digest with scripts/pin-archive.mjs before release.' }
     $testFiles = @(Get-ChildItem -LiteralPath tests -Filter '*.test.mjs' -File | ForEach-Object { $_.FullName })
     & node --test @testFiles
     if ($LASTEXITCODE -ne 0) { throw 'Core tests failed; package not created.' }
@@ -15,11 +18,10 @@ try {
     $stageRoot = Join-Path $release ('stage-' + [Guid]::NewGuid().ToString('N'))
     $stage = Join-Path $stageRoot 'bitburner-ja'
     $null = New-Item -ItemType Directory -Path $stage -Force
-    $allowed = @('README.md','README_EN.md','CONTRIBUTING.md','CHANGELOG.md','LICENSE','THIRD_PARTY_NOTICES.md','Start.cmd','package.json','package-lock.json','.gitignore','.gitattributes','translations','runtime','patches','installer','scripts','tests','docs','licenses','.github')
+    $allowed = @('README.md','README_EN.md','CHANGELOG.md','LICENSE','THIRD_PARTY_NOTICES.md','Start.cmd','installer','licenses')
     foreach ($name in $allowed) { Copy-Item -LiteralPath (Join-Path $base $name) -Destination $stage -Recurse }
     $null = New-Item -ItemType Directory -Path (Join-Path $stage 'dist')
-    foreach ($file in @('bitburner-ja.runtime.js','profile.json','help-preview.html','maps-preview.html')) { Copy-Item -LiteralPath (Join-Path $base ('dist/' + $file)) -Destination (Join-Path $stage 'dist') }
-    # Reproducible Node source is included, but no game copies, maps, logs, saves or dependency trees.
+    foreach ($file in @('bitburner-ja.runtime.js','profile.json')) { Copy-Item -LiteralPath (Join-Path $base ('dist/' + $file)) -Destination (Join-Path $stage 'dist') }
     $items = @(Get-ChildItem -LiteralPath $stage -Recurse -File -Force)
     $manifest = foreach ($item in ($items | Sort-Object FullName)) {
         $relative = $item.FullName.Substring($stage.Length + 1).Replace('\','/')

@@ -1,0 +1,474 @@
+id	priority	en	ja
+steam302.1	P1	Sort Alphabetically	名前順
+steam302.2	P1	Sort by Time of Acquisition	取得順
+steam302.3	P1	Your starting money is 250 million.	初期資金は2億5,000万です。
+steam302.4	P1	This Source-File also increases your grow() power multiplier by:	このSource-Fileは、さらに grow() の効果を次の割合で高めます。
+steam302.5	P1	(Note that the Level 3 effect of this Source-File only applies when entering a new BitNode, NOT when installing augmentations.)	（このSource-Fileのレベル3の効果が適用されるのは、新しいBitNodeに入るときだけです。オーグメンテーションの導入時には適用されません。）
+steam302.6	P1	This Source-File also increases Hacknet production and reduces Hacknet costs by:	このSource-Fileは、さらに次の割合でHacknetの生産量を増やし、必要な費用を減らします。
+steam302.7	P1	You can use the "-q" option when running	確認を省略するには、-q オプションを付けて
+steam302.8	P1	Black Operations (Black Ops) are special, one-time covert operations. Each Black Op is unlocked by completing the one before it.	ブラックオプスは一度しか達成できない特殊な極秘任務です。一つクリアするたびに、次の任務が解放されます。
+steam302.9	P1	Like normal operations, you may use a team for Black Ops. Failing a Black Op will incur heavy HP and rank losses. Black Ops success is significantly affected by combat stats. Many Ops benefit from Hacking skill. Unaffected by Charisma.	通常の作戦と同様に、ブラックオプスにもチームを同行させられます。失敗するとHPとランクが大幅に低下します。成功率を大きく左右するのは戦闘能力です。多くの任務ではハッキングスキルも役立ちます。カリスマは影響しません。
+steam302.10	P1	Enter the number of team members you want to take on this Op. If you don't have that many team members, then all your team members will be used.	この作戦に同行させたい人数を入力してください。チームの人数を超える数を指定すると、全員が同行します。
+steam302.11	P1	Team members boost your success chance, but at a diminishing rate the more you bring along.	同行者が多いほど成功率は上がりますが、1人あたりの効果は次第に小さくなります。
+steam302.12	P1	Note that some team members are likely to be lost on each operation, even if you're successful.	作戦に成功しても、チームの一部を失う可能性があります。
+steam302.13	P1	This overrides player set pricing and gets overridden by an active TA2.	手動で設定した価格よりもこちらが優先されます。ただし、TA2が有効な場合はTA2が優先されます。
+steam302.14	P1	Highest charge: N/A	最大チャージ：該当なし
+steam302.15	P1	Highest Charge:	最大チャージ：
+steam302.16	P1	Stat Fragments are charged using the stanek.chargeFragment(rootX, rootY) NetScript API function. The charging process ordinarily takes 1000ms to complete, but only takes 200ms during bonus time. When the function finishes executing, the fragment's charge levels will be raised by an amount corresponding to the number of threads that were used. The maximum number of threads used in a single call to chargeFragment is also recorded as its highest charge. As a Stat Fragment's charge level and highest charge are increased, its bonuses will increase, but there will be diminishing returns. As such, it is generally most efficient to charge all of the placed fragments equally. The charge level of a fragment will not decrease over time, but it will be reset to 0 upon removing it from the board or installing augmentations.	能力値の断片は、Netscript APIの stanek.chargeFragment(rootX, rootY) でチャージします。通常は1,000ミリ秒、ボーナスタイム中は200ミリ秒かかります。処理が終わると、使用したスレッド数に応じてチャージ量が増えます。1回の呼び出しで使ったスレッド数の最高記録が「最大チャージ」です。チャージ量と最大チャージが大きいほどボーナスも増えますが、伸びは次第に緩やかになります。そのため、通常は配置した断片を均等にチャージするのが最も効率的です。チャージ量は時間がたっても減りませんが、盤面から断片を外すか、オーグメンテーションを導入すると0に戻ります。
+steam302.17	P1	If too many darknet servers are backdoored (without stasis links) or frozen, it will increase the chance that authentication attempts return a 408 Request Timeout error even if the password is correct.	darknetでバックドアを設置したサーバー（ステイシスリンク付きは除く）や凍結したサーバーが増えすぎると、パスワードが正しくても認証時に「408 Request Timeout」が発生しやすくなります。
+steam302.18	P1	Current backdoored servers:	バックドア設置済み：
+steam302.19	P1	Current frozen servers:	凍結中：
+steam302.20	P1	(Instability:	（不安定度：
+steam302.21	P1	Server has been frozen. It will not move, but has no max ram and does not give charisma xp.	凍結中のサーバーです。移動しませんが、最大RAMは0になり、カリスマの経験値も得られません。
+steam302.22	P1	You do not have any files on any server.	どのサーバーにもファイルがありません。
+steam302.23	P1	An elite criminal organization that operates in the western hemisphere.	西半球を拠点に活動する精鋭ぞろいの犯罪組織。
+steam302.24	P1	Reputation can only be gained among the	評判を高めるには、
+steam302.25	P1	Joining this faction will prevent you from joining its enemies until you next install augmentations.	この派閥に加入すると、次にオーグメンテーションを導入するまで、敵対する派閥には加入できません。
+steam302.26	P1	Joining this Faction will prevent you from joining its	この派閥に加入すると、次にオーグメンテーションを導入するまで
+steam302.27	P1	enemies until you next install augmentations.	敵対する派閥には加入できません。
+steam302.28	P1	Diagnose Files	ファイルを診断
+steam302.29	P1	Repeat Tutorial	チュートリアルをやり直す
+steam302.30	P1	Suppress pop-ups on game start	ゲーム開始時のポップアップを減らす
+steam302.31	P1	If this is set, the offline progress summary will not be shown when the game loads, and work in progress will continue unfocused instead of opening the work page. This also hides the dev branch info pop-up for those using a beta build, as well as several pop-ups that only occur deep in endgame.	オフライン中の成果を表示せず、進行中の作業は作業画面を開かずに集中を解除した状態で続けます。ベータ版の開発ブランチに関する案内や、ゲーム終盤にだけ表示される一部のポップアップも非表示になります。
+steam302.32	P1	If a connection attempt fails or the current connection is closed unexpectedly, Bitburner will automatically reconnect after this delay.	接続に失敗するか、接続が予期せず切れた場合、指定した時間が経過するとBitburnerが自動で再接続します。
+steam302.33	P1	Note that Bitburner will NOT automatically reconnect if you intentionally disconnect.	自分で切断した場合は、自動で再接続しません。
+steam302.34	P1	Remote API:	リモートAPI：
+steam302.35	P1	Are you sure you want to disable the reminder?	バックアップの通知をオフにしますか？
+steam302.36	P1	Enable save data backup reminder	セーブデータのバックアップを促す
+steam302.37	P1	If disabled, we will not remind you to back up your save data.	オフにすると、セーブデータのバックアップを促す通知が届かなくなります。
+steam302.38	P1	NOTE: Gang members assigned to '	注意：「
+steam302.39	P1	To increase your chances of winning territory, assign gang members to	縄張り争いを有利に進めるには、メンバーの任務を次に設定してください。
+steam302.40	P1	The Hacknet is a global, decentralized network of machines. It is used by hackers around the world to perform cyberattacks without the fear of being traced.	Hacknetは世界中のコンピューターを結ぶ分散型ネットワークです。各地のハッカーが、追跡を恐れることなくサイバー攻撃を行うために利用しています。
+steam302.41	P1	Here you can purchase Hacknet Nodes, specialized machines that can connect and contribute their resoures to the Hacknet network. They allow you to take a small percentage of profits from hacks performed on the network. Essentially, you are renting out your Nodes' computing power.	ここでは、Hacknetに処理能力を提供する専用マシン「Hacknet Node」を購入できます。いわば計算能力を貸し出す仕組みで、ネットワーク上のハッキングで得た利益の一部があなたに支払われます。
+steam302.42	P1	Hacknet Nodes passively earn you money, even when you're offline. You can upgrade Hacknet Nodes to increase their earnings.	Hacknet Nodeはオフライン中も自動でお金を稼ぎます。強化すると収入が増えます。
+steam302.43	P1	Here you can purchase Hacknet Servers, an upgraded version of the Hacknet Node. Hacknet Servers perform computations and operations on the network, earning you hashes. Hashes can be spent on a variety of upgrades.	ここでは、Hacknet Nodeの上位機種「Hacknet Server」を購入できます。ネットワーク上で計算や処理を行ってハッシュを生産します。ハッシュはさまざまな強化に使えます。
+steam302.44	P1	Hacknet Servers can be used to run scripts, just like regular servers. However, running scripts on a Hacknet Server reduces its hash rate by the percentage of its RAM you use.	Hacknet Serverでも通常のサーバーと同じようにスクリプトを実行できます。ただし、スクリプトが使うRAMの割合に応じてハッシュの生産速度が下がります。
+steam302.45	P1	Cut all wires colored	次の色のワイヤーをすべて切れ：
+steam302.46	P1	The sentinel will drop his guard and be distracted in...	見張りが気を取られて隙を見せるまで、あと…
+steam302.47	P1	Guarding...	警戒中…
+steam302.48	P1	You should check the in-game Corporation documentation in the Documentation tab (Documentation → Advanced Mechanics → Corporation). It's the most useful and up-to-date resource for managing Corporation.	ゲーム内の「ドキュメント」→「高度な仕組み」→「企業」を読んでみてください。企業経営に役立つ最新情報がまとまっています。
+steam302.49	P1	You now have permanent access to	今後はいつでも使えます：
+steam302.50	P1	Cores increase the effectiveness of grow(), weaken(), and share() on a server	コアを増やすと、このサーバーで実行する grow()、weaken()、share() の効果が高まります。
+steam302.51	P1	Allison "Mother" Stanek: ...can ...you hear them too...? Come now, don't be shy and let me get a closer look at you. Yes wonderful, I see my creation has taken root without consequence or much ill effect it seems. Curious, just how much of a machine's soul do you house in that body?	アリソン・“マザー”・スタネック「……あなたにも……あの声が聞こえるのかい……？　さあ、恥ずかしがらずに。もっと近くで見せておくれ。ああ、すばらしい。私の作品は無事に根づいたようだね。目立った副作用もなさそうだ。興味深いねえ。その体には、いったいどれほどの機械の魂が宿っているんだい？」
+steam302.52	P1	When grafting augmentations, prerequisites work the same way as usual. If an augmentation has prerequisites, you must buy, install or graft those prerequisites before you can graft the augmentation.	移植にも通常と同じ前提条件があります。前提となるオーグメンテーションがある場合は、先にそちらを購入、導入、または移植してください。
+steam302.53	P1	Individuals who tested augmentation grafting have reported symptoms of an unknown virus, which persists even after a body reset. They've dubbed it "Entropy". This virus seems to grow more potent with each grafted augmentation...	移植の被験者から、肉体をリセットしても消えない未知のウイルスの症状が報告されています。被験者たちはこれを「エントロピー」と呼んでいます。移植を重ねるたびに、ウイルスの勢いは増していくようです……。
+steam302.54	P1	The price history contains at most 10 data points.	チャートには直近の株価を最大10件表示します。
+steam302.55	P1	Hover over the chart to view details for the nearest data point.	チャートにマウスを合わせると、最も近い時点の詳細を確認できます。
+steam302.56	P1	Price history	株価の推移
+steam302.57	P1	This page displays a list of all of your scripts that are currently running across every machine. It also provides information about each script's production. The scripts are categorized by the hostnames of the servers on which they are running.	すべてのマシンで現在実行中のスクリプトと、それぞれが生み出した成果を確認できます。一覧は実行先サーバーのホスト名ごとにまとまっています。
+steam302.58	P1	You can export your save data at	セーブデータのエクスポートはこちら：
+steam302.59	P1	You are attempting	実行中：
+steam302.60	P1	Continue...	続ける…
+steam302.61	P1	Perform the same reset as when you install Augmentations. This can be used even when no Augmentations are queued. Installs any queued Augmentations.	オーグメンテーション導入時と同じリセットを行います。導入待ちのものがあればすべて導入します。導入待ちのものがなくても実行できます。
+steam302.62	P1	You have not backed up your save data for over 24 hours!	前回のセーブデータのバックアップから24時間以上たっています。
+steam302.63	P1	Loading Bitburner	Bitburnerを読み込んでいます
+steam302.64	P1	If the game fails to load, consider	読み込みが終わらない場合は、こちらをお試しください。
+steam302.65	P1	killing all scripts	すべてのスクリプトを停止
+steam302.66	P1	Invalid save data	セーブデータが無効です。
+steam302.67	P1	Invalid reconnection delay	再接続までの待ち時間が正しくありません。
+steam302.68	P1	Click to disconnect	クリックして切断
+steam302.69	P1	Click to connect	クリックして接続
+steam302.70	P1	Click to go to the option page	クリックして設定を開く
+steam302.71	P1	Click to try to connect immediately without waiting	クリックして今すぐ再接続を試す
+steam302.72	P1	Connecting	接続中
+steam302.73	P1	to skip this confirmation dialog.	を実行してください。
+steam302.74	P1	Travel to the BitVerse	BitVerseへ移動
+steam302.75	P1	by completing contracts and operations.	の契約や作戦を完了する必要があります。
+steam302.76	P1	is enemies with:	と敵対する派閥：
+steam302.77	P1	' can be killed during clashes. This can happen regardless of whether you win or lose the clash. A gang member being killed results in loss of both respect and power for your gang.	」を担当するメンバーは、勝敗にかかわらず抗争で命を落とすことがあります。メンバーを失うと、ギャングの尊敬と勢力がどちらも低下します。
+steam302.78	P1	. This will build your gang power. Then, enable "Engage in Territory Clashes" to start fighting over territory.	。これでギャングの勢力が増していきます。次に「縄張り争いに参加」を有効にすると、縄張りの奪い合いが始まります。
+steam302.79	P1	Territory Warfare	縄張り争い
+steam302.80	P1	Engage in Territory Clashes	縄張り争いに参加
+steam302.81	P1	Territory Clash Chance	抗争の発生確率
+steam302.82	P1	This percentage represents the chance you have of 'clashing' with another gang. If you do not wish to gain/lose territory, then keep this percentage at 0% by not Engaging in Territory Clashes.	ほかのギャングと抗争になる確率です。縄張りを増減させたくない場合は「縄張り争いに参加」をオフにし、この値を0%に保ってください。
+steam302.83	P1	, allowing exploration of the 'net manually via the UI. But beware: the labyrinths further into the deep are said to only be accessible via script! Do you have the charisma and the scripting skills needed to conquer the dark?	。画面を操作して自分の手でネットを探索できるようになった。だが、気をつけろ。深層に広がる迷宮には、スクリプトでしか入れないらしい。闇を制するだけのカリスマと腕が、君にはあるか？
+steam302.84	P1	Most servers will eventually restart or go offline, which removes backdoors over time.	ほとんどのサーバーはいずれ再起動するかオフラインになるため、設置したバックドアは次第に消えていきます。
+steam302.85	P1	Search for server	サーバーを検索
+steam302.86	P1	Darknet Docs	darknetのドキュメント
+steam302.87	P1	[ auth required ]	［要認証］
+steam302.88	P1	(no connection)	（未接続）
+steam302.89	P1	A mysterious executable has been found here...	謎の実行ファイルが見つかった……
+steam302.90	P1	Stasis link installed. This allows connecting to the server remotely, as well as ns.exec from any distance.	ステイシスリンク設置済み。離れた場所からでもサーバーに接続でき、距離を問わず ns.exec を使えます。
+steam302.91	P1	Backdoor installed. Warning: this increases darknet instability.	バックドア設置済み。注意：darknetの不安定度が上がります。
+steam302.92	P1	Coding contract count:	コーディング契約の数：
+steam302.93	P1	Ram blocked by owner:	所有者が確保しているRAM：
+steam302.94	P1	Upgrade 'home' cores	homeのコアを増設
+steam302.95	P1	Sort by Cost	価格順
+steam302.96	P1	Sort by Reputation	必要な評判順
+steam302.97	P1	Sort by Default Order	標準の順序に戻す
+steam302.98	P1	Sort by Purchasable	購入できるものを優先
+steam302.99	P1	Filter augmentations	オーグメンテーションを絞り込む
+steam302.100	P1	The price of every Augmentation increases for every queued Augmentation and it is reset when you install them.	導入待ちのオーグメンテーションが1つ増えるたびに、すべてのオーグメンテーションの価格が上がります。導入すると価格は元に戻ります。
+steam302.101	P1	Price multiplier:	価格倍率：
+steam302.102	P1	Reputation multiplier:	評判倍率：
+steam302.103	P1	Faction Augmentations -	派閥のオーグメンテーション ―
+steam302.104	P1	These are all of the Augmentations that are available to purchase from	購入可能なオーグメンテーションの提供元：
+steam302.105	P1	. Augmentations are powerful upgrades that will enhance your abilities.	。オーグメンテーションを導入すると能力を大きく伸ばせます。
+steam302.106	P1	This Augmentation has the following pre-requisite(s):	このオーグメンテーションには以下の前提条件があります。
+steam302.107	P1	Pre-requisites Owned	前提条件を満たしています
+steam302.108	P1	This Augmentation can only be acquired from the following source(s):	このオーグメンテーションの入手先は以下に限られます。
+steam302.109	P1	Source Files	Source-File一覧
+steam302.110	P1	Active level:	有効レベル：
+steam302.111	P1	You have found the following exploits:	発見したエクスプロイト：
+steam302.112	P1	It increases all of the player's multipliers by 0.1%	プレイヤーのすべての倍率が0.1%上昇します。
+steam302.113	P1	All multipliers decreased by:	すべての倍率の低下率：
+steam302.114	P1	Faction Invitations	派閥からの招待
+steam302.115	P1	Your Factions	所属する派閥
+steam302.116	P1	Your Gang	所属するギャング
+steam302.117	P1	You have not yet joined any Factions.	まだどの派閥にも加入していません。
+steam302.118	P1	This Faction offers field work	この派閥では現場工作を行えます
+steam302.119	P1	This Faction offers hacking work	この派閥ではハッキングの仕事を引き受けられます
+steam302.120	P1	This Faction offers security work	この派閥では警備の仕事を引き受けられます
+steam302.121	P1	This is a special Faction	特殊な派閥です
+steam302.122	P1	You have a gang with this Faction	この派閥でギャングを結成しています
+steam302.123	P1	This Faction is enemies with:	この派閥と敵対する派閥：
+steam302.124	P1	Throughout the game you may receive invitations from factions. There are many different factions, and each faction has different criteria for determining its potential members. Joining a faction and furthering its cause is crucial to progressing in the game and unlocking endgame content.	ゲームを進めると、さまざまな派閥から招待が届きます。加入条件は派閥ごとに異なります。派閥に加わり、その目的のために活動することが、ゲームを進めて終盤の要素を解放する鍵になります。
+steam302.125	P1	You received a faction invitation.	派閥から招待が届きました。
+steam302.126	P1	Decide later	後で決める
+steam302.127	P1	Join!	加入する
+steam302.128	P1	Back to Factions	派閥一覧に戻る
+steam302.129	P1	Share RAM	RAMを共有
+steam302.130	P1	Rumors	噂
+steam302.131	P1	Note that the passive reputation gain is disabled in some BitNodes.	一部のBitNodeでは、時間経過による評判の上昇が無効になります。
+steam302.132	P1	Insufficient funds	資金が足りません
+steam302.133	P1	Invalid donate amount entered!	寄付額が正しくありません。
+steam302.134	P1	Create Gang	ギャングを結成
+steam302.135	P1	Other than hacking vs combat and name, there are no differences between gangs.	ギャングごとの違いは、名前と、ハッキング系か戦闘系かという点だけです。
+steam302.136	P1	Grafting Laboratory	移植研究所
+steam302.137	P1	You find yourself in a secret laboratory, owned by a mysterious researcher.	気がつくと、謎の研究者が所有する秘密の研究所にいた。
+steam302.138	P1	The scientist explains that they've been studying augmentation grafting, the process of applying augmentations without requiring a body reset.	研究者の話では、肉体をリセットせずにオーグメンテーションを導入する「移植」の研究をしているという。
+steam302.139	P1	Through legally questionable connections, the scientist has access to a vast array of augmentation blueprints, even private designs. They offer to build and graft the augmentations to you, in exchange for both a hefty sum of money, and being a lab rat.	研究者は怪しげな伝手で、非公開のものまで含めて膨大な数の設計図を手に入れている。大金を払い、実験台になることを受け入れれば、オーグメンテーションを製作して移植してくれるそうだ。
+steam302.140	P1	Prerequisites:	前提条件：
+steam302.141	P1	Graft Augmentations	オーグメンテーションの移植
+steam302.142	P1	Graft Augmentation (	移植する（
+steam302.143	P1	Time to Graft:	移植の所要時間：
+steam302.144	P1	All augmentations owned	すべてのオーグメンテーションを所有しています
+steam302.145	P1	Entropy Virus	エントロピーウイルス
+steam302.146	P1	Entropy strength:	エントロピーの強さ：
+steam302.147	P1	Additionally, grafting an augmentation will increase the potency of the Entropy virus.	さらに、移植するたびにエントロピーウイルスが強くなります。
+steam302.148	P1	When installed on an unconscious individual, augmentations are scanned by the body on awakening, eliminating hidden malware. However, grafted augmentations do not provide this security measure.	意識を失っている間に導入したオーグメンテーションは、目覚めるときに体が検査し、潜んでいるマルウェアを取り除きます。移植の場合はこの検査がありません。
+steam302.149	P1	Welcome to the World Stock Exchange (WSE)!	世界証券取引所（WSE）へようこそ！
+steam302.150	P1	WSE Account	WSE口座
+steam302.151	P1	TIX API Access	TIX APIの利用権
+steam302.152	P1	4S Market Data UI Access	4S市場データの画面閲覧権
+steam302.153	P1	4S Market Data TIX API Access	4S市場データのTIX API利用権
+steam302.154	P1	If you want to trade via Stock Market dashboard (UI), you must purchase a WSE account.	株式市場の画面で取引するには、WSE口座を購入する必要があります。
+steam302.155	P1	If you want to trade via NS APIs, you must purchase TIX API access.	NS APIから取引するには、TIX APIの利用権が必要です。
+steam302.156	P1	TIX, short for Trade Information eXchange, is the communications protocol used by the WSE. Purchasing access to the TIX API lets you write code to create your own algorithmic/automated trading strategies.	TIX（Trade Information eXchange）はWSEで使われる通信規格です。TIX APIの利用権を購入すると、独自の取引戦略をスクリプトに組み込み、売買を自動化できます。
+steam302.157	P1	WARNING: When you reset after installing Augmentations, the Stock Market is reset. You will retain your WSE Account, access to the TIX API, and 4S Market Data access. However, all of your stock positions are lost, so make sure to sell your stocks before installing Augmentations!	注意：オーグメンテーションを導入すると株式市場もリセットされます。WSE口座、TIX APIと4S市場データの利用権は残りますが、保有中のポジションはすべて失われます。導入前に必ず決済してください。
+steam302.158	P1	Access to the 4S Market Data feed will display two additional pieces of information about each stock: Price Forecast & Volatility	4S市場データを利用すると、各銘柄の「株価予測」と「変動率」が表示されます。
+steam302.159	P1	Price Forecast indicates the probability the stock has of increasing or decreasing. A '+' forecast means the stock has a higher chance of increasing than decreasing, and a '-' means the opposite. The number of '+/-' symbols is used to illustrate the magnitude of these probabilities. For example, '+++' means that the stock has a significantly higher chance of increasing than decreasing, while '+' means that the stock only has a slightly higher chance of increasing than decreasing.	株価予測は株価が上がる確率と下がる確率のどちらが高いかを示します。「+」は上昇、「-」は下落のほうが起こりやすいという意味です。記号が多いほど確率の差は大きくなります。たとえば「+++」なら上昇する可能性がかなり高く、「+」ならわずかに上昇しやすい程度です。
+steam302.160	P1	Volatility represents the maximum percentage by which a stock's price can change every tick (a tick occurs every few seconds while the game is running).	変動率は、株価が1回の更新で最大何パーセント動くかを示します。ゲームの実行中は数秒ごとに更新されます。
+steam302.161	P1	A stock's price forecast can change over time. This is also affected by volatility. The more volatile a stock is, the more its price forecast will change.	株価予測は時間とともに変化します。変動率の高い銘柄ほど、予測も大きく変わります。
+steam302.162	P1	Enter the price for your Limit Order	指値注文の価格を入力してください
+steam302.163	P1	Enter the price for your Stop Order	逆指値注文の価格を入力してください
+steam302.164	P1	Quantity (Shares)	数量（株）
+steam302.165	P1	Cancel Order	注文を取り消す
+steam302.166	P1	Shares in the long position will increase in value if the price of the corresponding stock increases	買い持ちの場合、株価が上がると利益が増えます
+steam302.167	P1	Shares in the short position will increase in value if the price of the corresponding stock decreases	売り持ちの場合、株価が下がると利益が増えます
+steam302.168	P1	Long Position:	買い持ち：
+steam302.169	P1	Short Position:	売り持ち：
+steam302.170	P1	Shares:	株数：
+steam302.171	P1	Average Price:	平均単価：
+steam302.172	P1	(Total Cost:	（合計費用：
+steam302.173	P1	Profit:	損益：
+steam302.174	P1	Max Shares:	株数の上限：
+steam302.175	P1	Ask Price:	売り気配値：
+steam302.176	P1	Bid Price:	買い気配値：
+steam302.177	P1	New update!	ゲームが更新されました！
+steam302.178	P1	## v3.0.2 Release: 30 November 2026	## v3.0.2 更新情報（2026年11月30日）
+steam302.179	P1	### BREAKING CHANGES	### 互換性に影響する変更
+steam302.180	P1	- Rename ns.singularity.exportGameBonus() (#2986) (@catloversg)	- ns.singularity.exportGameBonus() の名称を ns.singularity.hasExportGameBonus() に変更しました。 (#2986) (@catloversg)
+steam302.181	P1	- Change how ns.dnet.getServerDetails returns depth of lab server; return migration progress in ns.dnet.induceServerMigration (#3034) (@ficocelliguy)	- ns.dnet.getServerDetails が返す迷宮サーバーの深度の扱いを変更しました。ns.dnet.induceServerMigration は移動の進捗も返すようになりました。 (#3034) (@ficocelliguy)
+steam302.182	P1	### UI	### 画面と操作
+steam302.183	P1	- Show data file names when opening darknet cache files (#2766) (@catloversg)	- darknetのキャッシュを開くと、格納されているデータファイルの名前が表示されます。 (#2766) (@catloversg)
+steam302.184	P1	- Improve visual effect of "SoA - Flood of Poseidon" augmentation (#2781) (@catloversg)	- オーグメンテーション「SoA - Flood of Poseidon」の視覚効果を改善しました。 (#2781) (@catloversg)
+steam302.185	P1	- Show alert if browser is too outdated (#2782) (@catloversg)	- ブラウザーのバージョンが古すぎるときに警告を表示します。 (#2782) (@catloversg)
+steam302.186	P1	- Fix: nano and vim open and save files on wrong servers in edge cases (#2795) (@catloversg)	- 特定の状況で nano や vim が別のサーバーのファイルを開いたり、別のサーバーに保存したりする不具合を修正しました。 (#2795) (@catloversg)
+steam302.187	P1	- Remove extra semicolon in Job page (#2796) (@Berdes)	- 職業画面に余分なセミコロンが表示される問題を修正しました。 (#2796) (@Berdes)
+steam302.188	P1	- Fix: Autocompletion does not work on scripts when autocompleting a filepath (#2786) (@Olacken)	- ファイルパスの入力補完でスクリプトが候補に出ない問題を修正しました。 (#2786) (@Olacken)
+steam302.189	P1	- Fix: Stock market UI crashes when using long currency symbol (#2808) (@catloversg)	- 長い通貨記号を使うと株式市場の画面がクラッシュする問題を修正しました。 (#2808) (@catloversg)
+steam302.190	P1	- Correct text for kidnap crime description and update work header in CharacterOverview (#2816) (@E9cipher)	- 犯罪「誘拐」の説明を訂正し、キャラクター概要の作業欄の見出しを更新しました。 (#2816) (@E9cipher)
+steam302.191	P1	- Make tutorial content scrollable (#2834) (@catloversg)	- チュートリアルをスクロールして読めるようにしました。 (#2834) (@catloversg)
+steam302.192	P1	- Show informational message in file diagnostic popup when there are no scripts on any server (#2824) (@E9cipher)	- どのサーバーにもスクリプトがない場合、ファイル診断画面にその旨を表示します。 (#2824) (@E9cipher)
+steam302.193	P1	- Disable docs back button if empty history (#2850) (@srcreigh)	- 閲覧履歴が空のときは、ドキュメントの「戻る」ボタンが無効になります。 (#2850) (@srcreigh)
+steam302.194	P1	- Prevent accidental pastes when closing an editor tab with middle mouse button (#2852) (@PatPL)	- マウスの中央ボタンでエディターのタブを閉じる際に、意図せず貼り付けが起きないようにしました。 (#2852) (@PatPL)
+steam302.195	P1	- Add an easter egg to the glitch (#2863) (@d0sboots)	- グリッチに隠し要素を追加しました。 (#2863) (@d0sboots)
+steam302.196	P1	- Fix: Darknet UI draws connections between hidden servers (#2868) (@catloversg)	- darknetの画面で非表示のサーバー同士に接続線が描かれる問題を修正しました。 (#2868) (@catloversg)
+steam302.197	P1	- Fix: Darknet UI allows authentication of hidden servers (#2869) (@catloversg)	- darknetの画面から非表示のサーバーを認証できてしまう問題を修正しました。 (#2869) (@catloversg)
+steam302.198	P1	- Improve script visibility and searchability in the darknet (#2886) (@ficocelliguy)	- darknetでスクリプトを見つけやすくし、検索も改善しました。 (#2886) (@ficocelliguy)
+steam302.199	P1	- Follow up to #2886 (#2888) (@catloversg)	- #2886 の変更に追加の調整を加えました。 (#2888) (@catloversg)
+steam302.200	P1	- Disable docs home button if already on home (#2911) (@E9cipher)	- ドキュメントのホームを表示中は、ホームボタンが無効になります。 (#2911) (@E9cipher)
+steam302.201	P1	- Fix: Darknet server connections are drawn incorrectly (#2928) (@catloversg)	- darknetのサーバー間の接続が誤って描画される問題を修正しました。 (#2928) (@catloversg)
+steam302.202	P1	- Always print result to terminal when manually solving contract succeeds (#2939) (@UltraGaming1001)	- コーディング契約を手動で解いた場合も、成功時には必ず結果をターミナルに表示します。 (#2939) (@UltraGaming1001)
+steam302.203	P1	- Use theme colors instead of hardcoding in dnet UI; add icon and border for frozen servers; improve coloring of some servers (#2944) (@ficocelliguy)	- darknetの配色をテーマに合わせました。凍結中のサーバーにアイコンと枠線を付け、一部のサーバーの色も調整しました。 (#2944) (@ficocelliguy)
+steam302.204	P1	- Wrap long strings in contract description onto multiple lines (#2940) (@catloversg)	- 契約の説明に長い文字列が含まれる場合は、複数行に折り返します。 (#2940) (@catloversg)
+steam302.205	P1	- Replace hardcoded white text with theme color (#2950) (@catloversg)	- 白で固定していた文字色をテーマに合わせました。 (#2950) (@catloversg)
+steam302.206	P1	- Move instability info to top left of darknet UI (#2955) (@catloversg)	- darknetの不安定度を画面左上に移しました。 (#2955) (@catloversg)
+steam302.207	P1	- Remove duplicate border from tail box (#2962) (@davixx95)	- tailウィンドウの枠線が二重に表示される問題を修正しました。 (#2962) (@davixx95)
+steam302.208	P1	- Add achievement for visiting The Void (#2960) (@E9cipher)	- The Voidを訪れると解除される実績を追加しました。 (#2960) (@E9cipher)
+steam302.209	P1	- Change how server summary displays dnet-specific information (#2956) (@catloversg)	- サーバー概要でのdarknet固有の情報の表示方法を変更しました。 (#2956) (@catloversg)
+steam302.210	P1	- Account for ellipsis length when shortening hostnames in the Active Scripts page (#2991) (@aebabis)	- 「実行中のスクリプト」でホスト名を省略する際に、省略記号の長さも考慮するようにしました。 (#2991) (@aebabis)
+steam302.211	P1	- Add reminder for backing up save data (#2977) (@catloversg)	- セーブデータのバックアップを促す通知を追加しました。 (#2977) (@catloversg)
+steam302.212	P1	- Improve accessibility of wire cutter minigame (#2987) (@catloversg)	- ワイヤーを切るミニゲームのアクセシビリティを改善しました。 (#2987) (@catloversg)
+steam302.213	P1	- Add clarifying message when running port openers on home (#3013) (@E9cipher)	- homeでポート開放プログラムを実行したときに補足説明を表示します。 (#3013) (@E9cipher)
+steam302.214	P1	- Add catppuccin mocha theme (#3020) (@Suniltwo)	- テーマにCatppuccin Mochaを追加しました。 (#3020) (@Suniltwo)
+steam302.215	P1	- Rework RFA connection indicator and RFA setting page (#3050) (@catloversg)	- リモートファイルAPI（RFA）の接続状態の表示と設定画面を刷新しました。 (#3050) (@catloversg)
+steam302.216	P1	- Do not show backup reminder if total play time is less than 1 day (#3055) (@catloversg)	- 合計プレイ時間が1日未満の間はバックアップ通知を表示しません。 (#3055) (@catloversg)
+steam302.217	P1	- Fix: Cannot restore default augmentation order after sorting by cost or reputation (#3062) (@catloversg)	- オーグメンテーションを価格順や評判順に並べ替えた後、標準の順序に戻せない問題を修正しました。 (#3062) (@catloversg)
+steam302.218	P1	- Add price history chart to stock market (#3057) (@catloversg)	- 株式市場に株価の推移を示すチャートを追加しました。 (#3057) (@catloversg)
+steam302.219	P1	- Fix: Markdown renderer ignores specified code block language (#3106) (@catloversg)	- Markdownのコードブロックで指定した言語が無視される問題を修正しました。 (#3106) (@catloversg)
+steam302.220	P1	- Attempt to establish RFA connection when pressing Enter key (#3070) (@E9cipher)	- Enterキーを押すとRFAへの接続を試みます。 (#3070) (@E9cipher)
+steam302.221	P1	- Limit max width of Documentation page (#3045) (@branchtheory)	- ドキュメントの表示幅に上限を設けました。 (#3045) (@branchtheory)
+steam302.222	P1	- Move search bar to the right of pagination controls in Active Scripts page (#3112) (@branchtheory)	- 「実行中のスクリプト」の検索欄をページ切り替えボタンの右側に移しました。 (#3112) (@branchtheory)
+steam302.223	P1	- Add a :bd command to close the current file tab in vim mode in the in-game editor (#3114) (@ficocelliguy)	- ゲーム内エディターのvimモードに、現在のファイルタブを閉じる :bd コマンドを追加しました。 (#3114) (@ficocelliguy)
+steam302.224	P1	- Update Hacknet text (#3099) (@branchtheory)	- Hacknetの説明を更新しました。 (#3099) (@branchtheory)
+steam302.225	P1	- Fix log box size and borders (#3137) (@branchtheory)	- ログウィンドウのサイズと枠線を修正しました。 (#3137) (@branchtheory)
+steam302.226	P1	- Revert #3137 (#3141) (@catloversg)	- #3137 の変更を取り消しました。 (#3141) (@catloversg)
+steam302.227	P1	- Color rumours of banned factions with "disabled" theme color instead of "error" theme color (#3140) (@branchtheory)	- 加入できない派閥の噂には、テーマの「エラー」色に代えて「無効」色を使います。 (#3140) (@branchtheory)
+steam302.228	P1	- Fix issue with hack progress not showing 100% when hack is successful (#3190) (@jlyoungthe3rd)	- ハッキングに成功しても進捗が100%と表示されない問題を修正しました。 (#3190) (@jlyoungthe3rd)
+steam302.229	P1	- Add tooltip for "IPvGO Max Rep Converted to Favor" multiplier in Stats page (#3192) (@branchtheory)	- ステータス画面の「IPvGOの評判から好感度への変換上限」にツールチップを追加しました。 (#3192) (@branchtheory)
+steam302.230	P1	- Update names of hacking-related multipliers (#3198) (@branchtheory)	- ハッキング関連の倍率の名称を更新しました。 (#3198) (@branchtheory)
+steam302.231	P1	- Remove unused code from #3198 (#3213) (@branchtheory)	- #3198 で不要になったコードを削除しました。 (#3213) (@branchtheory)
+steam302.232	P1	- ELECTRON: Show confirmation dialog before leaving (#3230) (@catloversg)	- Electron版で終了前に確認画面を表示します。 (#3230) (@catloversg)
+steam302.233	P1	- Limit error log content to a number of lines without requiring experimental flags (#3229) (@catloversg)	- 実験的なフラグを有効にしなくても、エラーログの行数に上限が適用されます。 (#3229) (@catloversg)
+steam302.234	P1	- Add option to skip many pop-ups on load (#3232) (@ficocelliguy)	- ゲームの読み込み時に多くのポップアップを省略できる設定を追加しました。 (#3232) (@ficocelliguy)
+steam302.235	P1	- Fix: ns.ui.openCodeEditor does not work while opening Script Editor page (#3254) (@catloversg)	- スクリプトエディターを開いていると ns.ui.openCodeEditor が動作しない問題を修正しました。 (#3254) (@catloversg)
+steam302.236	P1	### API	### API の変更
+steam302.237	P1	- Make ns.spawn return never instead of void (#2798) (@catloversg)	- ns.spawn の戻り値の型を void から never に変更しました。 (#2798) (@catloversg)
+steam302.238	P1	- Fix: Dnet.heartbleed shows wrong error message (#2802) (@catloversg)	- Dnet.heartbleed のエラーメッセージが誤っていたため修正しました。 (#2802) (@catloversg)
+steam302.239	P1	- Specify more precise "data" typing for TotalPrimesInRange contract (#2803) (@Jojoseis)	- TotalPrimesInRange 契約の data の型をより正確に定義しました。 (#2803) (@Jojoseis)
+steam302.240	P1	- Expose cache reward details (#2807) (@catloversg)	- キャッシュの報酬の内訳を取得できるようにしました。 (#2807) (@catloversg)
+steam302.241	P1	- Add ns.ui.openCodeEditor() to open files in the script editor (#2830) (@ficocelliguy)	- スクリプトエディターでファイルを開く ns.ui.openCodeEditor() を追加しました。 (#2830) (@ficocelliguy)
+steam302.242	P1	- Add ns.format.money (#2848) (@MageKing17)	- ns.format.money を追加しました。 (#2848) (@MageKing17)
+steam302.243	P1	- Follow up to #2830 (#2845) (@catloversg)	- #2830 の変更に追加の調整を加えました。 (#2845) (@catloversg)
+steam302.244	P1	- Unify default color handling between ns.print and ns.tprint (#2847) (@MageKing17)	- ns.print と ns.tprint で既定の文字色の扱いを統一しました。 (#2847) (@MageKing17)
+steam302.245	P1	- Adds functions to set aliases programmatically (#2806) (@vivian-wei-008)	- スクリプトからエイリアスを設定できる関数を追加しました。 (#2806) (@vivian-wei-008)
+steam302.246	P1	- Follow up to #2806 (#2874) (@catloversg)	- #2806 の変更に追加の調整を加えました。 (#2874) (@catloversg)
+steam302.247	P1	- Add ns.ui.renderPage to render React node in main content area (#2875) (@catloversg)	- メイン画面にReactノードを描画する ns.ui.renderPage を追加しました。 (#2875) (@catloversg)
+steam302.248	P1	- Always log charisma exp reward from ns.dnet.authenticate (#2923) (@catloversg)	- ns.dnet.authenticate で獲得したカリスマの経験値を毎回ログに記録します。 (#2923) (@catloversg)
+steam302.249	P1	- Add ns.dnet.freezeServer to "freeze" a server for testing (#2818) (@ficocelliguy)	- テスト用にサーバーを凍結する ns.dnet.freezeServer を追加しました。 (#2818) (@ficocelliguy)
+steam302.250	P1	- Disallow transferring Symbol via port APIs (#2929) (@NagaOuroboros)	- ポートAPIを介して Symbol を渡せないようにしました。 (#2929) (@NagaOuroboros)
+steam302.251	P1	- Add top-level Netscript Port APIs for empty and full checks (#2926) (@NagaOuroboros)	- ポートが空か満杯かを判定するAPIをNetscriptのトップレベルに追加しました。 (#2926) (@NagaOuroboros)
+steam302.252	P1	- Follow up to #2818 (#2936) (@catloversg)	- #2818 の変更に追加の調整を加えました。 (#2936) (@catloversg)
+steam302.253	P1	- Make ns.dnet.promoteStock require TIX API access (#2973) (@catloversg)	- ns.dnet.promoteStock の使用にはTIX APIへのアクセス権が必要になりました。 (#2973) (@catloversg)
+steam302.254	P1	- Add optional hostname argument to ns.getFileMetadata() (#2981) (@Core-27)	- ns.getFileMetadata() に省略可能な hostname 引数を追加しました。 (#2981) (@Core-27)
+steam302.255	P1	- Add ns.ui.createConnectLink to create clickable server links (#2948) (@hexagonrecursion)	- クリックできるサーバーリンクを作成する ns.ui.createConnectLink を追加しました。 (#2948) (@hexagonrecursion)
+steam302.256	P1	- Improve how ns.print() and ns.tprint() print exceptions (#3016) (@hexagonrecursion)	- ns.print() と ns.tprint() で例外を表示する方法を改善しました。 (#3016) (@hexagonrecursion)
+steam302.257	P1	- Allow closeTail for stopped scripts (#3060) (@BreezeDelegate)	- 停止済みのスクリプトにも closeTail を使えるようにしました。 (#3060) (@BreezeDelegate)
+steam302.258	P1	- Add file size to metadata RFA API responses (#3065) (@catloversg)	- RFAでメタデータを取得すると、ファイルサイズも返されます。 (#3065) (@catloversg)
+steam302.259	P1	- Add ns.formulas.dnet.getExpectedMigrationCharge (#3146) (@VashCowaii)	- ns.formulas.dnet.getExpectedMigrationCharge を追加しました。 (#3146) (@VashCowaii)
+steam302.260	P1	- Log successful attempts of dnet.induceServerMigration() regardless of depth change (#3169) (@VashCowaii)	- dnet.induceServerMigration() が成功した場合、深度が変わらなくてもログに記録します。 (#3169) (@VashCowaii)
+steam302.261	P1	- Create the ns.port namespace (#3184) (@NagaOuroboros)	- ns.port 名前空間を新設しました。 (#3184) (@NagaOuroboros)
+steam302.262	P1	- Unify method naming across both Port APIs (#3226) (@NagaOuroboros)	- 2種類のポートAPIでメソッド名を統一しました。 (#3226) (@NagaOuroboros)
+steam302.263	P1	- Remove ns.isEmptyPort and ns.isFullPort (#3253) (@catloversg)	- ns.isEmptyPort と ns.isFullPort を削除しました。 (#3253) (@catloversg)
+steam302.264	P1	### MISC	### その他
+steam302.265	P1	- Allow exporting save data even if game fails to load (#2784) (@catloversg)	- ゲームの読み込みに失敗してもセーブデータをエクスポートできるようにしました。 (#2784) (@catloversg)
+steam302.266	P1	- Follow up to #2784 (#2788) (@catloversg)	- #2784 の変更に追加の調整を加えました。 (#2788) (@catloversg)
+steam302.267	P1	- Allow killing scripts during tutorial (#2797) (@catloversg)	- チュートリアル中もスクリプトを停止できるようにしました。 (#2797) (@catloversg)
+steam302.268	P1	- Fix issues in MathML puzzle (#2804) (@ficocelliguy)	- MathMLパズルの不具合を修正しました。 (#2804) (@ficocelliguy)
+steam302.269	P1	- Tweak charisma augments and exp gain; add dnet_money mult to NFG; fix script counts (#2792) (@ficocelliguy)	- カリスマ関連のオーグメンテーションと経験値の獲得量を調整し、NFGに dnet_money 倍率を追加しました。スクリプト数の集計も修正しました。 (#2792) (@ficocelliguy)
+steam302.270	P1	- Fix an edge case with ram rounding (#2817) (@d0sboots)	- 特定の条件でRAMの端数処理が正しく行われない問題を修正しました。 (#2817) (@d0sboots)
+steam302.271	P1	- Fix: Steam version fails to launch on Windows without VC++ and on old Linux distros (#2822) (@catloversg)	- VC++が入っていないWindowsや古いLinuxディストリビューションでSteam版が起動しない問題を修正しました。 (#2822) (@catloversg)
+steam302.272	P1	- Fix deprecated nFormat replacement text (#2829) (@Groxx)	- 非推奨の nFormat に代わる機能の案内を訂正しました。 (#2829) (@Groxx)
+steam302.273	P1	- Use strict transaction durability when saving to IndexedDB (#2833) (@Evan109)	- IndexedDBへの保存時に、トランザクションの耐久性を strict に設定しました。 (#2833) (@Evan109)
+steam302.274	P1	- Fix some typos and update some achievement descriptions (#2832) (@E9cipher)	- 誤字を修正し、一部の実績の説明を更新しました。 (#2832) (@E9cipher)
+steam302.275	P1	- Change random server selection when generating coding contracts (#2835) (@catloversg)	- コーディング契約の生成先となるサーバーをランダムに選ぶ方法を変更しました。 (#2835) (@catloversg)
+steam302.276	P1	- Fix: "The Void" location is not initialized properly (#2858) (@catloversg)	- The Voidが正しく初期化されない問題を修正しました。 (#2858) (@catloversg)
+steam302.277	P1	- Update tooltip of some exe programs (#2861) (@E9cipher)	- 一部の実行ファイルのツールチップを更新しました。 (#2861) (@E9cipher)
+steam302.278	P1	- Use div instead of p for sidebar hooks (#2876) (@catloversg)	- サイドバーのフックで使う要素を p から div に変更しました。 (#2876) (@catloversg)
+steam302.279	P1	- Cover move RecoveryRoot cases with the newer version check (#2894) (@d0sboots)	- 復旧画面（RecoveryRoot）で、新しいバージョンかどうかを確認する場面を増やしました。 (#2894) (@d0sboots)
+steam302.280	P1	- Check darknet API access for all dnet methods (#2909) (@ficocelliguy)	- すべてのdnetメソッドでdarknet APIへのアクセス権を確認します。 (#2909) (@ficocelliguy)
+steam302.281	P1	- Harden logic around darkweb connections to home to prevent errors (#2913) (@ficocelliguy)	- darkwebからhomeへの接続処理を見直し、エラーを防ぐようにしました。 (#2913) (@ficocelliguy)
+steam302.282	P1	- Add command line parameter to disable Steam integration (#2958) (@aef123)	- Steam連携を無効にするコマンドライン引数を追加しました。 (#2958) (@aef123)
+steam302.283	P1	- Fix: Stock symbol map is not initialized after loading in edge cases (#2966) (@catloversg)	- 特定の条件でロード後に銘柄コードの対応表が初期化されない問題を修正しました。 (#2966) (@catloversg)
+steam302.284	P1	- Fix: Stock market does not reset after prestige in edge cases (#2968) (@catloversg)	- 特定の条件でリセット後も株式市場の状態が残る問題を修正しました。 (#2968) (@catloversg)
+steam302.285	P1	- Tighten RFA message definitions, update documentation, and add new community tools (#2976) (@catloversg)	- RFAのメッセージ定義を厳密にし、ドキュメントを更新しました。コミュニティ製のツールも追加しました。 (#2976) (@catloversg)
+steam302.286	P1	- Close open ports of home on prestige (#2978) (@catloversg)	- リセット時にhomeの開いているポートを閉じるようにしました。 (#2978) (@catloversg)
+steam302.287	P1	- Update MONEY_1Q achievement description (#2989) (@ndc)	- 実績 MONEY_1Q の説明を更新しました。 (#2989) (@ndc)
+steam302.288	P1	- Add discoverable example scripts on npc servers (#2954) (@ficocelliguy)	- NPCのサーバーを探索すると見つかるサンプルスクリプトを追加しました。 (#2954) (@ficocelliguy)
+steam302.289	P1	- Add hints for debugging infinite loop (#3004) (@catloversg)	- 無限ループの原因を調べるためのヒントを追加しました。 (#3004) (@catloversg)
+steam302.290	P1	- Make scan-analyze less powerful (#2995) (@hexagonrecursion)	- scan-analyze で得られる情報を制限しました。 (#2995) (@hexagonrecursion)
+steam302.291	P1	- Populate server logs with noise upon heartbleed (#3026) (@ficocelliguy)	- heartbleed の実行時に、サーバーログに紛らわしい記録が混じるようになりました。 (#3026) (@ficocelliguy)
+steam302.292	P1	- Fix typos in many files (#3021) (@E9cipher)	- 多数のファイルの誤字を修正しました。 (#3021) (@E9cipher)
+steam302.293	P1	- Preserve generated logs during authentication (#3037) (@BreezeDelegate)	- 認証中も生成済みのログを保持します。 (#3037) (@BreezeDelegate)
+steam302.294	P1	- Follow up to #3037 (#3047) (@catloversg)	- #3037 の変更に追加の調整を加えました。 (#3047) (@catloversg)
+steam302.295	P1	- Fix: Solver for "Shortest Path in a Grid" contract accepts wrong answers (#3054) (@catloversg)	- 契約「グリッド上の最短経路」で誤答も正解と判定される問題を修正しました。 (#3054) (@catloversg)
+steam302.296	P1	- Change how ls CLI command sorts its output (#3066) (@branchtheory)	- ls コマンドの出力の並び順を変更しました。 (#3066) (@branchtheory)
+steam302.297	P1	- Update output of grow and weaken CLI commands (#3080) (@branchtheory)	- grow と weaken コマンドの出力を更新しました。 (#3080) (@branchtheory)
+steam302.298	P1	- Format phishing money reward with money formatter instead of number formatter (#3131) (@Dobbykroket)	- フィッシングの報酬を金額の書式で表示するようにしました。 (#3131) (@Dobbykroket)
+steam302.299	P1	- Prevent errors when there are no movable darknet servers (#3149) (@ficocelliguy)	- 移動できるdarknetサーバーがない場合のエラーを防ぎました。 (#3149) (@ficocelliguy)
+steam302.300	P1	- Change "Largest Rectangle" example to show 1-wide rectangles can be valid answers (#3157) (@gmcew)	- 「最大の長方形」の例を変更し、幅が1の長方形も正解になり得ることを示しました。 (#3157) (@gmcew)
+steam302.301	P1	- Grow lab with bonus lab completions; replace bonus lab reward with new aug (#2827) (@ficocelliguy)	- 迷宮を追加でクリアすると迷宮が広がります。追加クリアの報酬を新しいオーグメンテーションに変更しました。 (#2827) (@ficocelliguy)
+steam302.302	P1	- Update warning about city faction enemies (#3172) (@branchtheory)	- 都市派閥の敵対関係に関する警告を更新しました。 (#3172) (@branchtheory)
+steam302.303	P1	- Switch difficulties for "RLE compression" and "Total Ways to Sum 1" contracts (#3188) (@UltraGaming1001)	- 契約「RLE圧縮」と「合計の組み合わせ 1」の難易度を入れ替えました。 (#3188) (@UltraGaming1001)
+steam302.304	P1	- ELECTRON: Use F11 as default shortcut to toggle fullscreen (#3181) (@catloversg)	- Electron版で全画面表示を切り替える既定のキーをF11にしました。 (#3181) (@catloversg)
+steam302.305	P1	- Improve discoverability of ns.dnet.heartbleed (#3221) (@catloversg)	- ns.dnet.heartbleed の存在に気づきやすくしました。 (#3221) (@catloversg)
+steam302.306	P1	- Add missing "to" in TotalWaysToSum description (#3220) (@bluestmango)	- TotalWaysToSum の説明で抜けていた「to」を補いました。 (#3220) (@bluestmango)
+steam302.307	P1	- Fix typo in Literatures.tsx (#3233) (@Thunderoux)	- Literatures.tsx の誤字を修正しました。 (#3233) (@Thunderoux)
+steam302.308	P1	- Allow terminal input keydown errors to bubble up to global error handler (#3238) (@catloversg)	- ターミナルでキーを押したときに発生したエラーを、共通のエラーハンドラーで処理できるようにしました。 (#3238) (@catloversg)
+steam302.309	P1	- Improve error check and handling when server.serversOnNetwork contains invalid data (#3239) (@catloversg)	- server.serversOnNetwork に不正なデータが含まれる場合の検出と処理を改善しました。 (#3239) (@catloversg)
+steam302.310	P1	- Remove accidental "$" in darknet literature file (#3245) (@catloversg)	- darknetの読み物に紛れ込んでいた「$」を削除しました。 (#3245) (@catloversg)
+steam302.311	P1	- Fix typo in Literatures.tsx (#3255) (@catloversg)	- Literatures.tsx の誤字を修正しました。 (#3255) (@catloversg)
+steam302.312	P1	- Update informative message of mkdir and add help text entry for this command (#3247) (@catloversg)	- mkdir の案内メッセージを更新し、コマンドのヘルプを追加しました。 (#3247) (@catloversg)
+steam302.313	P1	### DOCUMENTATION	### ドキュメント
+steam302.314	P1	- Fixed trailing "}" in ns.formulas.weakenEffect (#2793) (@TrixTrl)	- ns.formulas.weakenEffect の説明の末尾にあった余分な「}」を削除しました。 (#2793) (@TrixTrl)
+steam302.315	P1	- Fix a few ram costs that are incorrect in the ns docs (#2831) (@ficocelliguy)	- NSドキュメントに記載された一部のRAM使用量を訂正しました。 (#2831) (@ficocelliguy)
+steam302.316	P1	- Fix missing docs for members of SimpleOpponentStats in generated md files (#2837) (@catloversg)	- 自動生成したMarkdownファイルに SimpleOpponentStats のメンバーの説明が含まれない問題を修正しました。 (#2837) (@catloversg)
+steam302.317	P1	- Use @example for examples (#2846) (@catloversg)	- 使用例に @example を使うようにしました。 (#2846) (@catloversg)
+steam302.318	P1	- Remove internal state type definitions and clarify CodingContractSignatures (#2881) (@catloversg)	- 内部状態の型定義を削除し、CodingContractSignatures の説明を明確にしました。 (#2881) (@catloversg)
+steam302.319	P1	- Update type definitions of ns.flags and AutocompleteData.flags (#2903) (@catloversg)	- ns.flags と AutocompleteData.flags の型定義を更新しました。 (#2903) (@catloversg)
+steam302.320	P1	- Remove incorrect description of ns.spawn (#2904) (@catloversg)	- ns.spawn の誤った説明を削除しました。 (#2904) (@catloversg)
+steam302.321	P1	- Clarify that port handle methods remain usable after the ns instance is dead (#2930) (@catloversg)	- ns インスタンスが無効になってもポートハンドルのメソッドは使えることを明記しました。 (#2930) (@catloversg)
+steam302.322	P1	- Mark host parameter of ns.ls as optional (#2931) (@E9cipher)	- ns.ls の host 引数は省略できると明記しました。 (#2931) (@E9cipher)
+steam302.323	P1	- Document default property values of BasicHGWOptions (#2975) (@catloversg)	- BasicHGWOptions の各プロパティの既定値を記載しました。 (#2975) (@catloversg)
+steam302.324	P1	- Update temporary description in runOptions to reflect the script won't appear in Recently Killed tab (#2998) (@gmcew)	- runOptions の temporary の説明に、該当するスクリプトは「最近停止したスクリプト」タブに表示されないことを追記しました。 (#2998) (@gmcew)
+steam302.325	P1	- Remove outdated info in ns.mv docs (#3017) (@hexagonrecursion)	- ns.mv の古い情報を削除しました。 (#3017) (@hexagonrecursion)
+steam302.326	P1	- Fix incorrect description of "threads" parameter of ns.formulas.getHeartbleedTime (#3027) (@hexagonrecursion)	- ns.formulas.getHeartbleedTime の threads 引数の説明を訂正しました。 (#3027) (@hexagonrecursion)
+steam302.327	P1	- Update ns.prompt documentation (#3102) (@branchtheory)	- ns.prompt のドキュメントを更新しました。 (#3102) (@branchtheory)
+steam302.328	P1	- Consistently use triple ticks when writing code blocks (#3107) (@catloversg)	- コードブロックの記法をバッククォート3個に統一しました。 (#3107) (@catloversg)
+steam302.329	P1	- Document missing case when ns.getScriptRam returns 0 (#3116) (@slooker)	- ns.getScriptRam が 0 を返す条件の記載漏れを補いました。 (#3116) (@slooker)
+steam302.330	P1	- Document Unstable Circadian Modulator augmentation quirks when installed on sleeves (#3098) (@catloversg)	- Unstable Circadian Modulatorをスリーブに導入した場合の特殊な挙動を追記しました。 (#3098) (@catloversg)
+steam302.331	P1	- Add missing cases of returning -1 to TSDoc of ns.hackAnalyzeThreads() (#3121) (@N0pal3s)	- ns.hackAnalyzeThreads() が -1 を返す条件のうち、TSDocに記載のなかったものを追加しました。 (#3121) (@N0pal3s)
+steam302.332	P1	- Update example code in TSDoc of ns.scan (#3133) (@UltraGaming1001)	- ns.scan のTSDocにあるサンプルコードを更新しました。 (#3133) (@UltraGaming1001)
+steam302.333	P1	- Update Hacking Algorithms document (#3132) (@gmcew)	- ハッキングアルゴリズムのドキュメントを更新しました。 (#3132) (@gmcew)
+steam302.334	P1	- Use "const" instead of "let" in some documentation pages (#3148) (@UltraGaming1001)	- 一部のドキュメントで let を const に変更しました。 (#3148) (@UltraGaming1001)
+steam302.335	P1	- Fix typo in ns.formulas.dnet.getExpectedRamBlockRemoved (#3147) (@VashCowaii)	- ns.formulas.dnet.getExpectedRamBlockRemoved の誤字を修正しました。 (#3147) (@VashCowaii)
+steam302.336	P1	- Clarify ns.share and ns.getSharePower; update core purchase text (#3159) (@VashCowaii)	- ns.share と ns.getSharePower の説明を明確にし、コア購入時の案内を更新しました。 (#3159) (@VashCowaii)
+steam302.337	P1	- Clarify ns.hackAnalyze return value range (#3164) (@gmcew)	- ns.hackAnalyze の戻り値の範囲を明記しました。 (#3164) (@gmcew)
+steam302.338	P1	- Remove unavailable JS learning resource (#3180) (@catloversg)	- 利用できなくなったJavaScriptの学習資料を削除しました。 (#3180) (@catloversg)
+steam302.339	P1	- Standardize darknet/darkweb terms, clarify dnet APIs, improve dnet main documentation (#3156) (@VashCowaii)	- darknetとdarkwebの用語を統一し、dnet APIの説明とdarknetのメインガイドを改善しました。 (#3156) (@VashCowaii)
+steam302.340	P1	- Remove unnecessary whitespace in TSDoc (#3217) (@catloversg)	- TSDocの不要な空白を削除しました。 (#3217) (@catloversg)
+steam302.341	P1	- Document MoneySource.darknet (#3234) (@catloversg)	- MoneySource.darknet の説明を追加しました。 (#3234) (@catloversg)
+steam302.342	P1	- Explain how to render HTML strings with ns.printRaw and ns.tprintRaw (#3248) (@catloversg)	- ns.printRaw と ns.tprintRaw でHTML文字列を描画する方法を解説しました。 (#3248) (@catloversg)
+steam302.343	P1	### SPOILER CHANGES - UI	### ネタバレあり・画面と操作
+steam302.344	P1	- Improve explanation of highest charge on Stanek fragment boost (#2811) (@Berdes)	- Stanekの断片の強化に「最大チャージ」がどう影響するか、説明を改善しました。 (#2811) (@Berdes)
+steam302.345	P1	- Add BN hint to special locations (#2823) (@E9cipher)	- 特殊な場所にBitNodeのヒントを追加しました。 (#2823) (@E9cipher)
+steam302.346	P1	- Add hint for b1t_flum3.exe's "-q" option (#2838) (@catloversg)	- b1t_flum3.exe の -q オプションに関するヒントを追加しました。 (#2838) (@catloversg)
+steam302.347	P1	- Show more accurate hints for special locations (#2879) (@catloversg)	- 特殊な場所で表示されるヒントをより正確にしました。 (#2879) (@catloversg)
+steam302.348	P1	- Fix wrong profit amount in sell division popup (#2898) (@TomasVaner)	- 事業部の売却画面に表示される利益額の誤りを修正しました。 (#2898) (@TomasVaner)
+steam302.349	P1	- Allow access to grafting UI outside New Tokyo (#2946) (@catloversg)	- New Tokyo以外の場所からも移植画面を開けるようにしました。 (#2946) (@catloversg)
+steam302.350	P1	- Update some aug texts; change labyrinth icon; show charisma requirement info for labyrinth (#2951) (@ficocelliguy)	- 一部のオーグメンテーションの説明と迷宮のアイコンを更新し、迷宮で必要なカリスマを表示するようにしました。 (#2951) (@ficocelliguy)
+steam302.351	P1	- Do not show Entropy virus notice when grafting Congruity Implant (#2957) (@E9cipher)	- Congruity Implantの移植時にはエントロピーウイルスの警告を表示しません。 (#2957) (@E9cipher)
+steam302.352	P1	- Fix several modal dialogues in corporation UI sometimes showing wrong values (#2972) (@hexagonrecursion)	- 企業経営の一部のダイアログで誤った値が表示されることがある問題を修正しました。 (#2972) (@hexagonrecursion)
+steam302.353	P1	- Fix: Sleeve "Take on contracts" option displays empty submenu (#2993) (@E9cipher)	- スリーブの「契約を引き受ける」でサブメニューが空になる問題を修正しました。 (#2993) (@E9cipher)
+steam302.354	P1	- Fix: Corporation modals use duplicate React keys (#3023) (@catloversg)	- 企業経営のダイアログでReactのキーが重複する問題を修正しました。 (#3023) (@catloversg)
+steam302.355	P1	- Consistently show relevant material data in warehouse's storage space tooltip (#3035) (@catloversg)	- 倉庫の保管スペースのツールチップに、該当する資材の情報を常に表示します。 (#3035) (@catloversg)
+steam302.356	P1	- Fix: Augmentations page crashes after grafting an aug if player has not installed any augs (#3094) (@catloversg)	- 導入済みのオーグメンテーションがない状態で移植すると、オーグメンテーション画面がクラッシュする問題を修正しました。 (#3094) (@catloversg)
+steam302.357	P1	- Update text of Church of the Machine God location (#3100) (@branchtheory)	- 機械神教会の説明を更新しました。 (#3100) (@branchtheory)
+steam302.358	P1	- Tweak label of Bladeburner Field Analysis multiplier (#3194) (@branchtheory)	- Bladeburnerの現地分析の倍率表示を調整しました。 (#3194) (@branchtheory)
+steam302.359	P1	- Fix: Grafting UI crashes when there is no graftable aug (#3252) (@catloversg)	- 移植できるオーグメンテーションがないと移植画面がクラッシュする問題を修正しました。 (#3252) (@catloversg)
+steam302.360	P1	### SPOILER CHANGES - API	### ネタバレあり・API
+steam302.361	P1	- Change log message when calling ns.stanek.acceptGift repeatedly (#2812) (@catloversg)	- ns.stanek.acceptGift を繰り返し呼び出したときのログを変更しました。 (#2812) (@catloversg)
+steam302.362	P1	- Fix: ns.singularity.b1tflum3 does not validate nextBN (#2836) (@catloversg)	- ns.singularity.b1tflum3 が nextBN を検証していなかった問題を修正しました。 (#2836) (@catloversg)
+steam302.363	P1	- Let singularity.destroyW0r1dD43m0n travel to Bitverse when nextBN is not specified (#2857) (@E9cipher)	- singularity.destroyW0r1dD43m0n で nextBN を指定しなかった場合はBitverseに移動します。 (#2857) (@E9cipher)
+steam302.364	P1	- Fix: ns.singularity.destroyW0r1dD43m0n validates BN options too late (#2871) (@catloversg)	- ns.singularity.destroyW0r1dD43m0n でBitNodeの選択肢を検証するタイミングが遅すぎる問題を修正しました。 (#2871) (@catloversg)
+steam302.365	P1	- Revert #2611 (wrong fix for ns.formulas.bladeburner.skillMaxUpgradeCount) (#2902) (@catloversg)	- ns.formulas.bladeburner.skillMaxUpgradeCount に対する #2611 の修正が誤っていたため、元に戻しました。 (#2902) (@catloversg)
+steam302.366	P1	- Fix: getCompanyPositionInfo does not take BN-related mults into account when calculating salary (#2922) (@catloversg)	- getCompanyPositionInfo の給与計算にBitNodeの倍率が反映されない問題を修正しました。 (#2922) (@catloversg)
+steam302.367	P1	- Add GangTaskName to NSEnums (#2945) (@E9cipher)	- NSEnums に GangTaskName を追加しました。 (#2945) (@E9cipher)
+steam302.368	P1	- Avoid showing spoilers in error messages of Stock APIs (#2952) (@catloversg)	- 株式市場APIのエラーメッセージにネタバレを含めないようにしました。 (#2952) (@catloversg)
+steam302.369	P1	- Update BladeburnerCurAction (#3089) (@catloversg)	- BladeburnerCurAction を更新しました。 (#3089) (@catloversg)
+steam302.370	P1	- Update SleeveBladeburnerTask (#3095) (@catloversg)	- SleeveBladeburnerTask を更新しました。 (#3095) (@catloversg)
+steam302.371	P1	- Add ns.formulas.gang.reputationGain (#3179) (@hexagonrecursion)	- ns.formulas.gang.reputationGain を追加しました。 (#3179) (@hexagonrecursion)
+steam302.372	P1	- Add GangMemberUpgrade to NSEnums (#3202) (@E9cipher)	- NSEnums に GangMemberUpgrade を追加しました。 (#3202) (@E9cipher)
+steam302.373	P1	- Change RAM cost of ns.hacknet.getHashUpgrades to 0 (#3210) (@E9cipher)	- ns.hacknet.getHashUpgrades のRAM使用量を0にしました。 (#3210) (@E9cipher)
+steam302.374	P1	- Add HacknetServerHashUpgrade to NSEnums (#3207) (@E9cipher)	- NSEnums に HacknetServerHashUpgrade を追加しました。 (#3207) (@E9cipher)
+steam302.375	P1	- Use GangTaskName in gang APIs (#3218) (@E9cipher)	- ギャングAPIで GangTaskName を使うようにしました。 (#3218) (@E9cipher)
+steam302.376	P1	- Use GangMemberUpgradeName in gang APIs (#3214) (@E9cipher)	- ギャングAPIで GangMemberUpgradeName を使うようにしました。 (#3214) (@E9cipher)
+steam302.377	P1	### SPOILER CHANGES - MISC	### ネタバレあり・その他
+steam302.378	P1	- Apply SF -1 bonus to dnet_money multiplier (#2813) (@catloversg)	- SF -1 のボーナスを dnet_money 倍率に反映しました。 (#2813) (@catloversg)
+steam302.379	P1	- Stop using eval when parsing price and amount strings to prevent memory leaks (#2826) (@Sphyxis)	- メモリリークを防ぐため、価格や数量の文字列を解析する際に eval を使わないようにしました。 (#2826) (@Sphyxis)
+steam302.380	P1	- Prevent material quality and other data from becoming NaN in edge cases (#2865) (@catloversg)	- 特定の条件で資材の品質などの値が NaN になる問題を防ぎました。 (#2865) (@catloversg)
+steam302.381	P1	- Remove passive popularity decay (#2932) (@catloversg)	- 人気が時間とともに自然に下がる仕様を廃止しました。 (#2932) (@catloversg)
+steam302.382	P1	- Fix: Intelligence slows down darknet authentication (#2982) (@shrimpboom8)	- 知力が高いほどdarknetの認証が遅くなる問題を修正しました。 (#2982) (@shrimpboom8)
+steam302.383	P1	- Clarify conditions for "BN9: Challenge" achievement (#3005) (@catloversg)	- 実績「BN9: Challenge」の解除条件を明確にしました。 (#3005) (@catloversg)
+steam302.384	P1	- Remove TRP from darknet in BN12 (#3025) (@ficocelliguy)	- BN12のdarknetからTRPを削除しました。 (#3025) (@ficocelliguy)
+steam302.385	P1	- Change a bunch of text (#3043) (@branchtheory)	- 各所の文言を見直しました。 (#3043) (@branchtheory)
+steam302.386	P1	- Change Bladeburner text (#3044) (@branchtheory)	- Bladeburnerの文言を変更しました。 (#3044) (@branchtheory)
+steam302.387	P1	- Apply the SF15.2 authentication speed bonus at SF level 2 (#3059) (@nobody0)	- SF15.2の認証速度ボーナスがソースファイルのレベル2で適用されるようにしました。 (#3059) (@nobody0)
+steam302.388	P1	- Consistently choose contract type based on SF levels (#3101) (@catloversg)	- ソースファイルのレベルに基づいて契約の種類を選ぶ処理を統一しました。 (#3101) (@catloversg)
+steam302.389	P1	- Mark COTMG as a banned faction when you are not a member and queueing or installing a non-NFG aug (#3142) (@branchtheory)	- 機械神教会（COTMG）に未加入の状態で、NFG以外のオーグメンテーションを導入待ちにするか導入すると、教会に加入できなくなります。 (#3142) (@branchtheory)
+steam302.390	P1	- Fix gang member level formula (#3195) (@hexagonrecursion)	- ギャングメンバーのレベル計算式を修正しました。 (#3195) (@hexagonrecursion)
+steam302.391	P1	- Fix incorrect Stanek fragment rotation for out-of-range values (#3183) (@VashCowaii)	- Stanekの断片に範囲外の回転値を指定すると向きが誤る問題を修正しました。 (#3183) (@VashCowaii)
+steam302.392	P1	- Include Darknet money in the stats affected by accepting Stanek's gift (#3222) (@gmcew)	- Stanekの贈り物を受け取った際に変化する能力値に、darknetでの獲得金額を追加しました。 (#3222) (@gmcew)
+steam302.393	P1	### SPOILER CHANGES - DOCUMENTATION	### ネタバレあり・ドキュメント
+steam302.394	P1	- Fix incorrect namespace for getCheatSuccessChance in several function descriptions (#2810) (@Berdes)	- 複数の関数の説明で getCheatSuccessChance の名前空間を訂正しました。 (#2810) (@Berdes)
+steam302.395	P1	- Mention b1t_flum3.exe in BitNode docs (#2839) (@catloversg)	- BitNodeのドキュメントに b1t_flum3.exe の説明を追加しました。 (#2839) (@catloversg)
+steam302.396	P1	- Clarify ns.singularity.getOwnedSourceFiles (#2880) (@catloversg)	- ns.singularity.getOwnedSourceFiles の説明を明確にしました。 (#2880) (@catloversg)
+steam302.397	P1	- Improve bladeburner docs and use in-game location names for Bladeburner BlackOp descriptions (#2910) (@E9cipher)	- Bladeburnerのドキュメントを改善し、ブラックオプスの説明にゲーム内の地名を使いました。 (#2910) (@E9cipher)
+steam302.398	P1	- Rename DividendTax to TributeModifier in docs (#2934) (@hexagonrecursion)	- ドキュメント内の DividendTax を TributeModifier に変更しました。 (#2934) (@hexagonrecursion)
+steam302.399	P1	- Fix formula in corporation docs (#2947) (@neutrino1911)	- 企業経営のドキュメントの数式を修正しました。 (#2947) (@neutrino1911)
+steam302.400	P1	- Clarify ns.corporation.limitMaterialProduction() (#2953) (@hexagonrecursion)	- ns.corporation.limitMaterialProduction() の説明を明確にしました。 (#2953) (@hexagonrecursion)
+steam302.401	P1	- Explain how production scales due to insufficient storage space (#2974) (@catloversg)	- 保管スペースが不足した場合に生産量がどう調整されるかを説明しました。 (#2974) (@catloversg)
+steam302.402	P1	- Clarify ns.singularity.softReset and soft reset button tooltip (#2999) (@branchtheory)	- ns.singularity.softReset の説明とソフトリセットボタンのツールチップを分かりやすくしました。 (#2999) (@branchtheory)
+steam302.403	P1	- Clarify grafting prerequisite and entropy rules (#3049) (@branchtheory)	- 移植の前提条件とエントロピーのルールを明確にしました。 (#3049) (@branchtheory)
+steam302.404	P1	- Add more docs to Stanek's Fragment and ActiveFragment (#3158) (@VashCowaii)	- Stanekの Fragment と ActiveFragment の説明を充実させました。 (#3158) (@VashCowaii)
+steam302.405	P1	- Expand intelligence documentation (#3174) (@VashCowaii)	- 知力のドキュメントを拡充しました。 (#3174) (@VashCowaii)
+steam302.406	P1	- Improve spoiler warnings on endgame API namespaces (#3216) (@VariableVixen)	- ゲーム終盤のAPI名前空間に付けたネタバレ注意の表示を改善しました。 (#3216) (@VariableVixen)
+steam302.407	P1	- Clarify which servers can be connected to via "connect" CLI and API (#3242) (@catloversg)	- connect コマンドとAPIで接続できるサーバーの条件を明確にしました。 (#3242) (@catloversg)
+steam302.408	P1	### CODEBASE/REFACTOR/WORKFLOW/JEST/TOOL/DEPS	### 開発環境・コード整理・テスト・依存関係
+steam302.409	P1	- Update dependencies (#2785) (@catloversg)	- 依存パッケージを更新しました。 (#2785) (@catloversg)
+steam302.410	P1	- Update swc (#2794) (@catloversg)	- swc を更新しました。 (#2794) (@catloversg)
+steam302.411	P1	- DEVMENU: Add tool to set SF12 level (#2814) (@catloversg)	- 開発者メニューにSF12のレベルを設定するツールを追加しました。 (#2814) (@catloversg)
+steam302.412	P1	- Wrap BitNode SF text into a reusable function and edit BN8's description (#2841) (@E9cipher)	- BitNodeのソースファイルの説明を再利用できる関数にまとめ、BN8の説明を修正しました。 (#2841) (@E9cipher)
+steam302.413	P1	- Partially revert #2841 (#2844) (@catloversg)	- #2841 の変更を一部取り消しました。 (#2844) (@catloversg)
+steam302.414	P1	- Replace expr-eval with expr-eval-fork due to security (#2842) (@mctylr-gh)	- セキュリティ上の理由から expr-eval を expr-eval-fork に置き換えました。 (#2842) (@mctylr-gh)
+steam302.415	P1	- Remove weakRef from moduleCache (#2843) (@Sphyxis)	- moduleCache から weakRef を削除しました。 (#2843) (@Sphyxis)
+steam302.416	P1	- Override jsdom version of jest-environment-jsdom and update some other packages (#2856) (@mctylr-gh)	- jest-environment-jsdom が使用する jsdom のバージョンを指定し、ほかのパッケージも一部更新しました。 (#2856) (@mctylr-gh)
+steam302.417	P1	- Replace Terminal callbacks with Promises and restructure code (#2537) (@d0sboots)	- ターミナルのコールバックをPromiseに置き換え、コードを整理しました。 (#2537) (@d0sboots)
+steam302.418	P1	- DEVMENU: Initialize dark net data when adding darknet program (#2864) (@catloversg)	- 開発者メニューからdarknet用プログラムを追加したときに、darknetのデータを初期化します。 (#2864) (@catloversg)
+steam302.419	P1	- Remove WorkerScript.code (#2870) (@Sphyxis)	- WorkerScript.code を削除しました。 (#2870) (@Sphyxis)
+steam302.420	P1	- Update @electron/packager (#2882) (@catloversg)	- @electron/packager を更新しました。 (#2882) (@catloversg)
+steam302.421	P1	- Remove duplicate scriptKey (#2878) (@Sphyxis)	- 重複していた scriptKey を削除しました。 (#2878) (@Sphyxis)
+steam302.422	P1	- Follow up to #2882 (#2884) (@catloversg)	- #2882 の変更に追加の調整を加えました。 (#2884) (@catloversg)
+steam302.423	P1	- Remove permanent reference to the saveObject (#2885) (@d0sboots)	- saveObject への参照を常時保持しないようにしました。 (#2885) (@d0sboots)
+steam302.424	P1	- Remove unused loadedFns property in WorkerScript (#2891) (@Sphyxis)	- WorkerScript から未使用の loadedFns プロパティを削除しました。 (#2891) (@Sphyxis)
+steam302.425	P1	- Lazily create atExit on WorkerScripts (#2893) (@Sphyxis)	- WorkerScript の atExit は必要になった時点で作成します。 (#2893) (@Sphyxis)
+steam302.426	P1	- Only create script title when needed (#2877) (@Sphyxis)	- スクリプトのタイトルは必要な場合だけ生成します。 (#2877) (@Sphyxis)
+steam302.427	P1	- Remove unused "output" property, convert "name" and "hostname" properties to getters in WorkerScript (#2890) (@Sphyxis)	- WorkerScript の未使用の output プロパティを削除し、name と hostname をゲッターに変更しました。 (#2890) (@Sphyxis)
+steam302.428	P1	- Configure allowScripts in package.json to prepare for npm v12 (#2895) (@mctylr-gh)	- npm v12に備えて package.json に allowScripts を設定しました。 (#2895) (@mctylr-gh)
+steam302.429	P1	- Convert Electron packaging script to JS (#2901) (@catloversg)	- Electronのパッケージ作成スクリプトをJavaScriptに移行しました。 (#2901) (@catloversg)
+steam302.430	P1	- Flatten Environment properties into WorkerScript (#2896) (@Sphyxis)	- Environment のプロパティを WorkerScript に直接持たせるようにしました。 (#2896) (@Sphyxis)
+steam302.431	P1	- Follow up to #2864 (#2914) (@catloversg)	- #2864 の変更に追加の調整を加えました。 (#2914) (@catloversg)
+steam302.432	P1	- Removed horizontal mirroring for IPvGo (#2933) (@Sphyxis)	- IPvGoの左右反転処理を削除しました。 (#2933) (@Sphyxis)
+steam302.433	P1	- Rename an incorrect variable name, remove unused properties in Material and Product (#2925) (@hexagonrecursion)	- 誤った変数名を修正し、Material と Product から未使用のプロパティを削除しました。 (#2925) (@hexagonrecursion)
+steam302.434	P1	- Remove optional filename parameter when generating contracts (#2935) (@catloversg)	- 契約の生成処理から省略可能なファイル名引数を削除しました。 (#2935) (@catloversg)
+steam302.435	P1	- Add more tests for material production limit (#2967) (@catloversg)	- 資材の生産上限に関するテストを追加しました。 (#2967) (@catloversg)
+steam302.436	P1	- Improve CONTRIBUTING and README (#2959) (@E9cipher)	- CONTRIBUTING と README を改善しました。 (#2959) (@E9cipher)
+steam302.437	P1	- Refactor Corporation and Gang dev tools (#2988) (@catloversg)	- 企業経営とギャングの開発ツールを整理しました。 (#2988) (@catloversg)
+steam302.438	P1	- Remove .script tests (#2983) (@hexagonrecursion)	- .script のテストを削除しました。 (#2983) (@hexagonrecursion)
+steam302.439	P1	- Update parameter name and comment in WHRNG constructor (#3001) (@catloversg)	- WHRNG のコンストラクターの引数名とコメントを更新しました。 (#3001) (@catloversg)
+steam302.440	P1	- DEVMENU: Disable accordions instead of not displaying them (#2985) (@E9cipher)	- 開発者メニューで使えない折りたたみ項目は、無効な状態で表示します。 (#2985) (@E9cipher)
+steam302.441	P1	- Delete unused src/ThirdParty/JSInterpreter.js (#3019) (@hexagonrecursion)	- 未使用の src/ThirdParty/JSInterpreter.js を削除しました。 (#3019) (@hexagonrecursion)
+steam302.442	P1	- Uncurry netscript InternalAPI (#2919) (@d0sboots)	- Netscriptの InternalAPI のカリー化を解除しました。 (#2919) (@d0sboots)
+steam302.443	P1	- Use population helper functions in random Bladeburner events (#3032) (@gmcew)	- Bladeburnerのランダムイベントで人口関連の補助関数を使うようにしました。 (#3032) (@gmcew)
+steam302.444	P1	- Add type checking task (#3053) (@catloversg)	- 型チェック用のタスクを追加しました。 (#3053) (@catloversg)
+steam302.445	P1	- Add GitHub issue templates (#3052) (@catloversg)	- GitHubのIssueテンプレートを追加しました。 (#3052) (@catloversg)
+steam302.446	P1	- Delete .readthedocs.yaml (#3073) (@E9cipher)	- .readthedocs.yaml を削除しました。 (#3073) (@E9cipher)
+steam302.447	P1	- Refactor tutorial styling code (#3081) (@branchtheory)	- チュートリアルのスタイルを指定するコードを整理しました。 (#3081) (@branchtheory)
+steam302.448	P1	- Add tests for save/load system (#3088) (@catloversg)	- セーブとロードのテストを追加しました。 (#3088) (@catloversg)
+steam302.449	P1	- Remove multiple OS selection from bug report template (#3077) (@E9cipher)	- 不具合報告テンプレートでOSの複数選択を廃止しました。 (#3077) (@E9cipher)
+steam302.450	P1	- Reduce redundant reviver references (#3022) (@d0sboots)	- 復元処理で使う reviver への重複した参照を減らしました。 (#3022) (@d0sboots)
+steam302.451	P1	- Update bug report template (#3108) (@catloversg)	- 不具合報告テンプレートを更新しました。 (#3108) (@catloversg)
+steam302.452	P1	- Add typecheck to CONTRIBUTING (#3111) (@E9cipher)	- CONTRIBUTING に型チェックの手順を追加しました。 (#3111) (@E9cipher)
+steam302.453	P1	- Mention not to force-push in CONTRIBUTING (#3117) (@E9cipher)	- 強制プッシュを避けるよう CONTRIBUTING に明記しました。 (#3117) (@E9cipher)
+steam302.454	P1	- Use ListItemButton instead of deprecated ListItem button (#3097) (@catloversg)	- 非推奨の ListItem の button 指定を ListItemButton に置き換えました。 (#3097) (@catloversg)
+steam302.455	P1	- Change Object.freeze usages and update comments (#3096) (@catloversg)	- Object.freeze の使い方を変更し、コメントを更新しました。 (#3096) (@catloversg)
+steam302.456	P1	- Add tests for multiplier calculation (#3093) (@catloversg)	- 倍率計算のテストを追加しました。 (#3093) (@catloversg)
+steam302.457	P1	- Change Aug impl for greater sanity (#2992) (@d0sboots)	- オーグメンテーションの実装を分かりやすく整理しました。 (#2992) (@d0sboots)
+steam302.458	P1	- Use a config key to set the Discord URL (#3127) (@kegpoison)	- DiscordのURLを設定項目から指定できるようにしました。 (#3127) (@kegpoison)
+steam302.459	P1	- Refactor header of Sleeve stats table (#3083) (@branchtheory)	- スリーブのステータス表の見出し部分を整理しました。 (#3083) (@branchtheory)
+steam302.460	P1	- Reorder code and comments of offline production calculation (#3154) (@branchtheory)	- オフライン中の生産量を計算するコードとコメントの順序を見直しました。 (#3154) (@branchtheory)
+steam302.461	P1	- Update Electron (#3200) (@catloversg)	- Electronを更新しました。 (#3200) (@catloversg)
+steam302.462	P1	- Update dev dependencies (#3201) (@catloversg)	- 開発用の依存パッケージを更新しました。 (#3201) (@catloversg)
+steam302.463	P1	- Move Router object out of GameRoot to prevent every file that navigates from importing every game UI element on load (#3204) (@ficocelliguy)	- 画面遷移を行う各ファイルが読み込み時にゲームの全UI要素を取り込まずに済むよう、Router を GameRoot から分離しました。 (#3204) (@ficocelliguy)
+steam302.464	P1	- Lazily build Go tutorial examples to prevent go methods from being called before initialization (#3203) (@ficocelliguy)	- 初期化前に囲碁のメソッドが呼び出されないよう、囲碁チュートリアルの例は必要になった時点で生成します。 (#3203) (@ficocelliguy)
+steam302.465	P1	- Extract faction invite checks, game cycle events, and netscript ports objects into more focused scopes (#3205) (@ficocelliguy)	- 派閥への招待判定、ゲームサイクルのイベント、Netscriptのポートオブジェクトを、それぞれ必要な範囲に分離しました。 (#3205) (@ficocelliguy)
+steam302.466	P1	- Improve typecheck task (#3209) (@catloversg)	- 型チェックのタスクを改善しました。 (#3209) (@catloversg)
+steam302.467	P1	- Instruct contributors to use "npm ci" instead of "npm install" (#3215) (@catloversg)	- 開発参加者向けの案内を npm install から npm ci に変更しました。 (#3215) (@catloversg)
+steam302.468	P1	- Update comment of getMaxRep (#3208) (@catloversg)	- getMaxRep のコメントを更新しました。 (#3208) (@catloversg)
+steam302.469	P1	- Upgrade to TypeScript 6 (#3227) (@catloversg)	- TypeScript 6に更新しました。 (#3227) (@catloversg)
+steam302.470	P1	- DEVMENU: Disconnect hacknet servers from home before removing them (#3237) (@catloversg)	- 開発者メニューでHacknet Serverを削除する前に、homeとの接続を切るようにしました。 (#3237) (@catloversg)
+steam302.471	P1	- Add type utilities for NS API type validation (#3235) (@catloversg)	- NS APIの型を検証するためのユーティリティ型を追加しました。 (#3235) (@catloversg)
+steam302.472	P1	- ELECTRON: Remove wrong initialization of backgroundThrottling option (#3243) (@catloversg)	- Electron版で backgroundThrottling オプションの誤った初期化処理を削除しました。 (#3243) (@catloversg)
+steam302.473	P1	- Update Electron (#3263) (@catloversg)	- Electronを更新しました。 (#3263) (@catloversg)

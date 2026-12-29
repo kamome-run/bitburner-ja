@@ -2,6 +2,8 @@
 
 0.3.0で追加した `translations/achievement-reference.json`、対応する実績の日本語訳、`translations/maps.json`の原作AA・都市位置・名称は、Bitburner v3.0.1の文章・地図に由来します。実績の参照元は同タグの `src/Achievements/AchievementData.json`（収録データのsource欄を参照）、地図は `src/ui/React/WorldMap.tsx` です。原作のApache License 2.0 with Commons Clauseを適用し、著作権表示と全文を下記および `licenses/Bitburner.txt` に保持します。世界の陸地を概略化し、街の道路記号を図形化し、日本語の分類・凡例を追加しています。フォントや原作のゲームバンドルは配布しません。
 
+`translations/steam302.tsv` と生成した翻訳リソースには、Bitburner v3.0.2 の画面テキスト、更新履歴を整理して日本語に翻訳したものが含まれます。原作者と各変更の貢献者に帰属し、下記の原作ライセンスが適用されます。
+
 ## Bitburner
 
 Copyright 2022 Daniel Y Xie. Additional contributions by the Bitburner contributors.
