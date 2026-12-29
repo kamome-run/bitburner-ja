@@ -6,9 +6,8 @@
   const editorHintText = new Set(BITBURNER_JA_ENTRIES.filter(e => e.id.startsWith('editorHint.')).map(e => BitburnerJaCore.normalize(e.en)));
   const original = new WeakMap();
   const originalAttributes = new WeakMap();
-  const storageKey = 'bitburner-ja.locale.v1';
-  let locale = 'ja';
-  try { locale = localStorage.getItem(storageKey) === 'en' ? 'en' : 'ja'; } catch { /* storage may be disabled */ }
+  const bindGameLocale = connectGameLocale(globalThis.webpackChunkbitburner);
+  let locale;
   const protectedSelector = 'script,style,pre,code,kbd,samp,input,textarea,select,[contenteditable],.monaco-editor,.monaco-hover,#terminal,[data-bitburner-ja], [data-ja-preserve]';
   const isTutorialExit = button => /^(Exit Tutorial|Finish Tutorial|チュートリアルを終了|チュートリアルを完了)$/u.test(button.textContent.trim());
   function isTutorialOverview(region) {
@@ -63,8 +62,8 @@
   }
   function observe() { observer.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'title'] }); }
   function setLocale(next) {
-    locale = next === 'en' ? 'en' : 'ja';
-    try { localStorage.setItem(storageKey, locale); } catch { /* no save data access */ }
+    if (locale === next) return;
+    locale = next;
     observer.disconnect();
     document.documentElement.lang = locale;
     visit(document.body);
@@ -81,7 +80,6 @@
     control = document.createElement('button');
     control.type = 'button';
     control.dataset.bitburnerJa = 'locale';
-    control.addEventListener('click', () => setLocale(locale === 'ja' ? 'en' : 'ja'));
     document.body.appendChild(control);
     observer = new MutationObserver(records => {
       observer.disconnect();
@@ -101,10 +99,25 @@
       observe();
       if(mapsChanged)maps?.schedule();
     });
-    help = BitburnerJaHelpUI.mount({ document, catalog: BITBURNER_JA_HELP, getLocale: () => locale, toggleLocale: () => setLocale(locale === 'ja' ? 'en' : 'ja') });
+    let toggleLocale;
+    if (bindGameLocale) {
+      toggleLocale = bindGameLocale(setLocale);
+    } else {
+      // The standalone previews have no game settings or save file.
+      const storageKey = 'bitburner-ja.locale.v1';
+      let initial = 'ja';
+      try { if (localStorage.getItem(storageKey) === 'en') initial = 'en'; } catch { /* storage may be disabled */ }
+      setLocale(initial);
+      toggleLocale = () => {
+        setLocale(locale === 'ja' ? 'en' : 'ja');
+        try { localStorage.setItem(storageKey, locale); } catch { /* storage may be disabled */ }
+      };
+    }
+    control.addEventListener('click', toggleLocale);
+    help = BitburnerJaHelpUI.mount({ document, catalog: BITBURNER_JA_HELP, getLocale: () => locale, toggleLocale });
     maps = BitburnerJaMapsUI.mount({ document, catalog: BITBURNER_JA_MAPS, getLocale: () => locale });
-    setLocale(locale);
+    maps.refresh();
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+  if (document.readyState === 'loading' || (bindGameLocale && document.readyState === 'interactive')) document.addEventListener('DOMContentLoaded', start, { once: true });
   else start();
 })();
