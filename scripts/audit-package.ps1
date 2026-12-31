@@ -4,7 +4,7 @@ Set-StrictMode -Version Latest
 $base = Split-Path $PSScriptRoot -Parent
 if (-not $ZipPath) {
     $version = (Get-Content -LiteralPath (Join-Path $base 'package.json') -Raw | ConvertFrom-Json).version
-    $ZipPath = Join-Path $base ('release/bitburner-ja-' + $version + '-preview.zip')
+    $ZipPath = Join-Path $base ('release/bitburner-ja-' + $version + '.zip')
 }
 $zipFull = [IO.Path]::GetFullPath($ZipPath)
 $expected = ((Get-Content -LiteralPath ($zipFull + '.sha256') -Raw) -split '\s+')[0]

@@ -32,7 +32,7 @@ try {
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $version = (Get-Content -LiteralPath (Join-Path $base 'package.json') -Raw | ConvertFrom-Json).version
     if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid package version.' }
-    $zip = Join-Path $release ('bitburner-ja-' + $version + '-preview.zip')
+    $zip = Join-Path $release ('bitburner-ja-' + $version + '.zip')
     if (Test-Path -LiteralPath $zip) { throw "ZIP already exists; rename it before generating a new candidate: $zip" }
     [IO.Compression.ZipFile]::CreateFromDirectory($stageRoot, $zip, [IO.Compression.CompressionLevel]::Optimal, $false)
     $hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()

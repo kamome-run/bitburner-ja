@@ -2,7 +2,7 @@
   "name": "bitburner-ja",
   "version": "0.6.1",
   "private": true,
-  "description": "Steam Windows Bitburner 3.0.2 Japanese localization preview",
+  "description": "Steam Windows Bitburner 3.0.2 Japanese localization patch",
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test tests/*.test.mjs",
