@@ -56,12 +56,12 @@ function Invoke-ArchivePatch($Action, $Root, $Profile, $PayloadPath) {
     if ($acf -notmatch '"appid"\s+"1812820"' -or $acf -notmatch '"buildid"\s+"27027206"' -or
         (Get-Sha (Get-ChildPath $Root 'bitburner.exe')) -ne $Profile.hashes.'bitburner.exe') { throw 'Expected Windows Steam 3.0.2 build 27027206.' }
     $current = Get-Sha $archive
-    if ($current -notin @($original, $patched, $Profile.upgradeFromSha256)) { throw 'Unknown app.asar. Steam update or another mod detected.' }
+    if ($current -notin @($original, $patched) -and $current -notin $Profile.upgradeFromSha256) { throw 'Unknown app.asar. Steam update or another mod detected.' }
     if ((Test-Path -LiteralPath $backup) -and (Get-Sha $backup) -ne $original) { throw 'Backup hash mismatch.' }
     if ($current -ne $original -and !(Test-Path -LiteralPath $backup)) { throw 'Original archive backup missing. Use Steam file verification.' }
     if ($Action -eq 'status') {
         if ($current -eq $patched) { return 'Applied' }
-        if ($current -eq $Profile.upgradeFromSha256) { return 'Compatible (upgrade available)' }
+        if ($current -in $Profile.upgradeFromSha256) { return 'Compatible (upgrade available)' }
         return 'Compatible (not applied)'
     }
     Assert-Stopped
