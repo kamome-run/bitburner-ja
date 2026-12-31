@@ -1,7 +1,8 @@
 /* Display-only preview adapter. Text nodes are never replaced as DOM objects. */
 (() => {
   'use strict';
-  const translator = BitburnerJaCore.createTranslator(BITBURNER_JA_ENTRIES);
+  const translator = BitburnerJaCore.createTranslator(BITBURNER_JA_ENTRIES.filter(e => !e.id.startsWith('offline.')));
+  const offline = BitburnerJaCore.createTranslator(BITBURNER_JA_ENTRIES.filter(e => e.id.startsWith('offline.')));
   const tutorialText = new Set(BITBURNER_JA_ENTRIES.filter(e => e.id.startsWith('tutorial.')).map(e => BitburnerJaCore.normalize(e.en)));
   const editorHintText = new Set(BITBURNER_JA_ENTRIES.filter(e => e.id.startsWith('editorHint.')).map(e => BitburnerJaCore.normalize(e.en)));
   const original = new WeakMap();
@@ -21,6 +22,23 @@
   }
   let observer;
   let maps;
+  // React splits the heading into three text nodes and renders amounts in spans.
+  // Match the heading before translating short fragments such as "You gained".
+  function offlineText(element, source) {
+    if (locale !== 'ja' || !element.closest('.MuiModal-root')) return;
+    const list = element.closest('ul');
+    const heading = list ? list.previousElementSibling : element;
+    if (!heading || heading.nextElementSibling?.tagName !== 'UL') return;
+    const title = heading.textContent;
+    if (!title.startsWith('Offline for ') && !title.startsWith(offline.t('offline.elapsed'))) return;
+    if (list) return offline.has(source) ? offline.text(source.trim(), locale) : undefined;
+    const duration = /^(?:Offline for )?((?:\d+ days? )?(?:\d+ hours? )?(?:\d+ minutes? )?\d+ seconds?)(?:\. While you were offline:)?$/u.exec(source);
+    if (!duration) return offline.has(source) ? offline.text(source.trim(), locale) : undefined;
+    const units = { day: '日', hour: '時間', minute: '分', second: '秒' };
+    const elapsed = duration[1].replace(/ (day|hour|minute|second)s? ?/gu, (_, unit) => units[unit]);
+    return (source.startsWith('Offline') ? offline.t('offline.elapsed') : '') + elapsed +
+      (source.endsWith(':') ? offline.t('offline.summary') : '');
+  }
   function renderText(node) {
     if (!node.parentElement || isProtected(node.parentElement)) return;
     const previous = original.get(node);
@@ -31,7 +49,7 @@
       const panel = node.parentElement.closest('.MuiPaper-root');
       if (!panel || ![...panel.querySelectorAll('button')].some(isTutorialExit)) return;
     }
-    const display = translator.text(source, locale);
+    const display = offlineText(node.parentElement, source) ?? translator.text(source, locale);
     if (display !== node.data) node.data = display;
     original.set(node, { source, display });
   }
