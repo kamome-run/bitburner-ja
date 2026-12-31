@@ -65,4 +65,6 @@ Steam Build ID、package.json、Constants、Electron、公式タグを個別に�
 
 同名のZIPが既にある場合は上書きしません。前のZIPと対応するsha256ファイルを別名で保管してから作り直してください。
 
+GitHub Releases に公開するときは、`docs/RELEASE_NOTES.md` を前回の公開版からの変更に合わせて更新します。承認を得たうえで、`main` に取り込むコミットのメッセージに `[release-<バージョン>-preview]` を含めます。バージョンが `package.json` と一致すると、GitHub Actions が Windows で検査した ZIP と SHA-256 ファイルをプレリリースとして公開し、両方を再ダウンロードして照合します。
+
 独自コードはMIT、原文・翻訳には原作ライセンスが適用されます。原作の著作権・ライセンス表示は保持してください。
