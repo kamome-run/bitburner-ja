@@ -1,8 +1,8 @@
-# Bitburner JA 0.6.0 Preview
+# Bitburner JA 0.6.1 Preview
 
 Unofficial Japanese display patch for Windows Steam Bitburner 3.0.2, build 27027206 only.
 
-These instructions cover `bitburner-ja-0.6.0-preview.zip`. [View releases](https://github.com/kamome-run/bitburner-ja/releases). Export your save, close the game, extract all files and open Start.cmd. Choose 1 to check compatibility and 2 to apply or upgrade from 0.4.0 or 0.5.0. Press Enter at the folder prompt to detect Steam. Keep the backup in .bitburner-ja-backup. Allow 300 MB free space. OneDrive users should keep all extracted files available locally.
+These instructions cover `bitburner-ja-0.6.1-preview.zip`. [View releases](https://github.com/kamome-run/bitburner-ja/releases). Export your save, close the game, extract all files and open Start.cmd. Choose 1 to check compatibility and 2 to apply or upgrade from 0.4.0, 0.5.0 or 0.6.0. Press Enter at the folder prompt to detect Steam. Keep the backup in .bitburner-ja-backup. Allow 300 MB free space. OneDrive users should keep all extracted files available locally.
 
 When exactly one compatible installation is detected, choose 5 to launch normally or 6 to stop all scripts at startup for this launch only (`--no-scripts`). Close the game first.
 
