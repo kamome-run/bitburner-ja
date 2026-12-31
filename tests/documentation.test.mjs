@@ -4,6 +4,14 @@ import { createRequire } from 'node:module';
 import { loadDocumentation, validateDocumentation } from '../scripts/documentation-catalog.mjs';
 const { installJapaneseDocs, translateDocumentation } = createRequire(import.meta.url)('../runtime/documentation.js');
 
+test('tool directory keeps the original viteburner name and link', () => {
+  const link = '[viteburner](https://github.com/Tanimodori/viteburner)';
+  const docs = loadDocumentation();
+  const source = Object.keys(docs).find(line => line.includes(link));
+  assert.ok(source && docs[source].includes(link));
+  assert.match(docs[source], /Bitburner/u);
+});
+
 test('documentation keeps code, display math, indentation, whitespace and unknown text', () => {
   const blocks = ['```js', 'Example', '```', '$$', 'Example', '$$', '~~~', 'Example', '~~~'];
   const source = ['  Example  ', ...blocks, 'Unlisted'].join('\r\n');

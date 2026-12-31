@@ -2,6 +2,7 @@
 
 | 英語 | 日本語・方針 |
 | --- | --- |
+| Bitburner / viteburner | ゲーム名と外部ツール名。リンクの表示名も含めて英字表記を保持 |
 | script | スクリプト |
 | script editor | スクリプトエディター |
 | terminal | ターミナル |
