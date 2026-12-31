@@ -124,7 +124,7 @@ test('Steam Locale controls translation on initial load, menu changes, save relo
   assert.equal(button('help-open'), undefined);
   assert.equal(button('locale'), undefined);
   assert.equal(pages['en/index.md'], '# ドキュメント');
-  assert.equal(pages['nsDoc/bitburner.ns.md'], '## NS interface');
+  assert.equal(pages['nsDoc/bitburner.ns.md'], '## NS インターフェース');
   assert.equal(button('maps-open').textContent, '見やすい地図');
   const save = JSON.stringify(game);
   select.props.onChange('en');
