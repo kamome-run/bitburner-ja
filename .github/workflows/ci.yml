@@ -5,6 +5,8 @@ permissions:
 jobs:
   windows:
     runs-on: windows-latest
+    outputs:
+      version: ${{ steps.package.outputs.version }}
     defaults:
       run:
         shell: cmd
@@ -19,39 +21,46 @@ jobs:
       - run: git diff --exit-code -- dist translations/keys.d.ts
       - run: npm.cmd run release
       - run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/audit-package.ps1
+      - id: package
+        run: node -p "'version=' + require('./package.json').version" >> "%GITHUB_OUTPUT%"
       - uses: actions/upload-artifact@v4
         with:
           name: bitburner-ja-preview
-          path: release/*.zip
+          path: |
+            release/*.zip
+            release/*.zip.sha256
           if-no-files-found: error
   publish:
     needs: windows
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[release-0.5.0-preview]')
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      contains(github.event.head_commit.message, format('[release-{0}-preview]', needs.windows.outputs.version))
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
           name: bitburner-ja-preview
+          path: release
       - name: Publish the audited Windows ZIP
+        working-directory: release
         env:
           GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.windows.outputs.version }}
         run: |
-          zip=bitburner-ja-0.5.0-preview.zip
-          tag=v0.5.0-preview
+          zip="bitburner-ja-$VERSION-preview.zip"
+          tag="v$VERSION-preview"
+          sha256sum --check "$zip.sha256"
           digest=$(sha256sum "$zip" | cut -d' ' -f1)
-          cat > notes.md <<EOF
-          Windows Steam 版 Bitburner 3.0.2（Build 27027206）専用の非公式日本語化パッチです。
-
-          **[日本語化パッチをダウンロード](https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/$zip)**
-
-          ゲームを終了し、ZIP をすべて展開して Start.cmd を開いてください。1 で互換性を確認し、2 で適用、3 で元に戻せます。
-          適用後に Options → Numeric Display → Locale で ja を選び、ゲームをセーブしてください。実ゲームの起動・Steam 連携は未確認です。
-
-          SHA-256 \`$digest\`
-          EOF
-          gh release create "$tag" "$zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
-            --title "Bitburner JA 0.5.0 Preview（Steam 3.0.2 用）" --notes-file notes.md
-          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$zip" --dir downloaded
+          printf '**[日本語化パッチをダウンロード](https://github.com/%s/releases/download/%s/%s)**\n\n' "$GITHUB_REPOSITORY" "$tag" "$zip" > notes.md
+          cat ../docs/RELEASE_NOTES.md >> notes.md
+          printf '\nSHA-256 `%s`\n' "$digest" >> notes.md
+          gh release create "$tag" "$zip" "$zip.sha256" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Bitburner JA $VERSION Preview（Steam 3.0.2 用）" --notes-file notes.md
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$zip" --pattern "$zip.sha256" --dir downloaded
           cmp "$zip" "downloaded/$zip"
+          cmp "$zip.sha256" "downloaded/$zip.sha256"
