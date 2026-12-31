@@ -1,8 +1,10 @@
-# Bitburner JA 0.6.1 Preview
+# Bitburner JA 0.6.1
 
 Windows Steam 版 **Bitburner 3.0.2（Build 27027206）** 用の非公式日本語化パッチです。
 
-[リリース一覧](https://github.com/kamome-run/bitburner-ja/releases) ・ この手順は `bitburner-ja-0.6.1-preview.zip` 用です。
+[正式版をダウンロード（ZIP）](https://github.com/kamome-run/bitburner-ja/releases/download/v0.6.1/bitburner-ja-0.6.1.zip) ・ [リリース一覧](https://github.com/kamome-run/bitburner-ja/releases)
+
+**0.6.1 Preview を適用済みの方は再適用不要です。** ゲームに適用する内容は同じです。起動メニューや解除には正式版の ZIP を展開して使えます。
 
 ## 使い方
 
@@ -36,7 +38,7 @@ Windows Steam 版 **Bitburner 3.0.2（Build 27027206）** 用の非公式日本�
 
 **ドキュメント** を開くと、ゲーム内ガイド67ページと NS API リファレンス1,576ページの見出しや説明に訳文が表示されます。API のポップアップにも同じ訳文を使います。関数名、コード例、リンク先は原文を保持します。全ページに訳文がありますが、英語のままの箇所や機械翻訳による誤訳が残っています。原文を確認するには Locale を切り替えてページを開き直してください。旧版の右上の言語ボタンと「日本語ヘルプ」（エラー解説を含む）は廃止しました。
 
-Steam ファイルのコピーで適用・復元を確認しました。実ゲームの起動、各画面の表示、セーブと Steam 連携は未確認です。
+Steam ファイルのコピーで適用・復元を確認しました。0.6.1 Preview の利用者から、実ゲームでの表示、セーブ、Steam 連携が正常に動作したとの報告を受けています。
 
 ## 開発
 

@@ -1,5 +1,5 @@
 ﻿$ErrorActionPreference = 'Stop'
-Write-Host 'Bitburner JA 0.6.1 preview / Windows Steam 3.0.2'
+Write-Host 'Bitburner JA 0.6.1 / Windows Steam 3.0.2'
 Write-Host '1 互換性を確認（Check）   2 パッチを適用・更新（Apply）'
 Write-Host '3 パッチを解除（Remove） 4 バックアップから復元（Recover）'
 Write-Host '5 Bitburner を通常起動'

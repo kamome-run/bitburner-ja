@@ -1,4 +1,4 @@
-name: Preview validation
+name: Release validation
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -25,7 +25,7 @@ jobs:
         run: node -p "'version=' + require('./package.json').version" >> "%GITHUB_OUTPUT%"
       - uses: actions/upload-artifact@v4
         with:
-          name: bitburner-ja-preview
+          name: bitburner-ja
           path: |
             release/*.zip
             release/*.zip.sha256
@@ -34,7 +34,7 @@ jobs:
     needs: windows
     if: >-
       github.event_name == 'push' && github.ref == 'refs/heads/main' &&
-      contains(github.event.head_commit.message, format('[release-{0}-preview]', needs.windows.outputs.version))
+      contains(github.event.head_commit.message, format('[release-{0}]', needs.windows.outputs.version))
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -44,7 +44,7 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          name: bitburner-ja-preview
+          name: bitburner-ja
           path: release
       - name: Publish the audited Windows ZIP
         working-directory: release
@@ -52,15 +52,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.windows.outputs.version }}
         run: |
-          zip="bitburner-ja-$VERSION-preview.zip"
-          tag="v$VERSION-preview"
+          zip="bitburner-ja-$VERSION.zip"
+          tag="v$VERSION"
           sha256sum --check "$zip.sha256"
           digest=$(sha256sum "$zip" | cut -d' ' -f1)
           printf '**[日本語化パッチをダウンロード](https://github.com/%s/releases/download/%s/%s)**\n\n' "$GITHUB_REPOSITORY" "$tag" "$zip" > notes.md
           cat ../docs/RELEASE_NOTES.md >> notes.md
           printf '\nSHA-256 `%s`\n' "$digest" >> notes.md
-          gh release create "$tag" "$zip" "$zip.sha256" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
-            --title "Bitburner JA $VERSION Preview（Steam 3.0.2 用）" --notes-file notes.md
+          gh release create "$tag" "$zip" "$zip.sha256" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
+            --title "Bitburner JA $VERSION（Steam 3.0.2 用）" --notes-file notes.md
           gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$zip" --pattern "$zip.sha256" --dir downloaded
           cmp "$zip" "downloaded/$zip"
           cmp "$zip.sha256" "downloaded/$zip.sha256"
