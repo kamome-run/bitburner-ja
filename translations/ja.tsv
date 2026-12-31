@@ -49,6 +49,14 @@ ui.refresh	P1	Refresh	更新
 ui.reputation	P1	Reputation	評判
 ui.favor	P1	Favor	好感度
 ui.money	P1	Money	所持金
+overview.hp	P1	HP	体力
+overview.hack	P1	Hack	ハッキング
+overview.str	P1	Str	筋力
+overview.def	P1	Def	防御力
+overview.dex	P1	Dex	器用さ
+overview.agi	P1	Agi	敏捷性
+overview.cha	P1	Cha	カリスマ
+overview.int	P1	Int	知能
 offline.elapsed	P1	Offline for	オフライン時間：
 offline.summary	P1	. While you were offline:	　その間の成果
 offline.scripts	P1	Your scripts generated	スクリプトの収入：

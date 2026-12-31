@@ -1,7 +1,8 @@
 /* Display-only preview adapter. Text nodes are never replaced as DOM objects. */
 (() => {
   'use strict';
-  const translator = BitburnerJaCore.createTranslator(BITBURNER_JA_ENTRIES.filter(e => !e.id.startsWith('offline.')));
+  const translator = BitburnerJaCore.createTranslator(BITBURNER_JA_ENTRIES.filter(e => !/^(offline|overview)\./u.test(e.id)));
+  const stats = BitburnerJaCore.createTranslator(BITBURNER_JA_ENTRIES.filter(e => e.id.startsWith('overview.') || e.id === 'ui.money'));
   const offline = BitburnerJaCore.createTranslator(BITBURNER_JA_ENTRIES.filter(e => e.id.startsWith('offline.')));
   const tutorialText = new Set(BITBURNER_JA_ENTRIES.filter(e => e.id.startsWith('tutorial.')).map(e => BitburnerJaCore.normalize(e.en)));
   const editorHintText = new Set(BITBURNER_JA_ENTRIES.filter(e => e.id.startsWith('editorHint.')).map(e => BitburnerJaCore.normalize(e.en)));
@@ -11,14 +12,16 @@
   let locale;
   const protectedSelector = 'script,style,pre,code,kbd,samp,input,textarea,select,[contenteditable],.monaco-editor,.monaco-hover,#terminal,[data-bitburner-ja], [data-ja-preserve]';
   const isTutorialExit = button => /^(Exit Tutorial|Finish Tutorial|チュートリアルを終了|チュートリアルを完了)$/u.test(button.textContent.trim());
+  function isOverview(region) {
+    return [...region.querySelectorAll('button')].some(b => b.getAttribute('aria-label') === 'expand or collapse character overview');
+  }
   function isTutorialOverview(region) {
-    const buttons = [...region.querySelectorAll('button')];
-    return buttons.some(b => b.getAttribute('aria-label') === 'expand or collapse character overview') && buttons.some(isTutorialExit);
+    return isOverview(region) && [...region.querySelectorAll('button')].some(isTutorialExit);
   }
   function isProtected(element) {
     if (element.closest(protectedSelector)) return true;
     const draggable = element.closest('.react-draggable');
-    return Boolean(draggable && !isTutorialOverview(draggable));
+    return Boolean(draggable && !isOverview(draggable));
   }
   let observer;
   let maps;
@@ -44,6 +47,17 @@
     const previous = original.get(node);
     // A new React render may have assigned a new English value to the same node.
     const source = previous && node.data === previous.display ? previous.source : node.data;
+    const region = node.parentElement.closest('.react-draggable');
+    if (region && !isTutorialOverview(region)) {
+      // Custom overview-* hooks, numeric cells and work descriptions are not labels.
+      if (node.parentElement.closest('th[scope="row"]')) {
+        const display = stats.text(source, locale);
+        if (display !== node.data) node.data = display;
+        original.set(node, { source, display });
+        return;
+      }
+      if (!node.parentElement.closest('.drag') || source.trim() !== 'Overview') return;
+    }
     if (editorHintText.has(BitburnerJaCore.normalize(source)) && ![...node.parentElement.querySelectorAll('code')].some(code => code.textContent === 'nano FILENAME')) return;
     if (tutorialText.has(BitburnerJaCore.normalize(source))) {
       const panel = node.parentElement.closest('.MuiPaper-root');
@@ -92,7 +106,7 @@
     document.head.appendChild(style);
     observer = new MutationObserver(records => {
       observer.disconnect();
-      const tutorialRegions = new Set();
+      const overviewRegions = new Set();
       let mapsChanged = false;
       for (const record of records) {
         if (record.type === 'characterData') { renderText(record.target); if(record.target.parentElement?.closest('[data-bitburner-ja-map-host]'))mapsChanged=true; }
@@ -101,10 +115,10 @@
           if(!record.target?.closest?.('[data-bitburner-ja]'))mapsChanged=true;
           for (const node of record.addedNodes) visit(node);
           const region = record.target?.closest?.('.react-draggable');
-          if (region && isTutorialOverview(region)) tutorialRegions.add(region);
+          if (region && isOverview(region)) overviewRegions.add(region);
         }
       }
-      for (const region of tutorialRegions) visit(region);
+      for (const region of overviewRegions) visit(region);
       observe();
       if(mapsChanged)maps?.schedule();
     });
