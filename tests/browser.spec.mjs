@@ -52,7 +52,18 @@ check(heading.textContent==='オフライン時間：8秒　その間の成果',
 check(modal.textContent.includes('スクリプトの収入：$0.000'),'script income');
 check(modal.textContent.includes('Hacknet ノードの産出量：$12.300')&&money===modal.querySelectorAll('span')[1],'Hacknet amount preserved');
 check(modal.textContent.includes('獲得した評判：0.000（所属する各派閥に分配）'),'offline reputation');
+const overview=document.createElement('div');overview.className='react-draggable';
+const names=['HP','Money','Hack','Str','Def','Dex','Agi','Cha','Int'];
+overview.innerHTML='<div class="drag"><p>Overview</p><button aria-label="expand or collapse character overview"></button></div><table>'+
+  names.map(name=>'<tr><th scope="row"><p>'+name+'&nbsp;</p></th><td>1</td><td><p id="overview-'+name.toLowerCase()+'-hook">Stats</p></td></tr>').join('')+'</table>';
+const overviewBefore=overview.textContent;
+const ordinary=document.createElement('p');ordinary.textContent='Hack';
+document.body.append(ordinary,overview);await pause();
+check(overview.querySelector('.drag p').textContent==='キャラクター概要','overview title');
+check([...overview.querySelectorAll('th')].map(th=>th.textContent.trim()).join(',')==='体力,所持金,ハッキング,筋力,防御力,器用さ,敏捷性,カリスマ,知能','overview labels');
+check(ordinary.textContent==='Hack'&&overview.querySelector('#overview-hack-hook').textContent==='Stats','preserve ordinary words and hook content');
 choose('en');await pause();check(label.textContent==='Stats','English restore');
+check(overview.textContent===overviewBefore,'overview English restore');
 check(modal.textContent===before,'offline English restore');
 heading.textContent='Offline for 1 day 2 hours 0 minutes 1 second. While you were offline:';
 check(pages['en/index.md']==='# Documentation','guide English');

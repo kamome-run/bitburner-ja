@@ -24,7 +24,7 @@
 
 `tutorial.*` は誤訳を避けるため、終了ボタンのあるチュートリアルパネル内だけで適用します。`dynamic.saved` はプレースホルダー処理の開発用サンプルで、実ゲームでの使用実績はありません。汎用的すぎる単語を全画面で翻訳しないでください。
 
-Overviewのドラッグ領域は、原作の展開ボタンのaria-labelとチュートリアル終了ボタンの両方で判別します。ログ保護を一括解除しないでください。入力欄はplaceholder/titleだけを翻訳し、valueやaria-labelは変更しません。`editorHint.*`の短い語はnanoの使い方案内に限定します。
+Overview のドラッグ領域は原作の展開ボタンの aria-label で識別します。チュートリアル終了ボタンがないときは見出しと能力値の行見出しだけを翻訳し、スクリプトが書き込む欄やログを保護します。入力欄は placeholder/title だけを翻訳し、value や aria-label は変更しません。`editorHint.*` の短い語は nano の使い方案内に限定します。
 
 ```powershell
 npm.cmd ci --ignore-scripts
