@@ -15,14 +15,10 @@ function connectGameLocale(chunks) {
       function LocaleSelect(props) {
         const React = importModule(react);
         const Select = importModule(select).A;
-        const game = importModule(settings).w;
-        const formats = importModule(numberFormat).WB;
-        const [value, setValue] = React.useState(game.Locale);
-        React.useEffect(() => formats.subscribe(() => setValue(game.Locale)), []);
         const items = React.Children.toArray(props.children);
         const japanese = React.cloneElement(items[0], { key: 'ja', value: 'ja' }, 'ja');
         items.splice(items.findIndex(item => item.props.value === 'lv'), 0, japanese);
-        return React.createElement(Select, { ...props, value }, items);
+        return React.createElement(Select, props, items);
       }
       const pageImport = id => id === select ? { A: LocaleSelect } : importModule(id);
       pageImport.d = importModule.d;
@@ -35,16 +31,10 @@ function connectGameLocale(chunks) {
   return function bind(onChange) {
     const game = load(settings).w;
     const formats = load(numberFormat).WB;
-    let previous = 'en';
-    function sync() {
-      if (game.Locale !== 'ja') previous = game.Locale;
-      onChange(game.Locale === 'ja' ? 'ja' : 'en');
-    }
+    const pages = load(151349).gX;
+    installJapaneseDocs(pages, game, BITBURNER_JA_DOCS);
+    const sync = () => onChange(game.Locale === 'ja' ? 'ja' : 'en');
     formats.subscribe(sync);
     sync();
-    return () => {
-      game.Locale = game.Locale === 'ja' ? previous : 'ja';
-      formats.emit();
-    };
   };
 }

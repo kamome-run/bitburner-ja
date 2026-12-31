@@ -6,6 +6,8 @@ These instructions cover `bitburner-ja-0.6.0-preview.zip`. [View releases](https
 
 When exactly one compatible installation is detected, choose 5 to launch normally or 6 to stop all scripts at startup for this launch only (`--no-scripts`). Close the game first.
 
-Select **Options → Numeric Display → Locale → ja** and save the game. Other locales display English. The language buttons also change the game's Locale, which controls number formatting. Before uninstalling, select your original locale under **設定 → 数値表示 → Locale**, save and quit. Choose 3 or 4 in Start.cmd to restore the original archive.
+Select **Options → Numeric Display → Locale → ja** and save the game. Other locales display English. Locale also controls number formatting. Before uninstalling, select your original locale under **設定 → 数値表示 → Locale**, save and quit. Choose 3 or 4 in Start.cmd to restore the original archive.
+
+Open Documentation for Japanese text across 67 guide pages. Translations include machine-translated passages and may contain errors. Reopen the page after changing Locale to compare with the original. The floating language button and separate help dialog, including its error explanations, have been removed.
 
 This preview adds a Japanese display script to resources/app.asar. Installation and restoration were checked on a copy. Game launch, saves and Steam integration remain unverified. Translation coverage is partial. See [notices](THIRD_PARTY_NOTICES.md), [upstream terms](licenses/Bitburner.txt) and [tool license](LICENSE).
