@@ -1,7 +1,8 @@
 /* Display-only preview adapter. Text nodes are never replaced as DOM objects. */
 (() => {
   'use strict';
-  const translator = BitburnerJaCore.createTranslator(BITBURNER_JA_ENTRIES.filter(e => !/^(offline|overview)\./u.test(e.id)));
+  const translator = BitburnerJaCore.createTranslator(BITBURNER_JA_ENTRIES.filter(e => !/^(offline|overview|startup)\./u.test(e.id)));
+  const startupWarning = BITBURNER_JA_ENTRIES.find(e => e.id === 'startup.skipped');
   const stats = BitburnerJaCore.createTranslator(BITBURNER_JA_ENTRIES.filter(e => e.id.startsWith('overview.') || e.id === 'ui.money'));
   const offline = BitburnerJaCore.createTranslator(BITBURNER_JA_ENTRIES.filter(e => e.id.startsWith('offline.')));
   const tutorialText = new Set(BITBURNER_JA_ENTRIES.filter(e => e.id.startsWith('tutorial.')).map(e => BitburnerJaCore.normalize(e.en)));
@@ -91,12 +92,27 @@
     while (walker.nextNode()) renderText(walker.currentNode);
   }
   function observe() { observer.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'title'] }); }
-  function setLocale(next) {
+  // Keep #terminal protected. Only change the game's warning immediately
+  // below the version banner, never the history or a script's printed text.
+  let startupTerminal;
+  function renderStartupWarning() {
+    const history = startupTerminal?.outputHistory;
+    if (history?.[1]?.color !== 'warn' || history[1].text !== startupWarning.en ||
+        !history[0]?.text?.startsWith('Bitburner v3.0.2 ')) return;
+    const rows = document.getElementById('terminal')?.children;
+    if (rows?.[0]?.textContent !== history[0].text) return;
+    const node = rows[1]?.querySelector('div.MuiTypography-root > span:only-child')?.firstChild;
+    if (node?.nodeType !== 3 || (node.data !== startupWarning.en && node.data !== startupWarning.ja)) return;
+    if (node.data !== startupWarning[locale]) node.data = startupWarning[locale];
+  }
+  function setLocale(next, terminal) {
+    startupTerminal = terminal;
     if (locale === next) return;
     locale = next;
     observer.disconnect();
     document.documentElement.lang = locale;
     visit(document.body);
+    renderStartupWarning();
     maps?.refresh();
     observe();
   }
@@ -119,6 +135,7 @@
         }
       }
       for (const region of overviewRegions) visit(region);
+      if (startupTerminal) renderStartupWarning();
       observe();
       if(mapsChanged)maps?.schedule();
     });
