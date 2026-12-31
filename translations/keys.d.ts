@@ -44,6 +44,7 @@ export type TranslationKey =
   | "ui.kill"
   | "ui.killAll"
   | "ui.stopAtStartup"
+  | "startup.skipped"
   | "ui.stopRunning"
   | "ui.forceKillConfirm"
   | "ui.refresh"

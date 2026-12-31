@@ -33,7 +33,9 @@ function connectGameLocale(chunks) {
     const formats = load(numberFormat).WB;
     const pages = load(151349).gX;
     installJapaneseDocs(pages, game, BITBURNER_JA_DOCS);
-    const sync = () => onChange(game.Locale === 'ja' ? 'ja' : 'en');
+    // The game uses this URL flag for both --no-scripts and ?noScripts.
+    const terminal = globalThis.location?.href.toLowerCase().includes('?noscript') ? load(933138).B : null;
+    const sync = () => onChange(game.Locale === 'ja' ? 'ja' : 'en', terminal);
     formats.subscribe(sync);
     sync();
   };
