@@ -6,6 +6,8 @@
 
 ## Bitburner
 
+`translations/documentation-ja.json` と生成した翻訳リソースには、[Bitburner v3.0.2](https://github.com/bitburner-official/bitburner-src/tree/v3.0.2) のゲーム内ドキュメントから抽出した原文とその日本語訳を含みます。原文を行ごとに整理し、機械翻訳と手作業による翻訳・修正を加えました。原文と派生訳には以下の原作ライセンスが適用されます。
+
 Copyright 2022 Daniel Y Xie. Additional contributions by the Bitburner contributors.
 
 原作：https://github.com/bitburner-official/bitburner-src

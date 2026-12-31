@@ -5,6 +5,7 @@
 ## 構成
 
 - `translations/ja.tsv`：ID、優先度、英語、日本語の4列。UTF-8、1項目1行、タブ区切り。
+- `translations/documentation-ja.json` は Steam 3.0.2 の Markdown の行をキーにした辞書です。前後の空白を除く原文に一致した行を翻訳し、コードブロックと数式ブロックは保持します。インラインコード、リンク先、見出し記号などは `scripts/documentation-catalog.mjs` で照合します。機械翻訳を含むため、金額・単位・用語・改行をまたぐ文章を重点的に確認してください。
 - `translations/patterns.json`：入力の型を限定した動的文章。任意の正規表現・コード評価は追加しない。
 - `translations/maps.json`：原作の都市位置・AA、概略の陸地、英日ラベル。`runtime/maps-*`は元のDOMを残し、選択時だけ元の操作へ渡す。
 - `translations/achievement-reference.json`：原作108実績の参照データ。全達成条件の訳と実バンドルとの一致を検証。
@@ -34,7 +35,7 @@ npm.cmd test
 
 チェックは重複ID・重複英語・列数・日本語の有無・プレースホルダー・バッククォート内コードを検査します。文脈、固有名詞、コードブロック全体の意味、折り返しの適切さを保証しません。翻訳者のレビューと実画面でのQAが必要です。
 
-補助APIについては `scripts/api-catalog.mjs` が対象文書の説明行の欠落、原文ハッシュ、全コードブロック・シグネチャ・インラインコード・リンク先を検査します。`node scripts/verify-reference.mjs <ゲームフォルダー>` で実バンドルとの原文一致を読み取り専用で確認できます。NS.scanの原作例の構文エラーは維持し、両言語の注記と検査を残してください。対象外ページの翻訳率へ加算しません。
+0.5.0 までの補助ヘルプとエラー解説は配布ランタイムから外しました。旧版の参照データとテストは残しています。補助APIについては `scripts/api-catalog.mjs` が対象文書の説明行の欠落、原文ハッシュ、全コードブロック・シグネチャ・インラインコード・リンク先を検査します。NS.scanの原作例の構文エラーは維持し、両言語の注記と検査を残してください。対象外ページの翻訳率へ加算しません。
 
 ヘルプ描画は限定したMarkdownをDOM APIで構築し、innerHTML・eval・任意URLへの自動移動を使用しません。コードブロックは文字列のまま表示します。エラー入力はメモリー内だけで扱い、閉じたときに消去します。ログへの入力保存やテレメトリーを追加しないでください。
 
@@ -54,7 +55,7 @@ Steam Build ID、package.json、Constants、Electron、公式タグを個別に�
 
 ## 検証・配布
 
-`npm.cmd run test:browser` は一時プロファイルのChromiumでフィクスチャを検証します。実ゲームやSteam連携は検証しません。本環境では失敗しており、公開前に別環境で再実行してください。`test-output/ui-preview.png` が生成できた場合でも、それはゲームのスクリーンショットではありません。
+`npm.cmd run test:browser` は一時プロファイルの Chromium でフィクスチャを検証し、`test-output/ui-preview.png` に検証画面を保存します。実ゲームや Steam 連携は検証しません。
 
 `node scripts/verify-copy.mjs <ゲームフォルダー>` は24個の実ファイルのコピーへ適用・解除し、元とコピーのハッシュを検証します。`test-output` と `upstream` は配布しません。
 

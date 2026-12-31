@@ -4,10 +4,11 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
+import { setTimeout as delay } from 'node:timers/promises';
 const root = path.resolve(import.meta.dirname, '..');
 const chrome = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(p => fs.existsSync(p));
-test('Chromium display adapter: language, dynamic DOM, code protection, Unicode layout', { skip: !chrome }, () => {
+test('Chromium display adapter: language, dynamic DOM, code protection, Unicode layout', { skip: !chrome }, async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bbja-browser-'));
   fs.mkdirSync(path.join(root, 'test-output'), { recursive: true });
   const file = path.join(dir, 'fixture.html');
@@ -18,6 +19,16 @@ test('Chromium display adapter: language, dynamic DOM, code protection, Unicode 
 <nav><span id="label">Stats</span><span>Terminal</span><span>Documentation</span><span>Options</span></nav>
 <section class="MuiPaper-root"><p id="welcome">Welcome to Bitburner, a cyberpunk-themed incremental RPG! The game takes place in a dark, dystopian future... The year is 2077...</p><p>This tutorial will show you the basics of the game. You may skip the tutorial at any time.</p><button>Next</button><button>Exit Tutorial</button></section>
 <section><h2>NS.hack()</h2><p>Steal a server's money.</p><pre id="code">export async function main(ns) {\n  await ns.hack("n00dles");\n  ns.tprint("Stats");\n}</pre><code id="inline">Stats</code><input value="Stats"><div contenteditable="true">Stats</div><div id="terminal">Stats</div><div class="react-draggable">Stats</div><p id="ordinary">The</p><p id="unknown">Untranslated text remains in English.</p></section>
+<script>
+const game = {Locale:'ja'};
+let sync;
+const pages = {'en/index.md':'# Documentation'};
+const webpackModules = {301227:{w:game}, 105425:{WB:{subscribe(f){sync=f}}}, 151349:{gX:pages}};
+const load = id => webpackModules[id];
+load.m = {};
+window.webpackChunkbitburner = {push(item){item[2](load)}};
+function choose(value){game.Locale=value;sync()}
+</script>
 <script defer src="${runtime}"></script>
 <script>
 document.addEventListener('DOMContentLoaded',async()=>{
@@ -27,32 +38,74 @@ const label=document.querySelector('#label');const code=document.querySelector('
 check(label.textContent==='ステータス','Japanese initial');check(document.querySelector('#welcome').textContent.includes('ようこそ'),'tutorial');
 for(const s of ['#inline','#terminal','.react-draggable','[contenteditable]'])check(document.querySelector(s).textContent==='Stats','protected '+s);
 check(document.querySelector('input').value==='Stats','input');check(document.querySelector('#ordinary').textContent==='The','tutorial context');
-const control=document.querySelector('[data-bitburner-ja]');control.click();await pause();check(label.textContent==='Stats','English restore');
-check(localStorage.getItem('bitburner-ja.locale.v1')==='en','language persisted');control.click();await pause();
+check(!document.querySelector('[data-bitburner-ja="locale"],[data-bitburner-ja="help-open"]'),'no floating buttons');
+check(pages['en/index.md']==='# ドキュメント','guide Japanese');
+choose('en');await pause();check(label.textContent==='Stats','English restore');
+check(pages['en/index.md']==='# Documentation','guide English');
+choose('ja');await pause();
 label.firstChild.data='Terminal';await pause();check(label.textContent==='ターミナル','updated text');
 const added=document.createElement('p');added.textContent='Parameters';document.body.appendChild(added);await pause();check(added.textContent==='引数','added element');
-control.click();await pause();check(label.textContent==='Terminal','updated original restore');check(added.textContent==='Parameters','added original restore');
-control.click();await pause();check(code.textContent===baseline,'code preserved');check(document.querySelector('#unknown').textContent==='Untranslated text remains in English.','fallback');
+choose('en');await pause();check(label.textContent==='Terminal','updated original restore');check(added.textContent==='Parameters','added original restore');
+choose('ja');await pause();check(code.textContent===baseline,'code preserved');check(document.querySelector('#unknown').textContent==='Untranslated text remains in English.','fallback');
 check(document.documentElement.lang==='ja','lang attribute');check(document.documentElement.scrollWidth<=1280,'viewport width');
-document.querySelector('[data-bitburner-ja="help-open"]').click();await pause();
-let dialog=document.querySelector('#bitburner-ja-help');check(dialog&&dialog.open,'help dialog opens');
-let select=dialog.querySelector('select');check(select.options.length===12,'12 API pages');select.value='NS.scan';select.dispatchEvent(new Event('change'));await pause();
-check(dialog.textContent.includes('構文エラー'),'upstream scan warning');
-Array.from(dialog.querySelectorAll('button')).find(b=>b.textContent==='エラーを調べる').click();await pause();
-let errorInput=dialog.querySelector('textarea');errorInput.value='scan: Invalid host: unknown';errorInput.dispatchEvent(new Event('input'));
-Array.from(dialog.querySelectorAll('button')).find(b=>b.textContent==='説明を表示').click();await pause();
-check(dialog.textContent.includes('対象のホストを見つけられません'),'Japanese error explanation');
-dialog.close();await pause();check(!document.querySelector('#bitburner-ja-help'),'help dialog closes');
 const result=document.createElement('pre');result.id='test-result';result.textContent=errors.length?'FAIL '+JSON.stringify(errors):'PASS all browser checks';document.body.appendChild(result);
 });</script></html>`);
+  // Windows launchers can return before --dump-dom produces any output.
+  // Connect only to the temporary profile's loopback DevTools endpoint.
+  const profile = path.join(dir, 'profile');
+  const child = spawn(chrome, ['--headless', '--no-first-run', '--no-default-browser-check',
+    '--disable-background-networking', '--user-data-dir=' + profile, '--window-size=1280,960',
+    '--remote-debugging-port=0', pathToFileURL(file).href], { windowsHide: true, stdio: 'ignore' });
+  let socket, launchError;
+  child.on('error', error => { launchError = error; });
+  const deadline = Date.now() + 20000;
+  async function until(read) {
+    while (Date.now() < deadline) {
+      if (launchError) throw launchError;
+      const value = await read();
+      if (value) return value;
+      await delay(100);
+    }
+    throw Error('Timed out waiting for ' + read.name);
+  }
   try {
-    const result = spawnSync(chrome, ['--headless', '--disable-gpu', '--in-process-gpu', '--disable-software-rasterizer', '--no-first-run', '--no-default-browser-check', '--disable-background-networking', '--user-data-dir=' + path.join(dir, 'profile'), '--window-size=1280,960', '--virtual-time-budget=3000', '--screenshot=' + path.join(root, 'test-output/ui-preview.png'), '--dump-dom', pathToFileURL(file).href], { encoding: 'utf8', timeout: 30000, windowsHide: true, maxBuffer: 8 * 1024 * 1024 });
-    assert.ifError(result.error);
-    fs.writeFileSync(path.join(root, 'test-output/browser-dom.html'), result.stdout || '');
-    assert.equal(result.status, 0, result.stderr);
-    assert.match(result.stdout, /<pre id="test-result">PASS all browser checks<\/pre>/);
-    assert.ok(fs.statSync(path.join(root, 'test-output/ui-preview.png')).size > 1000);
+    const portFile = path.join(profile, 'DevToolsActivePort');
+    const port = await until(function debugPort() {
+      return fs.existsSync(portFile) && Number(fs.readFileSync(portFile, 'utf8').split('\n')[0]);
+    });
+    const target = await until(async function fixtureTab() {
+      const response = await fetch('http://127.0.0.1:' + port + '/json/list');
+      return (await response.json()).find(tab => tab.url === pathToFileURL(file).href);
+    });
+    socket = new WebSocket(target.webSocketDebuggerUrl);
+    await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
+    let id = 0;
+    function send(method, params = {}) {
+      return new Promise((resolve, reject) => {
+        const timer = setTimeout(() => reject(Error(method + ' timed out')), 5000);
+        socket.onmessage = event => {
+          const message = JSON.parse(event.data);
+          if (message.id !== id) return;
+          clearTimeout(timer);
+          if (message.error) reject(Error(message.error.message));
+          else resolve(message.result);
+        };
+        socket.send(JSON.stringify({ id: ++id, method, params }));
+      });
+    }
+    const evaluate = async expression => (await send('Runtime.evaluate', { expression })).result.value;
+    const result = await until(function fixtureResult() { return evaluate('document.querySelector("#test-result")?.textContent'); });
+    fs.writeFileSync(path.join(root, 'test-output/browser-dom.html'), await evaluate('document.documentElement.outerHTML'));
+    const screenshot = Buffer.from((await send('Page.captureScreenshot')).data, 'base64');
+    fs.writeFileSync(path.join(root, 'test-output/ui-preview.png'), screenshot);
+    assert.equal(result, 'PASS all browser checks');
+    assert.ok(screenshot.length > 1000);
   } finally {
+    if (socket?.readyState === WebSocket.OPEN) {
+      socket.send(JSON.stringify({ id: 0, method: 'Browser.close' }));
+      socket.close();
+      await delay(400);
+    } else if (child.exitCode === null) child.kill();
     // Chromium can briefly retain profile handles after its parent exits.
     try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 4, retryDelay: 200 }); } catch { /* fixture remains in TEMP */ }
   }
