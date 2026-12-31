@@ -38,3 +38,22 @@ test('documentation checks detect broken links, inline code, headings, math and 
     assert.throws(() => validateDocumentation({ [source]: '訳文' }), /changed markup/u);
   }
 });
+
+test('API pages preserve names, navigation, signatures and stop semantics', () => {
+  const key = 'nsDoc/bitburner.ns.scriptkill.md';
+  const signature = '```typescript\nscriptKill(script: string, host?: string): boolean;\n```';
+  const source = ['## NS.scriptKill() method', 'Kill all scripts with a filename.', '**Signature:**', signature].join('\n');
+  const pages = { [key]: source };
+  const settings = { Locale: 'ja' };
+  const docs = loadDocumentation();
+  for (const [line, ja] of Object.entries(docs)) {
+    const title = /^## (\S+) (?:method|property|interface|type|package)$/u.exec(line);
+    if (title) assert.ok(ja.startsWith('## ' + title[1] + ' '), line);
+    if (line.startsWith('[Home](./index.md)')) assert.equal(ja, line.replace('[Home]', '[ホーム]'));
+  }
+  installJapaneseDocs(pages, settings, new Map(Object.entries(docs)));
+  assert.match(pages[key], /^## NS\.scriptKill\(\) メソッド\n指定したファイル名のスクリプトをすべて停止します。/u);
+  assert.ok(pages[key].endsWith(signature));
+  settings.Locale = 'en';
+  assert.equal(pages[key], source);
+});

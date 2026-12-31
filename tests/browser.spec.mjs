@@ -22,7 +22,7 @@ test('Chromium display adapter: language, dynamic DOM, code protection, Unicode 
 <script>
 const game = {Locale:'ja'};
 let sync;
-const pages = {'en/index.md':'# Documentation'};
+const pages = {'en/index.md':'# Documentation','nsDoc/bitburner.ns.md':'## NS interface'};
 const webpackModules = {301227:{w:game}, 105425:{WB:{subscribe(f){sync=f}}}, 151349:{gX:pages}};
 const load = id => webpackModules[id];
 load.m = {};
@@ -40,8 +40,10 @@ for(const s of ['#inline','#terminal','.react-draggable','[contenteditable]'])ch
 check(document.querySelector('input').value==='Stats','input');check(document.querySelector('#ordinary').textContent==='The','tutorial context');
 check(!document.querySelector('[data-bitburner-ja="locale"],[data-bitburner-ja="help-open"]'),'no floating buttons');
 check(pages['en/index.md']==='# ドキュメント','guide Japanese');
+check(pages['nsDoc/bitburner.ns.md']==='## NS インターフェース','API Japanese');
 choose('en');await pause();check(label.textContent==='Stats','English restore');
 check(pages['en/index.md']==='# Documentation','guide English');
+check(pages['nsDoc/bitburner.ns.md']==='## NS interface','API English');
 choose('ja');await pause();
 label.firstChild.data='Terminal';await pause();check(label.textContent==='ターミナル','updated text');
 const added=document.createElement('p');added.textContent='Parameters';document.body.appendChild(added);await pause();check(added.textContent==='引数','added element');

@@ -19,7 +19,7 @@ function translateDocumentation(source, dictionary) {
 
 function installJapaneseDocs(pages, settings, dictionary) {
   for (const path of Object.keys(pages)) {
-    if (!/^en\/.+\.md$/u.test(path)) continue;
+    if (!/^(?:en|nsDoc)\/.+\.md$/u.test(path)) continue;
     const source = pages[path];
     let japanese;
     Object.defineProperty(pages, path, {

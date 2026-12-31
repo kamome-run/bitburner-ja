@@ -8,6 +8,6 @@ When exactly one compatible installation is detected, choose 5 to launch normall
 
 Select **Options → Numeric Display → Locale → ja** and save the game. Other locales display English. Locale also controls number formatting. Before uninstalling, select your original locale under **設定 → 数値表示 → Locale**, save and quit. Choose 3 or 4 in Start.cmd to restore the original archive.
 
-Open Documentation for Japanese text across 67 guide pages. Translations include machine-translated passages and may contain errors. Reopen the page after changing Locale to compare with the original. The floating language button and separate help dialog, including its error explanations, have been removed.
+Open Documentation for Japanese text across 67 guide pages and 1,576 NS API pages. API popups share the same translations. Some passages remain in English or contain machine translation errors. Reopen the page after changing Locale to compare with the original. The floating language button and separate help dialog, including its error explanations, have been removed.
 
 This preview adds a Japanese display script to resources/app.asar. Installation and restoration were checked on a copy. Game launch, saves and Steam integration remain unverified. Translation coverage is partial. See [notices](THIRD_PARTY_NOTICES.md), [upstream terms](licenses/Bitburner.txt) and [tool license](LICENSE).
