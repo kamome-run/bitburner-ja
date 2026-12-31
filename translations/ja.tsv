@@ -49,6 +49,12 @@ ui.refresh	P1	Refresh	更新
 ui.reputation	P1	Reputation	評判
 ui.favor	P1	Favor	好感度
 ui.money	P1	Money	所持金
+offline.elapsed	P1	Offline for	オフライン時間：
+offline.summary	P1	. While you were offline:	　その間の成果
+offline.scripts	P1	Your scripts generated	スクリプトの収入：
+offline.hacknet	P1	Your Hacknet Nodes generated	Hacknet ノードの産出量：
+offline.gained	P1	You gained	獲得した評判：
+offline.distribution	P1	reputation divided amongst your factions	（所属する各派閥に分配）
 ui.hacking	P1	Hacking	ハッキング
 ui.strength	P1	Strength	筋力
 ui.defense	P1	Defense	防御力
