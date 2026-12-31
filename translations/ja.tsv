@@ -42,6 +42,9 @@ ui.saveClose	P1	Save & Close	保存して閉じる
 ui.saveAll	P1	Save All	すべて保存
 ui.kill	P1	Kill Script	スクリプトを停止
 ui.killAll	P1	Kill All Scripts	すべてのスクリプトを停止
+ui.stopAtStartup	P1	and kill all scripts at startup.	起動時にすべてのスクリプトを停止する
+ui.stopRunning	P1	Kill all running scripts	実行中のスクリプトをすべて停止
+ui.forceKillConfirm	P1	Forcefully kill all running scripts? This will also save your game and reload the game.	実行中のスクリプトをすべて強制停止しますか？ ゲームをセーブしてから再読み込みします。
 ui.refresh	P1	Refresh	更新
 ui.reputation	P1	Reputation	評判
 ui.favor	P1	Favor	好感度

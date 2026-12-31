@@ -7,6 +7,34 @@ import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 const root = path.resolve(import.meta.dirname, '..');
 const sha = x => crypto.createHash('sha256').update(x).digest('hex');
+test('Japanese launcher passes --no-scripts only for option 6', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bbja-launch-'));
+  try {
+    fs.copyFileSync(path.join(root, 'installer/menu.ps1'), path.join(dir, 'menu.ps1'));
+    fs.writeFileSync(path.join(dir, 'PatchCore.psm1'), `
+      function Find-Bitburner { 'C:\\Steam Library\\Bitburner' }
+      function Invoke-BitburnerPatch { param($Action) if ($Action -ne 'status') { throw 'unexpected write' } }
+    `);
+    const script = `
+      [Console]::OutputEncoding = [Text.Encoding]::UTF8
+      function Read-Host { $option }
+      function Get-Process {}
+      function Start-Process { param($FilePath,$WorkingDirectory,$ArgumentList)
+        if ($FilePath -ne (Join-Path $WorkingDirectory 'bitburner.exe')) { throw 'wrong path' }
+        Write-Output "launch=[$ArgumentList]"
+      }
+      foreach ($option in '5','6') { & ./menu.ps1 }
+    `;
+    const result = spawnSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-EncodedCommand',
+      Buffer.from(script, 'utf16le').toString('base64')], { cwd: dir, encoding: 'utf8', windowsHide: true, timeout: 30000 });
+    assert.ifError(result.error);
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /起動時にすべてのスクリプトを停止する/u);
+    assert.deepEqual(result.stdout.match(/launch=.*/gu), ['launch=[]', 'launch=[--no-scripts]']);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
 function detect(roots) {
   const quote = s => "'" + s.replaceAll("'", "''") + "'";
   const script = `[Console]::OutputEncoding=[Text.Encoding]::UTF8; $ErrorActionPreference='Stop'; Import-Module ${quote(path.join(root, 'installer/PatchCore.psm1'))} -Force; $found=@(Find-Bitburner -SteamRoots @(${roots.map(quote).join(',')})); [pscustomobject]@{ count=$found.Count; paths=$found } | ConvertTo-Json -Compress`;
